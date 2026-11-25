@@ -3,3 +3,7 @@ GFP: 107 features in 173s
 clipped gfp_106: 6 values beyond float32 range (max |x| 1.14e+40)
 non-finite values left (NaN): 0
 {"seed": 0, "best_iteration": 1998, "threshold": 0.48999999999999994, "val_f1": 0.43243243243243246, "test_f1": 0.5966125129623229, "test_pr_auc": 0.5898143825511164}
+{"seed": 1, "best_iteration": 1994, "threshold": 0.58, "val_f1": 0.43343653250773995, "test_f1": 0.6034858387799564, "test_pr_auc": 0.5880319393287401}
+{"seed": 2, "best_iteration": 1999, "threshold": 0.57, "val_f1": 0.43830570902394106, "test_f1": 0.6171138506163887, "test_pr_auc": 0.5975657584468499}
+
+XGBoost + GFP: test F1 = 60.57 ± 1.04
