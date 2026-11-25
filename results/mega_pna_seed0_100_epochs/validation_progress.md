@@ -1,12 +1,15 @@
-# Validation progress
+# Training progress
 
-Latest validation: epoch 11 (training at epoch 11). Best val F1 0.6237 at epoch 11; 0 epochs without a +0.005 improvement (stop at >= 24, not before epoch 40).
+- Latest validation: epoch 11 (training at epoch 11).
+- Val F1 best 0.6237 at epoch 11 (0 epochs since +0.005).
+- Val PR-AUC best 0.5776 at epoch 11 (0 epochs since +0.005).
+- Train loss change over last 24 epochs: n/a yet (flat if under 1%).
+- Rule: stop after 24 stalled epochs, never before epoch 40.
+- EARLY_STOP: no
 
-EARLY_STOP: no
-
-| Epoch | Train loss | Val F1 | Val PR-AUC | Best val F1 so far | Test F1 (report only) |
+| Epoch | Train loss | Val loss | Val F1 | Val PR-AUC | Test F1 (report only) |
 | --- | --- | --- | --- | --- | --- |
-| 0 | 0.1681 | 0.0000 | 0.0197 | 0.0000 (ep 0) | 0.0000 |
-| 3 | 0.0165 | 0.0000 | 0.2889 | 0.0000 (ep 0) | 0.0000 |
-| 7 | 0.0135 | 0.6163 | 0.5516 | 0.6163 (ep 7) | 0.7173 |
-| 11 | 0.0125 | 0.6237 | 0.5776 | 0.6237 (ep 11) | nan |
+| 0 | 0.1681 | 0.0332 | 0.0000 | 0.0197 | 0.0000 |
+| 3 | 0.0165 | 0.0182 | 0.0000 | 0.2889 | 0.0000 |
+| 7 | 0.0135 | 0.0141 | 0.6163 | 0.5516 | 0.7173 |
+| 11 | 0.0125 | 0.0132 | 0.6237 | 0.5776 | 0.7112 |
