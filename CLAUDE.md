@@ -77,6 +77,14 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   peak RAM 6.1 GiB, peak GPU mem 10.8 GB. The GPU is the bottleneck, not data loading,
   so more workers do not help. Decision per plan: epoch budget = 100 for every run
   (~10 h per run including validation). Logs: logs/mega_pna_speed_test_2_epochs_6_workers*.
+- Seed 0 (100 epochs, num_workers 6) started 25 Nov 10:02 in tmux "mega_seed0", log
+  logs/mega_pna_seed0_100_epochs.log, out_dir ~/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs.
+  Early-stop rule agreed with user (validation only, same for all runs, report as a
+  deviation): no stop before epoch 40; stop when best val F1 has not improved by
+  >= 0.005 for 24 epochs (6 validation points). Best-val checkpoint kept by ckpt_best.
+  After seed 0: if val F1 is flat by ~epoch 50, use 50 epochs for the other runs and
+  report seed 0's best checkpoint within its first 50 epochs.
+  Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
 
 ## Plan, in order
 
