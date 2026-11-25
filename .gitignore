@@ -3,7 +3,7 @@
 *.pt
 *.parquet
 data/
-# model checkpoints
+# model checkpoints (only the best-validation one per run is kept, under results/)
 *.ckpt
 # credentials / env
 .env
@@ -12,3 +12,4 @@ data/
 # python
 __pycache__/
 *.pyc
+!results/*/best_model_checkpoint/*.ckpt

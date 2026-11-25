@@ -10,8 +10,14 @@ RUN="$1"; OUT="$2"; CFG="$3"; SEED="$4"
 SRC="$OUT/$CFG/$SEED"
 DST="$HOME/trace-fyp/results/$RUN"
 mkdir -p "$DST"
-rsync -a --exclude ckpt "$SRC/" "$DST/"
+rsync -a --exclude ckpt --exclude best_model_checkpoint "$SRC/" "$DST/"
 python3 "$HOME/trace-fyp/scripts/summarise_mega_validation_progress.py" "$DST" "$DST/validation_progress.md"
+
+# Best-validation checkpoint (~1 MB) also goes into the repo, so GitHub has the weights.
+if compgen -G "$SRC/ckpt/*.ckpt" > /dev/null; then
+  mkdir -p "$DST/best_model_checkpoint"
+  rsync -a --delete "$SRC/ckpt/" "$DST/best_model_checkpoint/"
+fi
 
 # D: backup only on a PC that has it (the second lab PC may not).
 BACKUP=/mnt/d/TRACE_backup
