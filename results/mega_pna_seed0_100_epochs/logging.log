@@ -376,3 +376,12 @@ train: {'epoch': 0, 'time_epoch': 77.9947, 'eta': 7721.473, 'eta_hours': 2.1449,
 ...computing epoch stats took: 1.60s
 val: {'epoch': 0, 'time_epoch': 33.7407, 'loss': 0.03322075, 'lr': 0, 'params': 79171, 'time_iter': 0.143, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.9524, 'pr-auc': 0.0197}
 ...computing epoch stats took: 0.74s
+test: {'epoch': 0, 'time_epoch': 31.8646, 'loss': 0.05314722, 'lr': 0, 'params': 79171, 'time_iter': 0.151, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.943, 'pr-auc': 0.0363}
+...computing epoch stats took: 0.75s
+> Epoch 0: took 349.6s (avg 349.6s) | Best so far: epoch 0	train_loss: 0.1681 train_f1: 0.0015	val_loss: 0.0332 val_f1: 0.0000	test_loss: 0.0531 test_f1: 0.0000
+train: {'epoch': 1, 'time_epoch': 79.2627, 'eta': 7705.6101, 'eta_hours': 2.1404, 'loss': 0.02304523, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1548, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9256, 'pr-auc': 0.039}
+...computing epoch stats took: 1.51s
+train: {'epoch': 2, 'time_epoch': 80.9653, 'eta': 7702.533, 'eta_hours': 2.1396, 'loss': 0.01772227, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1581, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9689, 'pr-auc': 0.1356}
+...computing epoch stats took: 1.48s
+train: {'epoch': 3, 'time_epoch': 81.096, 'eta': 7663.6469, 'eta_hours': 2.1288, 'loss': 0.01651814, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1584, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9778, 'pr-auc': 0.1652}
+val: {'epoch': 3, 'time_epoch': 33.2889, 'loss': 0.01817184, 'lr': 0, 'params': 79171, 'time_iter': 0.1411, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.9838, 'pr-auc': 0.2889}
