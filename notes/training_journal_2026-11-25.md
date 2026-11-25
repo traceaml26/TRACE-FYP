@@ -66,8 +66,20 @@ Reading: fast learning to ~epoch 15, slow gains to ~epoch 40, then a plateau (va
 0.61-0.67, PR-AUC 0.61-0.63) while train loss keeps creeping down. F1 jumps between checks
 because of the fixed 0.5 threshold; PR-AUC is steadier. No overfitting warning so far.
 Best checkpoint: epoch 39 (`results/mega_pna_seed0_100_epochs/best_model_checkpoint/39.ckpt`).
-At epoch 63, val F1 had stalled 24 epochs and PR-AUC 20; rule (a) fires at epoch 67
-unless a new best appears.
+**Final (15:59): early-stop rule (a) fired at epoch 67** (val F1 stalled 28 epochs, PR-AUC
+24); the autosave job (`scripts/autosave_and_early_stop_mega_run.sh`) stopped the run and
+pushed. 68 epochs trained in ~5 h 57 min (avg 310 s/epoch).
+
+Seed 0 result, best-validation checkpoint = epoch 39:
+
+| Split | F1 | PR-AUC | ROC-AUC | Precision | Recall |
+| --- | --- | --- | --- | --- | --- |
+| Validation | 0.669 | 0.617 | 0.989 | 0.807 | 0.571 |
+| Test | **0.771** | **0.763** | 0.990 | 0.821 | 0.727 |
+
+Test F1 77.1 vs paper MEGA-PNA 74.01 ± 1.55 (5 seeds) and our XGBoost + graph features
+60.57: one seed only, not yet a result to claim. Best epoch 39 < 50, so a 50-epoch budget
+would have given the identical seed-0 result.
 
 ## 4. Infrastructure changes today
 
