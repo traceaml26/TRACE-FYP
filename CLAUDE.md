@@ -55,6 +55,8 @@ python -m MegaGNN.main --cfg configs/PNA/AML-Small-HI-MEGA-PNA.yaml \
   train.batch_size 4096 optim.batch_accumulation 8 train.iter_per_epoch 512 \
   num_workers <W> 2>&1 | tee ~/trace-fyp/logs/mega_pna_seed<S>_<E>_epochs.log
 ```
+Preferred: scripts/run_mega_pna_and_multi_pna_training.sh <mega_pna|multi_pna> <seed> <epochs>
+(inside tmux) runs exactly this, with timestamped logs and self-explanatory names.
 Side benchmark: same command with configs/PNA/AML-Small-HI-Multi-PNA.yaml
 (log name multi_pna_seed<S>_<E>_epochs.log).
 
