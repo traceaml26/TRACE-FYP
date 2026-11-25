@@ -81,9 +81,13 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   (~10 h per run including validation). Logs: logs/mega_pna_speed_test_2_epochs_6_workers*.
 - Seed 0 (100 epochs, num_workers 6) started 25 Nov 10:02 in tmux "mega_seed0", log
   logs/mega_pna_seed0_100_epochs.log, out_dir ~/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs.
-  Early-stop rule agreed with user (validation only, same for all runs, report as a
-  deviation): no stop before epoch 40; stop when best val F1 has not improved by
-  >= 0.005 for 24 epochs (6 validation points). Best-val checkpoint kept by ckpt_best.
+  Early-stop rule (revised with user 25 Nov ~11:15, before any plateau; never uses test;
+  same for all runs; report as a deviation), in scripts/summarise_mega_validation_progress.py:
+  no stop before epoch 40; then stop if (a) neither val F1 nor val PR-AUC improved by
+  >= 0.005 for 24 epochs, or (b) train loss changed < 1% over 24 epochs AND val F1 did
+  not improve by 0.005 in that time. Warnings only: overfitting (val loss up 3 checks in
+  a row while train loss falls). Alerts: NaN/inf loss, log silent > 30 min.
+  Best-val-F1 checkpoint kept by ckpt_best.
   After seed 0: if val F1 is flat by ~epoch 50, use 50 epochs for the other runs and
   report seed 0's best checkpoint within its first 50 epochs.
   Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
