@@ -1,9 +1,9 @@
 # Training progress
 
-- Latest validation: epoch 39 (training at epoch 39).
+- Latest validation: epoch 39 (training at epoch 43).
 - Val F1 best 0.6689 at epoch 39 (0 epochs since +0.005).
 - Val PR-AUC best 0.6207 at epoch 35 (4 epochs since +0.005).
-- Train loss change over last 24 epochs: +7.9% (flat if under 1%).
+- Train loss change over last 24 epochs: +5.7% (flat if under 1%).
 - Rule: stop after 24 stalled epochs, never before epoch 40.
 - EARLY_STOP: no
 
