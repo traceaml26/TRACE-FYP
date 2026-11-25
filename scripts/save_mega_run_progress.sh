@@ -24,3 +24,5 @@ git add -A
 git diff --cached --quiet || git commit -q -m "Progress: $RUN
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+# Push to GitHub (uses the stored git credential); never fail the save if offline.
+GIT_TERMINAL_PROMPT=0 git push -q origin main 2>/dev/null || echo "push failed (saved locally)"
