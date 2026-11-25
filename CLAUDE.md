@@ -1,0 +1,92 @@
+# TR@CE FYP: context for Claude Code
+
+This file is the project memory for Claude Code sessions on the lab PC. Read it fully
+before doing anything. The detailed setup log is in notes/TRACE_MEGA_training_summary.md.
+
+## Who and what
+
+- Team FYP "TR@CE" (Transaction Regulatory and Compliance Engine): detects money-mule
+  rings in Pakistani bank/EMI transaction data from the shape of money flow, not from
+  shared identifiers. FYP-I evaluation: 7 December 2026.
+- Architecture: six agents (A1 Ingestion, A2 Graph, A3 Screening, A4 Typology,
+  A5 Detection, A6 Reporting), plus orchestration (fusion + gates) and an audit service.
+- A5 scores: M = MEGA-PNA (main GNN), B = B1 GFP + XGBoost, L = B2 identifier
+  linkage, T = typology rules. Fusion: s = sigmoid(wM*M + wB*B + wL*L + wT*T + b),
+  fitted on validation only. Gates: theta (warning), tau (case, with decay lambda).
+- Central claim (E3, identifier sweep): when mules share no phone/device/CNIC, linkage
+  fails but transaction topology still finds the ring. The GNN sees transfers ONLY,
+  never identifiers.
+- The user prefers short, concise answers and plain explanations.
+
+## Machine
+
+- Windows lab PC, NVIDIA RTX 4000 Ada (20 GB). Work happens in WSL2 Ubuntu-22.04
+  (user trace0609), whose disk lives on D:\WSL\Ubuntu.
+- Shared PC: never touch other users' files; keep everything under /home/trace0609.
+
+## Paths
+
+- MEGA code (official, unmodified, MIT): ~/MEGA-GNN-TMLR
+  (github.com/hcagri/MEGA-GNN-TMLR). Do NOT edit files in this repo; pass settings
+  as command-line overrides instead.
+- Data: ~/data/AML/Small-HI/raw/HI-Small_Trans.csv (AMLworld HI-Small, 5,078,345 tx,
+  5,177 laundering, 515,088 accounts). Processed cache: ~/data/AML/Small-HI/processed/.
+- Team repo (our own code, logs, notes): ~/trace-fyp (pushed to GitHub).
+- Backups: /mnt/d/TRACE_backup.
+- Conda envs: "megagnn" (Python 3.9, torch 2.2.2, CUDA 11.8) for MEGA;
+  "b1" (Python 3.10, snapml, xgboost) for the B1 baseline (create it if missing).
+
+## How to run MEGA-PNA (validated 24 Nov)
+
+Always:
+- conda activate megagnn; cd ~/MEGA-GNN-TMLR
+- export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+- out_dir and dataset.dir must be ABSOLUTE paths (relative ones get doubled and crash).
+- wandb.use False
+- Memory fix (8192 OOMs under WSL): train.batch_size 4096 optim.batch_accumulation 8
+  train.iter_per_epoch 512 (same 32,768 tx per update and ~2.1M tx per epoch as the paper).
+- Run long jobs inside tmux and tee to a log file.
+
+Template:
+```
+python -m MegaGNN.main --cfg configs/PNA/AML-Small-HI-MEGA-PNA.yaml \
+  dataset.dir $HOME/data out_dir $HOME/MEGA-GNN-TMLR/results \
+  wandb.use False seed <S> optim.max_epoch <E> \
+  train.batch_size 4096 optim.batch_accumulation 8 train.iter_per_epoch 512 \
+  num_workers <W> 2>&1 | tee ~/trace-fyp/logs/mega_seed<S>.log
+```
+Side benchmark: same command with configs/PNA/AML-Small-HI-Multi-PNA.yaml (log name multi_pna_seed<S>).
+
+## Current status (24 Nov)
+
+- Setup complete. 4-epoch test of MEGA seed 0 passed: epoch 3 val F1 0.19,
+  test F1 0.32, test PR-AUC 0.47 (pipeline check only, not a result).
+- Wall-clock ~350 s per epoch with num_workers 2 (logged time_epoch ~80 s is partial).
+- B1 script exists (b1_gfp_xgboost.py) but has not been run; its Snap ML GFP step is
+  untested.
+
+## Plan, in order
+
+1. B1: in env "b1", run b1_gfp_xgboost.py on HI-Small (3 seeds) and with --no-gfp.
+   Target from the GFP/MEGA papers: GFP+XGBoost ~63.23 F1, raw ~19.75. Save JSON + logs
+   to ~/trace-fyp/results/b1/. Do not run B1 at the same time as a GNN speed test.
+2. Speed test: MEGA, 2 epochs, train.eval_period 100, num_workers 6 (and check nproc /
+   free -g / GPU-Util). If GPU-Util was low and epoch time drops a lot, keep more workers.
+3. Epoch budget: 100 per run at ~350 s/epoch; 200 if the speed fix roughly halves epoch
+   time. The SAME budget for every seed and for Multi-PNA.
+4. Runs: MEGA seeds 0, 1, 2; then Multi-PNA seed 0. After seed 0, inspect the validation
+   F1 / PR-AUC curve: if still clearly rising at the end, raise the budget for all runs.
+5. After every run: copy logs/results to ~/trace-fyp and /mnt/d/TRACE_backup, commit and
+   push.
+
+## Rules
+
+- Decisions (epoch budget, settings, thresholds) use VALIDATION metrics only. Test
+  scores are reported, never tuned on.
+- Report every deviation from the paper (batch/accumulation change, epoch budget, seeds).
+- Reference numbers (MEGA paper, Table 2, minority F1, 5 seeds): HI-Small
+  MEGA-PNA 74.01 ± 1.55, Multi-PNA 68.16, GFP+XGBoost 63.23, Multi-GIN 64.79, GIN 28.70.
+- Never commit data files (*.csv) or credentials. Never pip/conda-upgrade torch in
+  "megagnn".
+- Ask the user before deleting files, killing someone else's GPU job, or changing the
+  plan above.

@@ -1,0 +1,14 @@
+# data and caches (never commit)
+*.csv
+*.pt
+*.parquet
+data/
+# model checkpoints
+*.ckpt
+# credentials / env
+.env
+*.key
+.claude/settings.local.json
+# python
+__pycache__/
+*.pyc

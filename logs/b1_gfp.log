@@ -1,0 +1,5 @@
+rows: 5078345 | train/val/test: [3248921, 965524, 863900] | laundering rate: 0.00102
+GFP: 107 features in 173s
+clipped gfp_106: 6 values beyond float32 range (max |x| 1.14e+40)
+non-finite values left (NaN): 0
+{"seed": 0, "best_iteration": 1998, "threshold": 0.48999999999999994, "val_f1": 0.43243243243243246, "test_f1": 0.5966125129623229, "test_pr_auc": 0.5898143825511164}

@@ -1,0 +1,40 @@
+/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/pandas/core/internals/managers.py:1772: RuntimeWarning: overflow encountered in cast
+  result[rl.indexer] = arr
+rows: 5078345 | train/val/test: [3248921, 965524, 863900] | laundering rate: 0.00102
+GFP: 107 features in 167s
+Traceback (most recent call last):
+  File "/home/trace0609/trace-fyp/scripts/b1_gfp_xgboost.py", line 194, in <module>
+    main()
+  File "/home/trace0609/trace-fyp/scripts/b1_gfp_xgboost.py", line 176, in main
+    r = train_eval(X, y, part, s, args.gpu)
+  File "/home/trace0609/trace-fyp/scripts/b1_gfp_xgboost.py", line 134, in train_eval
+    model.fit(X[tr], y[tr], eval_set=[(X[va], y[va])], verbose=False)
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/core.py", line 751, in inner_f
+    return func(**kwargs)
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/sklearn.py", line 1787, in fit
+    train_dmatrix, evals = _wrap_evaluation_matrices(
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/sklearn.py", line 700, in _wrap_evaluation_matrices
+    train_dmatrix = create_dmatrix(
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/sklearn.py", line 1257, in _create_dmatrix
+    return QuantileDMatrix(
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/core.py", line 751, in inner_f
+    return func(**kwargs)
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/core.py", line 1719, in __init__
+    self._init(
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/core.py", line 1785, in _init
+    _check_call(ret)
+  File "/home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/core.py", line 324, in _check_call
+    raise XGBoostError(py_str(_LIB.XGBGetLastError()))
+xgboost.core.XGBoostError: [08:48:48] /__w/xgboost/xgboost/src/data/gradient_index.h:99: Check failed: valid: Input data contains `inf` or a value too large, while `missing` is not set to `inf`
+Stack trace:
+  [bt] (0) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x2c1a8c) [0x72dec38c1a8c]
+  [bt] (1) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x65f0c1) [0x72dec3c5f0c1]
+  [bt] (2) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x67d4d9) [0x72dec3c7d4d9]
+  [bt] (3) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x67e05d) [0x72dec3c7e05d]
+  [bt] (4) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(+0x5dadf1) [0x72dec3bdadf1]
+  [bt] (5) /home/trace0609/miniconda3/envs/b1/lib/python3.10/site-packages/xgboost/lib/libxgboost.so(XGQuantileDMatrixCreateFromCallback+0x178) [0x72dec37cf5a8]
+  [bt] (6) /home/trace0609/miniconda3/envs/b1/lib/python3.10/lib-dynload/../../libffi.so.8(+0xa052) [0x72df66de5052]
+  [bt] (7) /home/trace0609/miniconda3/envs/b1/lib/python3.10/lib-dynload/../../libffi.so.8(+0x8b09) [0x72df66de3b09]
+  [bt] (8) /home/trace0609/miniconda3/envs/b1/lib/python3.10/lib-dynload/../../libffi.so.8(ffi_call+0xdd) [0x72df66de421d]
+
+

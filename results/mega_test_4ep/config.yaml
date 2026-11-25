@@ -1,0 +1,252 @@
+ablation:
+  random_grouping: false
+bn:
+  eps: 1.0e-05
+  mom: 0.1
+cfg_dest: /home/trace0609/MEGA-GNN-TMLR/results_test/AML-Small-HI-MEGA-PNA/0/config.yaml
+custom_metrics: []
+dataset:
+  add_ports: false
+  augment_feature: []
+  augment_feature_dims: []
+  augment_feature_repr: original
+  augment_label: ''
+  augment_label_dims: 0
+  cache_load: false
+  cache_save: false
+  collapse_rate: 0.0
+  dir: /home/trace0609/data
+  edge_dim: 128
+  edge_encoder: true
+  edge_encoder_bn: false
+  edge_encoder_name: Hetero_Raw
+  edge_encoder_num_types: 0
+  edge_message_ratio: 0.8
+  edge_negative_sampling_ratio: 1.0
+  edge_train_mode: all
+  encoder: true
+  encoder_bn: true
+  encoder_dim: 128
+  encoder_name: db
+  format: AML
+  fraudgt_ports: false
+  full_one_edge_feats: false
+  infer_link_label: None
+  label_column: none
+  label_table: none
+  location: local
+  name: Small-HI
+  new_random_each_batch: false
+  node_encoder: true
+  node_encoder_bn: false
+  node_encoder_name: Hetero_Raw
+  node_encoder_num_types: 0
+  permute_ports: false
+  port_emb_dim: 8
+  rand_split: false
+  random_edge_feats: false
+  remove_feature: false
+  resample_disjoint: false
+  resample_negative: false
+  reverse_mp: true
+  shuffle_split: true
+  slic_compactness: 10
+  split:
+  - 0.8
+  - 0.1
+  - 0.1
+  split_mode: random
+  synthetic_label_family: A
+  task: hetero_edge
+  task_entity:
+  - node
+  - to
+  - node
+  task_type: classification
+  to_undirected: false
+  transductive: true
+  transform: none
+  tu_simple: true
+device: cuda:0
+example_arg: example
+example_group:
+  example_arg: example
+gnn:
+  A_embed: true
+  K: 10
+  act: relu
+  agg: add
+  alpha: 0.1
+  attn_dropout: 0.0
+  attn_final_linear: false
+  attn_final_linear_bn: false
+  attn_heads: 1
+  batch_norm: true
+  batchnorm: false
+  clear_feature: true
+  dim_hidden: 64
+  dim_inner: 20
+  dropout: 0.1
+  edge_updates: true
+  flow: source_to_target
+  head: hetero_edge
+  hops: 7
+  input_dropout: 0.0
+  jumping_knowledge: false
+  keep_edge: 0.5
+  l2norm: true
+  layer_norm: false
+  layer_type: PNA
+  layers_mp: 2
+  layers_post_mp: 2
+  layers_pre_mp: 0
+  msg_direction: single
+  multi_edge_agg: true
+  multi_edge_agg_gt_edge_gate: false
+  multi_edge_agg_gt_num_heads: 2
+  multi_edge_agg_type: pna
+  normalize_adj: false
+  output_l2_norm: false
+  residual: true
+  self_msg: concat
+  skip_every: 1
+  stage_type: stack
+  towers: 5
+  use_edge_feats: true
+  use_linear: false
+gpu_mem: false
+gt:
+  act: relu
+  attn_dropout: 0.0
+  attn_heads: 1
+  attn_mask: Edge
+  attn_mechanism: linear
+  batch_norm: false
+  cluster_size: 1000
+  dim_hidden: 64
+  dropout: 0.0
+  edge_weight: true
+  ffn: none
+  full_graph: true
+  gamma: 1.0e-05
+  head: hetero_edge
+  hops: 2
+  input_dropout: 0.0
+  jumping_knowledge: false
+  l2_norm: false
+  layer_norm: false
+  layer_type: SANLayer
+  layers: 3
+  layers_post_gt: 0
+  layers_pre_gt: 0
+  pna_degrees: []
+  residual: Fixed
+  sparse_clustering: lsh
+  virtual_nodes: 0
+mega: {}
+megagt:
+  cluster_size: 10000
+mem:
+  inplace: false
+metric_agg: argmax
+metric_best: f1
+model:
+  edge_decoding: dot
+  graph_pooling: add
+  loss_fun: weighted_cross_entropy
+  loss_fun_weight:
+  - 1
+  - 7
+  match_upper: true
+  size_average: mean
+  thresh: 0.5
+  type: MegaGNNModel
+name_tag: ''
+num_threads: 8
+num_workers: 2
+optim:
+  base_lr: 0.0008
+  batch_accumulation: 8
+  clip_grad_norm: false
+  clip_grad_norm_value: 2.0
+  lr_decay: 0.1
+  max_epoch: 4
+  min_lr: 0.0
+  momentum: 0.9
+  num_warmup_epochs: 50
+  optimizer: adam
+  reduce_factor: 0.1
+  schedule_patience: 10
+  scheduler: null
+  steps:
+  - 30
+  - 60
+  - 90
+  weight_decay: 1.0e-05
+out_dir: /home/trace0609/MEGA-GNN-TMLR/results_test/AML-Small-HI-MEGA-PNA
+pearl:
+  dim_pe: 64
+  enable: false
+  gnn_layer_type: GIN
+  hidden_dim: 64
+  multi_edge_agg: false
+  num_gnn_layers: 3
+  num_samples: 5
+  reverse_mp: false
+  type: add
+  use_edge_attr: false
+  use_gating: false
+  use_in_mpnn: false
+  use_undirected: false
+  which_implementation: original
+print: both
+round: 4
+run_dir: /home/trace0609/MEGA-GNN-TMLR/results_test/AML-Small-HI-MEGA-PNA/0
+seed: 0
+share:
+  dim_in: 1
+  dim_out: 1
+  num_splits: 1
+tensorboard_agg: true
+tensorboard_each_run: false
+train:
+  add_ego_id: true
+  auto_resume: false
+  batch_size: 4096
+  ckpt_best: true
+  ckpt_clean: true
+  ckpt_period: 25
+  enable_ckpt: true
+  epoch_resume: -1
+  eval_period: 2
+  iter_per_epoch: 512
+  mode: custom
+  neighbor_sizes:
+  - 100
+  - 100
+  neighbor_sizes_dict: ''
+  node_per_graph: 32
+  num_parts: 10
+  persistent_workers: true
+  pin_memory: true
+  radius: extend
+  sample_node: false
+  sampler: link_neighbor
+  skip_train_eval: false
+  tqdm: false
+  walk_length: 4
+val:
+  iter_per_epoch: -1
+  node_per_graph: 32
+  radius: extend
+  sample_node: false
+  sampler: link_neighbor
+  tqdm: false
+view_emb: false
+wandb:
+  entity: hcbilgi
+  name: ''
+  project: neurips
+  save_dir: /mnt/cagri/exps/results
+  use: false
+  watch_model: false
