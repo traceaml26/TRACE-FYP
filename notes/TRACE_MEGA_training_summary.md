@@ -11,7 +11,7 @@ full training runs not started yet.
 - Model: MEGA-PNA (Bilgi & Atasu, "MEGA: Message Passing Neural Networks for
   Multigraphs with EdGe Attributes", TMLR 2026; earlier arXiv 2412.00241).
 - Code: official repo github.com/hcagri/MEGA-GNN-TMLR (MIT licence). We use it
-  unmodified. Its exact commit is recorded in setup/mega_repo_commit.txt.
+  unmodified. Its exact commit is recorded in setup/mega_gnn_official_repo_commit_used.txt.
 - Why this model: best published result on AMLworld HI-Small, minority-class
   F1 74.01 ± 1.55 (5 seeds), vs Multi-PNA 68.16 and GFP+XGBoost 63.23.
 - Side benchmark: Multi-PNA (+edge updates), same repo, config
@@ -32,7 +32,7 @@ full training runs not started yet.
   Folders D:\WSL and D:\TRACE_backup are locked to our Windows account.
 - Conda env "megagnn": Python 3.9, PyTorch 2.2.2, CUDA 11.8, PyG + torch_scatter /
   torch_sparse / pyg_lib built for torch 2.2 + cu118. Exported to
-  setup/megagnn_env.yml and setup/megagnn_pip.txt.
+  setup/conda_env_for_mega_gnn.yml and setup/pip_packages_for_mega_gnn.txt.
 
 Setup steps (in order):
 1. Install Miniconda; accept conda channel terms (conda tos accept ...).
