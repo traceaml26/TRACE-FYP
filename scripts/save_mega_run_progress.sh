@@ -3,8 +3,9 @@
 # Usage: save_mega_run_progress.sh <run_name> <mega_out_dir> <config_name> <seed>
 #   e.g. save_mega_run_progress.sh mega_pna_seed0_100_epochs \
 #        ~/MEGA-GNN-TMLR/results_mega_pna_seed0_100_epochs AML-Small-HI-MEGA-PNA 0
-# Copies config + per-epoch stats (no checkpoints) to ~/trace-fyp/results/<run_name>/,
-# writes validation_progress.md, copies the best checkpoint to D:, commits locally.
+# Copies config + per-epoch stats to ~/trace-fyp/results/<run_name>/, the current
+# best-validation checkpoint to results/<run_name>/best_model_checkpoint/, writes
+# validation_progress.md, backs up to D: (if present), commits and pushes to GitHub.
 set -euo pipefail
 RUN="$1"; OUT="$2"; CFG="$3"; SEED="$4"
 SRC="$OUT/$CFG/$SEED"
