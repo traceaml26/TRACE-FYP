@@ -1,0 +1,32 @@
+{
+  "model": "XGBoost",
+  "n_features": 10,
+  "test_f1_mean": 18.41,
+  "test_f1_std": 0.62,
+  "runs": [
+    {
+      "seed": 0,
+      "best_iteration": 103,
+      "threshold": 0.95,
+      "val_f1": 0.10808106079559669,
+      "test_f1": 0.18972775750771823,
+      "test_pr_auc": 0.16434538409005892
+    },
+    {
+      "seed": 1,
+      "best_iteration": 105,
+      "threshold": 0.95,
+      "val_f1": 0.10461397898583828,
+      "test_f1": 0.18514072295584902,
+      "test_pr_auc": 0.15133174142942799
+    },
+    {
+      "seed": 2,
+      "best_iteration": 112,
+      "threshold": 0.95,
+      "val_f1": 0.10677030067498466,
+      "test_f1": 0.17751196172248804,
+      "test_pr_auc": 0.1656430026926513
+    }
+  ]
+}
