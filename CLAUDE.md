@@ -72,6 +72,11 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   18.41 ± 0.62 (paper 19.75). Caveats: GFP run hit the 2000-tree cap on every seed;
   basic-features run picked the top threshold (0.95) of the grid; 6 GFP values in
   gfp_106 exceeded float32 and are clipped. Results in results/baseline_xgboost_*/.
+- Speed test done (25 Nov), num_workers 6: epochs took 301 s and 366 s wall-clock (was
+  ~350 s with 2 workers), GPU-Util mean 89% (~98% while training), CPU load ~1.2,
+  peak RAM 6.1 GiB, peak GPU mem 10.8 GB. The GPU is the bottleneck, not data loading,
+  so more workers do not help. Decision per plan: epoch budget = 100 for every run
+  (~10 h per run including validation). Logs: logs/mega_pna_speed_test_2_epochs_6_workers*.
 
 ## Plan, in order
 
