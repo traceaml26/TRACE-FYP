@@ -15,8 +15,8 @@ What it does
 Account IDs are never used as model inputs.
 
 Usage
-  python b1_gfp_xgboost.py --csv data/AML/Small-HI/raw/HI-Small_Trans.csv
-  python b1_gfp_xgboost.py --csv ... --no-gfp      # raw-feature B1 (ablation)
+  python train_baseline_xgboost_graph_features.py --csv data/AML/Small-HI/raw/HI-Small_Trans.csv
+  python train_baseline_xgboost_graph_features.py --csv ... --no-gfp      # raw-feature B1 (ablation)
 
 Needs: pandas, numpy, scikit-learn, xgboost, and snapml (for GFP; snapml
 wheels exist for older Python versions, so use a Python 3.10 environment).

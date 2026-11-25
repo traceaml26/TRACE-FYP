@@ -4,7 +4,7 @@
 # Run from inside the MEGA-GNN-TMLR folder after setup.
 #
 # Usage:
-#   DATA_DIR=/path/to/data OUT_DIR=./results ./run_trace_mega.sh
+#   DATA_DIR=/path/to/data OUT_DIR=./results ./run_mega_pna_and_multi_pna_training.sh
 
 set -euo pipefail
 

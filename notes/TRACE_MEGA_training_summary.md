@@ -130,7 +130,7 @@ rate (~0.0015), so 0.47 is far above chance. Decisions must use validation, not 
 
 ## 10. Next steps
 
-1. B1 baseline: GFP + XGBoost (script b1_gfp_xgboost.py, separate conda env with
+1. B1 baseline: GFP + XGBoost (script train_baseline_xgboost_graph_features.py, separate conda env with
    Python 3.10 for Snap ML), 3 seeds, plus a raw-feature ablation. Uses the same
    day-based split as MEGA.
 2. Speed test (2 epochs, num_workers 6), then launch MEGA seed 0 in tmux with the chosen

@@ -53,23 +53,29 @@ python -m MegaGNN.main --cfg configs/PNA/AML-Small-HI-MEGA-PNA.yaml \
   dataset.dir $HOME/data out_dir $HOME/MEGA-GNN-TMLR/results \
   wandb.use False seed <S> optim.max_epoch <E> \
   train.batch_size 4096 optim.batch_accumulation 8 train.iter_per_epoch 512 \
-  num_workers <W> 2>&1 | tee ~/trace-fyp/logs/mega_seed<S>.log
+  num_workers <W> 2>&1 | tee ~/trace-fyp/logs/mega_pna_seed<S>_<E>_epochs.log
 ```
-Side benchmark: same command with configs/PNA/AML-Small-HI-Multi-PNA.yaml (log name multi_pna_seed<S>).
+Side benchmark: same command with configs/PNA/AML-Small-HI-Multi-PNA.yaml
+(log name multi_pna_seed<S>_<E>_epochs.log).
+
+Naming rule: every file/folder name must explain its contents on its own
+(model, feature set, seeds/epochs, run type), e.g.
+results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
 
 ## Current status (24 Nov)
 
 - Setup complete. 4-epoch test of MEGA seed 0 passed: epoch 3 val F1 0.19,
   test F1 0.32, test PR-AUC 0.47 (pipeline check only, not a result).
 - Wall-clock ~350 s per epoch with num_workers 2 (logged time_epoch ~80 s is partial).
-- B1 script exists (b1_gfp_xgboost.py) but has not been run; its Snap ML GFP step is
-  untested.
+- B1 done (25 Nov), script scripts/train_baseline_xgboost_graph_features.py, env "b1":
+  XGBoost + GFP graph features test F1 60.57 ± 1.04 (paper 63.23); basic features only
+  18.41 ± 0.62 (paper 19.75). Caveats: GFP run hit the 2000-tree cap on every seed;
+  basic-features run picked the top threshold (0.95) of the grid; 6 GFP values in
+  gfp_106 exceeded float32 and are clipped. Results in results/baseline_xgboost_*/.
 
 ## Plan, in order
 
-1. B1: in env "b1", run b1_gfp_xgboost.py on HI-Small (3 seeds) and with --no-gfp.
-   Target from the GFP/MEGA papers: GFP+XGBoost ~63.23 F1, raw ~19.75. Save JSON + logs
-   to ~/trace-fyp/results/b1/. Do not run B1 at the same time as a GNN speed test.
+1. B1: DONE 25 Nov (see Current status). Do not run B1 at the same time as a GNN run.
 2. Speed test: MEGA, 2 epochs, train.eval_period 100, num_workers 6 (and check nproc /
    free -g / GPU-Util). If GPU-Util was low and epoch time drops a lot, keep more workers.
 3. Epoch budget: 100 per run at ~350 s/epoch; 200 if the speed fix roughly halves epoch
