@@ -35,8 +35,12 @@ RUN="${MODEL}_seed${SEED}_${EPOCHS}_epochs"
 LOG="$HOME/trace-fyp/logs/${RUN}.log"
 OUT_DIR="$HOME/MEGA-GNN-TMLR/results_${RUN}"   # must be absolute: the repo doubles relative paths
 
+# conda's activate scripts use unset variables (e.g. QT_XCB_GL_INTEGRATION), so
+# relax "set -u" just for activation.
+set +u
 source "$HOME/miniconda3/etc/profile.d/conda.sh"
 conda activate megagnn
+set -u
 cd "$HOME/MEGA-GNN-TMLR"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # less GPU memory fragmentation
 
