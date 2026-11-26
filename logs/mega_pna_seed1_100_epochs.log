@@ -384,3 +384,14 @@
 2026-11-26 11:46:08 | │    │    └─(5)Dropout                    | [4095, 25]     | [4095, 25]        | --       |
 2026-11-26 11:46:08 | │    │    └─(6)Linear                     | [4095, 25]     | [4095, 1]         | 26       |
 2026-11-26 11:46:08 +-------------------------------------------+----------------+-------------------+----------+
+2026-11-26 11:51:03 train: {'epoch': 0, 'time_epoch': 79.2551, 'eta': 7846.2525, 'eta_hours': 2.1795, 'loss': 0.25308727, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1551, 'accuracy': 0.9106, 'precision': 0.0009, 'recall': 0.1041, 'f1': 0.0018, 'macro-f1': 0.4775, 'micro-f1': 0.9106, 'auc': 0.539, 'pr-auc': 0.0008}
+2026-11-26 11:51:03 ...computing epoch stats took: 1.75s
+2026-11-26 11:51:36 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-26 11:51:36   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-26 11:51:37 val: {'epoch': 0, 'time_epoch': 33.1433, 'loss': 0.03039329, 'lr': 0, 'params': 79171, 'time_iter': 0.1404, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.9525, 'pr-auc': 0.0347}
+2026-11-26 11:51:37 ...computing epoch stats took: 0.79s
+2026-11-26 11:52:09 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-11-26 11:52:09   _warn_prf(average, modifier, msg_start, len(result))
+2026-11-26 11:52:09 test: {'epoch': 0, 'time_epoch': 31.76, 'loss': 0.04510307, 'lr': 0, 'params': 79171, 'time_iter': 0.1505, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.9533, 'pr-auc': 0.0867}
+2026-11-26 11:52:09 ...computing epoch stats took: 0.71s
+2026-11-26 11:52:09 > Epoch 0: took 355.7s (avg 355.7s) | Best so far: epoch 0	train_loss: 0.2531 train_f1: 0.0018	val_loss: 0.0304 val_f1: 0.0000	test_loss: 0.0451 test_f1: 0.0000
