@@ -440,3 +440,4 @@
 2026-11-26 13:51:56 val: {'epoch': 23, 'time_epoch': 33.62, 'loss': 0.01290978, 'lr': 0, 'params': 79171, 'time_iter': 0.1425, 'accuracy': 0.9991, 'precision': 0.5806, 'recall': 0.5946, 'f1': 0.5875, 'macro-f1': 0.7935, 'micro-f1': 0.9991, 'auc': 0.9883, 'pr-auc': 0.5986}
 2026-11-26 13:52:29 test: {'epoch': 23, 'time_epoch': 31.9768, 'loss': 0.01631664, 'lr': 0, 'params': 79171, 'time_iter': 0.1515, 'accuracy': 0.9986, 'precision': 0.5908, 'recall': 0.7393, 'f1': 0.6567, 'macro-f1': 0.828, 'micro-f1': 0.9986, 'auc': 0.9912, 'pr-auc': 0.7436}
 2026-11-26 13:52:29 > Epoch 23: took 352.5s (avg 307.1s) | Best so far: epoch 11	train_loss: 0.0125 train_f1: 0.5234	val_loss: 0.0136 val_f1: 0.6431	test_loss: 0.0163 test_f1: 0.7450
+2026-11-26 13:57:11 STOPPED BY USER REQUEST (GPU needed for other work)
