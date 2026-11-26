@@ -92,7 +92,8 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   report seed 0's best checkpoint within its first 50 epochs.
 - Seed 0 DONE 25 Nov 15:59: early stop at epoch 67, best val F1 0.669 at epoch 39;
   that checkpoint: test F1 0.771, test PR-AUC 0.763 (journal: notes/training_journal_2026-11-25.md).
-  Budget for seeds 1, 2, Multi-PNA still to confirm with the user (100 + rule vs 50).
+  Budget DECIDED with user 26 Nov: 100 epochs + the same early-stop rule for seeds 1, 2
+  and Multi-PNA (same protocol as seed 0).
   Launch each run together with scripts/autosave_and_early_stop_mega_run.sh in its own tmux.
   Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
 
