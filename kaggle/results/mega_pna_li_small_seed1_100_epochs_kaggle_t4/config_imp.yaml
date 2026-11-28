@@ -1,0 +1,87 @@
+dataset:
+  dir: /tmp/mega_data
+  edge_encoder: true
+  edge_encoder_bn: false
+  edge_encoder_name: Hetero_Raw
+  format: AML
+  name: Small-LI
+  node_encoder: true
+  node_encoder_bn: false
+  node_encoder_name: Hetero_Raw
+  reverse_mp: true
+  task: hetero_edge
+  task_entity:
+  - node
+  - to
+  - node
+  task_type: classification
+  transductive: true
+gnn:
+  act: relu
+  batch_norm: true
+  dim_inner: 20
+  dropout: 0.1
+  edge_updates: true
+  head: hetero_edge
+  input_dropout: 0.0
+  layer_norm: false
+  layer_type: PNA
+  layers_mp: 2
+  layers_post_mp: 2
+  multi_edge_agg: true
+  multi_edge_agg_gt_edge_gate: false
+  multi_edge_agg_gt_num_heads: 2
+  multi_edge_agg_type: pna
+gt:
+  act: relu
+  attn_heads: 1
+  attn_mask: Edge
+  batch_norm: false
+  dim_hidden: 64
+  dropout: 0.0
+  ffn: none
+  head: hetero_edge
+  input_dropout: 0.0
+  layer_norm: false
+  layers: 3
+  layers_post_gt: 0
+  residual: Fixed
+metric_best: f1
+model:
+  loss_fun: weighted_cross_entropy
+  loss_fun_weight:
+  - 1
+  - 7
+  type: MegaGNNModel
+optim:
+  base_lr: 0.0008
+  batch_accumulation: 8
+  clip_grad_norm: false
+  clip_grad_norm_value: 2.0
+  max_epoch: 100
+  num_warmup_epochs: 50
+  optimizer: adam
+  scheduler: null
+  weight_decay: 1.0e-05
+out_dir: /tmp/mega_mega_pna_li_small_seed1_100_epochs_kaggle_t4/AML-Small-LI-MEGA-PNA
+seed: 1
+train:
+  add_ego_id: true
+  batch_size: 4096
+  ckpt_period: 25
+  eval_period: 4
+  iter_per_epoch: 512
+  mode: custom
+  neighbor_sizes:
+  - 100
+  - 100
+  persistent_workers: true
+  pin_memory: true
+  sampler: link_neighbor
+val:
+  iter_per_epoch: -1
+  sampler: link_neighbor
+wandb:
+  project: neurips
+  save_dir: /mnt/cagri/exps/results
+  use: false

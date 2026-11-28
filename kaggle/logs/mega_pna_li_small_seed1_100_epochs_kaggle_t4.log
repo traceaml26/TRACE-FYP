@@ -1,0 +1,596 @@
+22:02:17 /tmp/megagnn_env/lib/python3.9/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+22:02:17   from pkg_resources import parse_version
+22:02:19 /tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+22:02:19   warnings.warn("Please install 'pytorch_lightning' via  "
+22:02:22 [*] Run ID 1: seed=1
+22:02:22     Starting now: 2026-11-27 22:02:22.286327
+22:02:23 [*] Loaded dataset 'Small-LI' from 'AML':
+22:02:23   HeteroData(
+22:02:23   node={
+22:02:23     x=[705907, 1],
+22:02:23     num_nodes=705907,
+22:02:23   },
+22:02:23   (node, to, node)={
+22:02:23     edge_index=[2, 4432934],
+22:02:23     edge_attr=[4432934, 4],
+22:02:23     y=[4432934],
+22:02:23     timestamps=[4432934],
+22:02:23     split_mask=[4432934],
+22:02:23     simp_edge_batch=[4432934],
+22:02:23   },
+22:02:23   (node, rev_to, node)={
+22:02:23     edge_index=[2, 4432934],
+22:02:23     edge_attr=[4432934, 4],
+22:02:23     simp_edge_batch=[4432934],
+22:02:23   }
+22:02:23 )
+22:02:23   num graphs: 3
+22:02:23   avg num_nodes/graph: 235302
+22:02:23   num node features: {'node': 1}
+22:02:23   num edge features: {('node', 'to', 'node'): 4, ('node', 'rev_to', 'node'): 4}
+22:02:23 Load dataset
+22:02:24 Create train loader
+22:02:26 Create val/test loader
+22:02:30 GNNEdgeModel(
+22:02:30   (drop): Dropout(p=0.1, inplace=False)
+22:02:30   (input_drop): Dropout(p=0.0, inplace=False)
+22:02:30   (encoder): FeatureEncoder(
+22:02:30     (node_encoder): HeteroRawNodeEncoder(
+22:02:30       (linear): ModuleDict(
+22:02:30         (node): Linear(in_features=2, out_features=20, bias=True)
+22:02:30       )
+22:02:30       (encoder): ModuleDict()
+22:02:30     )
+22:02:30     (edge_encoder): HeteroRawEdgeEncoder(
+22:02:30       (linear): ModuleDict(
+22:02:30         (node__to__node): Linear(in_features=4, out_features=20, bias=True)
+22:02:30         (node__rev_to__node): Linear(in_features=4, out_features=20, bias=True)
+22:02:30       )
+22:02:30     )
+22:02:30   )
+22:02:30   (gnn): GNNHelper(
+22:02:30     (drop): Dropout(p=0.1, inplace=False)
+22:02:30     (input_drop): Dropout(p=0.0, inplace=False)
+22:02:30     (activation): ReLU()
+22:02:30     (convs): ModuleList(
+22:02:30       (0-1): 2 x HeteroConv(num_relations=2)
+22:02:30     )
+22:02:30     (edge_aggrs): ModuleList(
+22:02:30       (0-1): 2 x HeteroMultiEdgeAggregator(
+22:02:30         (aggregators): ModuleList(
+22:02:30           (0-1): 2 x PnaAggregator(
+22:02:30             (agg): DegreeScalerAggregation()
+22:02:30             (lin): Linear(in_features=240, out_features=20, bias=True)
+22:02:30           )
+22:02:30         )
+22:02:30       )
+22:02:30     )
+22:02:30     (emlps): ModuleList(
+22:02:30       (0-1): 2 x ModuleDict(
+22:02:30         (node__to__node): Sequential(
+22:02:30           (0): Linear(in_features=60, out_features=20, bias=True)
+22:02:30           (1): ReLU()
+22:02:30           (2): Linear(in_features=20, out_features=20, bias=True)
+22:02:30         )
+22:02:30         (node__rev_to__node): Sequential(
+22:02:30           (0): Linear(in_features=60, out_features=20, bias=True)
+22:02:30           (1): ReLU()
+22:02:30           (2): Linear(in_features=20, out_features=20, bias=True)
+22:02:30         )
+22:02:30       )
+22:02:30     )
+22:02:30     (norms): ModuleList(
+22:02:30       (0-1): 2 x BatchNorm1d(20, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+22:02:30     )
+22:02:30   )
+22:02:30   (post_mp): HeteroGNNEdgeHead(
+22:02:30     (layer_post_mp): Sequential(
+22:02:30       (0): Linear(60, 50, bias=True)
+22:02:30       (1): ReLU()
+22:02:30       (2): Dropout(p=0.1, inplace=False)
+22:02:30       (3): Linear(50, 25, bias=True)
+22:02:30       (4): ReLU()
+22:02:30       (5): Dropout(p=0.1, inplace=False)
+22:02:30       (6): Linear(25, 1, bias=True)
+22:02:30     )
+22:02:30   )
+22:02:30 )
+22:02:30 ablation:
+22:02:30   random_grouping: False
+22:02:30 bn:
+22:02:30   eps: 1e-05
+22:02:30   mom: 0.1
+22:02:30 cfg_dest: /tmp/mega_mega_pna_li_small_seed1_100_epochs_kaggle_t4/AML-Small-LI-MEGA-PNA/1/config.yaml
+22:02:30 custom_metrics: []
+22:02:30 dataset:
+22:02:30   add_ports: False
+22:02:30   augment_feature: []
+22:02:30   augment_feature_dims: []
+22:02:30   augment_feature_repr: original
+22:02:30   augment_label: 
+22:02:30   augment_label_dims: 0
+22:02:30   cache_load: False
+22:02:30   cache_save: False
+22:02:30   collapse_rate: 0.0
+22:02:30   dir: /tmp/mega_data
+22:02:30   edge_dim: 128
+22:02:30   edge_encoder: True
+22:02:30   edge_encoder_bn: False
+22:02:30   edge_encoder_name: Hetero_Raw
+22:02:30   edge_encoder_num_types: 0
+22:02:30   edge_message_ratio: 0.8
+22:02:30   edge_negative_sampling_ratio: 1.0
+22:02:30   edge_train_mode: all
+22:02:30   encoder: True
+22:02:30   encoder_bn: True
+22:02:30   encoder_dim: 128
+22:02:30   encoder_name: db
+22:02:30   format: AML
+22:02:30   fraudgt_ports: False
+22:02:30   full_one_edge_feats: False
+22:02:30   infer_link_label: None
+22:02:30   label_column: none
+22:02:30   label_table: none
+22:02:30   location: local
+22:02:30   name: Small-LI
+22:02:30   new_random_each_batch: False
+22:02:30   node_encoder: True
+22:02:30   node_encoder_bn: False
+22:02:30   node_encoder_name: Hetero_Raw
+22:02:30   node_encoder_num_types: 0
+22:02:30   permute_ports: False
+22:02:30   port_emb_dim: 8
+22:02:30   rand_split: False
+22:02:30   random_edge_feats: False
+22:02:30   remove_feature: False
+22:02:30   resample_disjoint: False
+22:02:30   resample_negative: False
+22:02:30   reverse_mp: True
+22:02:30   shuffle_split: True
+22:02:30   slic_compactness: 10
+22:02:30   split: [0.8, 0.1, 0.1]
+22:02:30   split_mode: random
+22:02:30   synthetic_label_family: A
+22:02:30   task: hetero_edge
+22:02:30   task_entity: ('node', 'to', 'node')
+22:02:30   task_type: classification
+22:02:30   to_undirected: False
+22:02:30   transductive: True
+22:02:30   transform: none
+22:02:30   tu_simple: True
+22:02:30 device: cuda:0
+22:02:30 example_arg: example
+22:02:30 example_group:
+22:02:30   example_arg: example
+22:02:30 gnn:
+22:02:30   A_embed: True
+22:02:30   K: 10
+22:02:30   act: relu
+22:02:30   agg: add
+22:02:30   alpha: 0.1
+22:02:30   attn_dropout: 0.0
+22:02:30   attn_final_linear: False
+22:02:30   attn_final_linear_bn: False
+22:02:30   attn_heads: 1
+22:02:30   batch_norm: True
+22:02:30   batchnorm: False
+22:02:30   clear_feature: True
+22:02:30   dim_edge: 20
+22:02:30   dim_hidden: 64
+22:02:30   dim_inner: 20
+22:02:30   dropout: 0.1
+22:02:30   edge_updates: True
+22:02:30   flow: source_to_target
+22:02:30   head: hetero_edge
+22:02:30   hops: 7
+22:02:30   input_dropout: 0.0
+22:02:30   jumping_knowledge: False
+22:02:30   keep_edge: 0.5
+22:02:30   l2norm: True
+22:02:30   layer_norm: False
+22:02:30   layer_type: PNA
+22:02:30   layers_mp: 2
+22:02:30   layers_post_mp: 2
+22:02:30   layers_pre_mp: 0
+22:02:30   msg_direction: single
+22:02:30   multi_edge_agg: True
+22:02:30   multi_edge_agg_gt_edge_gate: False
+22:02:30   multi_edge_agg_gt_num_heads: 2
+22:02:30   multi_edge_agg_type: pna
+22:02:30   normalize_adj: False
+22:02:30   output_l2_norm: False
+22:02:30   residual: True
+22:02:30   self_msg: concat
+22:02:30   skip_every: 1
+22:02:30   stage_type: stack
+22:02:30   towers: 5
+22:02:30   use_edge_feats: True
+22:02:30   use_linear: False
+22:02:30 gpu_mem: False
+22:02:30 gt:
+22:02:30   act: relu
+22:02:30   attn_dropout: 0.0
+22:02:30   attn_heads: 1
+22:02:30   attn_mask: Edge
+22:02:30   attn_mechanism: linear
+22:02:30   batch_norm: False
+22:02:30   cluster_size: 1000
+22:02:30   dim_hidden: 64
+22:02:30   dropout: 0.0
+22:02:30   edge_weight: True
+22:02:30   ffn: none
+22:02:30   full_graph: True
+22:02:30   gamma: 1e-05
+22:02:30   head: hetero_edge
+22:02:30   hops: 2
+22:02:30   input_dropout: 0.0
+22:02:30   jumping_knowledge: False
+22:02:30   l2_norm: False
+22:02:30   layer_norm: False
+22:02:30   layer_type: SANLayer
+22:02:30   layers: 3
+22:02:30   layers_post_gt: 0
+22:02:30   layers_pre_gt: 0
+22:02:30   pna_degrees: []
+22:02:30   residual: Fixed
+22:02:30   sparse_clustering: lsh
+22:02:30   virtual_nodes: 0
+22:02:30 mega:
+22:02:30   
+22:02:30 megagt:
+22:02:30   cluster_size: 10000
+22:02:30 mem:
+22:02:30   inplace: False
+22:02:30 metric_agg: argmax
+22:02:30 metric_best: f1
+22:02:30 model:
+22:02:30   edge_decoding: dot
+22:02:30   graph_pooling: add
+22:02:30   loss_fun: weighted_cross_entropy
+22:02:30   loss_fun_weight: [1, 7]
+22:02:30   match_upper: True
+22:02:30   size_average: mean
+22:02:30   thresh: 0.5
+22:02:30   type: MegaGNNModel
+22:02:30 name_tag: 
+22:02:30 num_threads: 8
+22:02:30 num_workers: 3
+22:02:30 optim:
+22:02:30   base_lr: 0.0008
+22:02:30   batch_accumulation: 8
+22:02:30   clip_grad_norm: False
+22:02:30   clip_grad_norm_value: 2.0
+22:02:30   lr_decay: 0.1
+22:02:30   max_epoch: 100
+22:02:30   min_lr: 0.0
+22:02:30   momentum: 0.9
+22:02:30   num_warmup_epochs: 50
+22:02:30   optimizer: adam
+22:02:30   reduce_factor: 0.1
+22:02:30   schedule_patience: 10
+22:02:30   scheduler: None
+22:02:30   steps: [30, 60, 90]
+22:02:30   weight_decay: 1e-05
+22:02:30 out_dir: /tmp/mega_mega_pna_li_small_seed1_100_epochs_kaggle_t4/AML-Small-LI-MEGA-PNA
+22:02:30 pearl:
+22:02:30   dim_pe: 64
+22:02:30   enable: False
+22:02:30   gnn_layer_type: GIN
+22:02:30   hidden_dim: 64
+22:02:30   multi_edge_agg: False
+22:02:30   num_gnn_layers: 3
+22:02:30   num_samples: 5
+22:02:30   reverse_mp: False
+22:02:30   type: add
+22:02:30   use_edge_attr: False
+22:02:30   use_gating: False
+22:02:30   use_in_mpnn: False
+22:02:30   use_undirected: False
+22:02:30   which_implementation: original
+22:02:30 print: both
+22:02:30 round: 4
+22:02:30 run_dir: /tmp/mega_mega_pna_li_small_seed1_100_epochs_kaggle_t4/AML-Small-LI-MEGA-PNA/1
+22:02:30 seed: 1
+22:02:30 share:
+22:02:30   dim_in:
+22:02:30     node: 1
+22:02:30     node__rev_to__node: 4
+22:02:30     node__to__node: 4
+22:02:30   dim_out: 2
+22:02:30   num_splits: 3
+22:02:30 tensorboard_agg: True
+22:02:30 tensorboard_each_run: False
+22:02:30 train:
+22:02:30   add_ego_id: True
+22:02:30   auto_resume: False
+22:02:30   batch_size: 4096
+22:02:30   ckpt_best: True
+22:02:30   ckpt_clean: True
+22:02:30   ckpt_period: 25
+22:02:30   enable_ckpt: True
+22:02:30   epoch_resume: -1
+22:02:30   eval_period: 4
+22:02:30   iter_per_epoch: 512
+22:02:30   mode: custom
+22:02:30   neighbor_sizes: [100, 100]
+22:02:30   neighbor_sizes_dict: 
+22:02:30   node_per_graph: 32
+22:02:30   num_parts: 10
+22:02:30   persistent_workers: True
+22:02:30   pin_memory: True
+22:02:30   radius: extend
+22:02:30   sample_node: False
+22:02:30   sampler: link_neighbor
+22:02:30   skip_train_eval: False
+22:02:30   tqdm: False
+22:02:30   walk_length: 4
+22:02:30 val:
+22:02:30   iter_per_epoch: -1
+22:02:30   node_per_graph: 32
+22:02:30   radius: extend
+22:02:30   sample_node: False
+22:02:30   sampler: link_neighbor
+22:02:30   tqdm: False
+22:02:30 view_emb: False
+22:02:30 wandb:
+22:02:30   entity: hcbilgi
+22:02:30   name: 
+22:02:30   project: neurips
+22:02:30   save_dir: /mnt/cagri/exps/results
+22:02:30   use: False
+22:02:30   watch_model: False
+22:02:30 Num parameters: 79171
+22:02:30 Start from epoch 0
+22:02:31 +-------------------------------------------+------------------+-------------------+----------+
+22:02:31 | Layer                                     | Input Shape      | Output Shape      | #Param   |
+22:02:31 |-------------------------------------------+------------------+-------------------+----------|
+22:02:31 | GNNEdgeModel                              | [107334, 107334] | [4095, 1], [4095] | 79,171   |
+22:02:31 | ├─(drop)Dropout                           | --               | --                | --       |
+22:02:31 | ├─(input_drop)Dropout                     | [107334, 20]     | [107334, 20]      | --       |
+22:02:31 | ├─(encoder)FeatureEncoder                 | [107334, 107334] | [107334, 107334]  | 260      |
+22:02:31 | │    └─(node_encoder)HeteroRawNodeEncoder | [107334, 107334] | [107334, 107334]  | 60       |
+22:02:31 | │    │    └─(linear)ModuleDict            | --               | --                | 60       |
+22:02:31 | │    │    └─(encoder)ModuleDict           | --               | --                | --       |
+22:02:31 | │    └─(edge_encoder)HeteroRawEdgeEncoder | [107334, 107334] | [107334, 107334]  | 200      |
+22:02:31 | │    │    └─(linear)ModuleDict            | --               | --                | 200      |
+22:02:31 | ├─(gnn)GNNHelper                          | [107334, 107334] | [107334, 107334]  | 74,560   |
+22:02:31 | │    └─(drop)Dropout                      | [107334, 20]     | [107334, 20]      | --       |
+22:02:31 | │    └─(input_drop)Dropout                | --               | --                | --       |
+22:02:31 | │    └─(activation)ReLU                   | [107334, 20]     | [107334, 20]      | --       |
+22:02:31 | │    └─(convs)ModuleList                  | --               | --                | 48,640   |
+22:02:31 | │    │    └─(0)HeteroConv                 |                  |                   | 24,320   |
+22:02:31 | │    │    └─(1)HeteroConv                 |                  |                   | 24,320   |
+22:02:31 | │    └─(edge_aggrs)ModuleList             | --               | --                | 19,280   |
+22:02:31 | │    │    └─(0)HeteroMultiEdgeAggregator  | [107334, 107334] | [107334, 107334]  | 9,640    |
+22:02:31 | │    │    └─(1)HeteroMultiEdgeAggregator  | [107334, 107334] | [107334, 107334]  | 9,640    |
+22:02:31 | │    └─(emlps)ModuleList                  | --               | --                | 6,560    |
+22:02:31 | │    │    └─(0)ModuleDict                 | --               | --                | 3,280    |
+22:02:31 | │    │    └─(1)ModuleDict                 | --               | --                | 3,280    |
+22:02:31 | │    └─(norms)ModuleList                  | --               | --                | 80       |
+22:02:31 | │    │    └─(0)BatchNorm1d                | [107334, 20]     | [107334, 20]      | 40       |
+22:02:31 | │    │    └─(1)BatchNorm1d                | [107334, 20]     | [107334, 20]      | 40       |
+22:02:31 | ├─(post_mp)HeteroGNNEdgeHead              | [107334, 107334] | [4095, 1], [4095] | 4,351    |
+22:02:31 | │    └─(layer_post_mp)Sequential          | [4095, 60]       | [4095, 1]         | 4,351    |
+22:02:31 | │    │    └─(0)Linear                     | [4095, 60]       | [4095, 50]        | 3,050    |
+22:02:31 | │    │    └─(1)ReLU                       | [4095, 50]       | [4095, 50]        | --       |
+22:02:31 | │    │    └─(2)Dropout                    | [4095, 50]       | [4095, 50]        | --       |
+22:02:31 | │    │    └─(3)Linear                     | [4095, 50]       | [4095, 25]        | 1,275    |
+22:02:31 | │    │    └─(4)ReLU                       | [4095, 25]       | [4095, 25]        | --       |
+22:02:31 | │    │    └─(5)Dropout                    | [4095, 25]       | [4095, 25]        | --       |
+22:02:31 | │    │    └─(6)Linear                     | [4095, 25]       | [4095, 1]         | 26       |
+22:02:31 +-------------------------------------------+------------------+-------------------+----------+
+22:10:19 train: {'epoch': 0, 'time_epoch': 154.9236, 'eta': 15337.4344, 'eta_hours': 4.2604, 'loss': 0.244055, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3032, 'accuracy': 0.9088, 'precision': 0.0004, 'recall': 0.088, 'f1': 0.0008, 'macro-f1': 0.4765, 'micro-f1': 0.9088, 'auc': 0.5157, 'pr-auc': 0.0004}
+22:10:19 ...computing epoch stats took: 7.30s
+22:11:56 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:11:56   _warn_prf(average, modifier, msg_start, len(result))
+22:11:59 val: {'epoch': 0, 'time_epoch': 96.1877, 'loss': 0.02519936, 'lr': 0, 'params': 79171, 'time_iter': 0.2987, 'accuracy': 0.9994, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9994, 'auc': 0.9153, 'pr-auc': 0.0059}
+22:11:59 ...computing epoch stats took: 3.61s
+22:13:31 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:13:31   _warn_prf(average, modifier, msg_start, len(result))
+22:13:33 test: {'epoch': 0, 'time_epoch': 91.1433, 'loss': 0.02828826, 'lr': 0, 'params': 79171, 'time_iter': 0.3176, 'accuracy': 0.9993, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9993, 'auc': 0.8888, 'pr-auc': 0.0058}
+22:13:33 ...computing epoch stats took: 3.31s
+22:13:33 > Epoch 0: took 662.5s (avg 662.5s) | Best so far: epoch 0	train_loss: 0.2441 train_f1: 0.0008	val_loss: 0.0252 val_f1: 0.0000	test_loss: 0.0283 test_f1: 0.0000
+22:21:17 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:21:17   _warn_prf(average, modifier, msg_start, len(result))
+22:21:21 train: {'epoch': 1, 'time_epoch': 155.9731, 'eta': 15233.9354, 'eta_hours': 4.2316, 'loss': 0.01867388, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3046, 'accuracy': 0.9995, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9995, 'auc': 0.8625, 'pr-auc': 0.0033}
+22:21:21 ...computing epoch stats took: 5.20s
+22:29:06 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:29:06   _warn_prf(average, modifier, msg_start, len(result))
+22:29:09 train: {'epoch': 2, 'time_epoch': 157.0909, 'eta': 15131.5968, 'eta_hours': 4.2032, 'loss': 0.01617647, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3068, 'accuracy': 0.9996, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9996, 'auc': 0.9077, 'pr-auc': 0.0081}
+22:29:09 ...computing epoch stats took: 5.29s
+22:36:53 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:36:53   _warn_prf(average, modifier, msg_start, len(result))
+22:36:56 train: {'epoch': 3, 'time_epoch': 155.7269, 'eta': 14969.1453, 'eta_hours': 4.1581, 'loss': 0.01588128, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3042, 'accuracy': 0.9995, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9995, 'auc': 0.9238, 'pr-auc': 0.0156}
+22:38:34 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:38:34   _warn_prf(average, modifier, msg_start, len(result))
+22:38:36 val: {'epoch': 3, 'time_epoch': 96.2292, 'loss': 0.0162911, 'lr': 0, 'params': 79171, 'time_iter': 0.2988, 'accuracy': 0.9994, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9994, 'auc': 0.9669, 'pr-auc': 0.0323}
+22:40:08 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:40:08   _warn_prf(average, modifier, msg_start, len(result))
+22:40:10 test: {'epoch': 3, 'time_epoch': 90.7248, 'loss': 0.0173446, 'lr': 0, 'params': 79171, 'time_iter': 0.3161, 'accuracy': 0.9993, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9993, 'auc': 0.9661, 'pr-auc': 0.0998}
+22:40:10 > Epoch 3: took 661.4s (avg 564.9s) | Best so far: epoch 0	train_loss: 0.2441 train_f1: 0.0008	val_loss: 0.0252 val_f1: 0.0000	test_loss: 0.0283 test_f1: 0.0000
+22:47:55 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:47:55   _warn_prf(average, modifier, msg_start, len(result))
+22:47:59 train: {'epoch': 4, 'time_epoch': 157.2015, 'eta': 14837.401, 'eta_hours': 4.1215, 'loss': 0.01437665, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.307, 'accuracy': 0.9996, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9996, 'auc': 0.9453, 'pr-auc': 0.0231}
+22:55:43 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+22:55:43   _warn_prf(average, modifier, msg_start, len(result))
+22:55:47 train: {'epoch': 5, 'time_epoch': 156.454, 'eta': 14685.4603, 'eta_hours': 4.0793, 'loss': 0.01361244, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3056, 'accuracy': 0.9996, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9996, 'auc': 0.9517, 'pr-auc': 0.0415}
+23:03:31 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+23:03:31   _warn_prf(average, modifier, msg_start, len(result))
+23:03:34 train: {'epoch': 6, 'time_epoch': 156.8405, 'eta': 14537.3652, 'eta_hours': 4.0382, 'loss': 0.01314545, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3063, 'accuracy': 0.9995, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9995, 'auc': 0.96, 'pr-auc': 0.0625}
+23:11:24 train: {'epoch': 7, 'time_epoch': 155.868, 'eta': 14375.8999, 'eta_hours': 3.9933, 'loss': 0.01285585, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3044, 'accuracy': 0.9995, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9995, 'auc': 0.9648, 'pr-auc': 0.0622}
+23:13:02 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+23:13:02   _warn_prf(average, modifier, msg_start, len(result))
+23:13:04 val: {'epoch': 7, 'time_epoch': 96.2815, 'loss': 0.01458079, 'lr': 0, 'params': 79171, 'time_iter': 0.299, 'accuracy': 0.9994, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4999, 'micro-f1': 0.9994, 'auc': 0.9735, 'pr-auc': 0.1215}
+23:14:36 /tmp/megagnn_env/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+23:14:36   _warn_prf(average, modifier, msg_start, len(result))
+23:14:38 test: {'epoch': 7, 'time_epoch': 90.8725, 'loss': 0.01538663, 'lr': 0, 'params': 79171, 'time_iter': 0.3166, 'accuracy': 0.9993, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9993, 'auc': 0.9784, 'pr-auc': 0.1952}
+23:14:38 > Epoch 7: took 663.9s (avg 540.9s) | Best so far: epoch 0	train_loss: 0.2441 train_f1: 0.0008	val_loss: 0.0252 val_f1: 0.0000	test_loss: 0.0283 test_f1: 0.0000
+23:22:29 train: {'epoch': 8, 'time_epoch': 157.4297, 'eta': 14231.4697, 'eta_hours': 3.9532, 'loss': 0.01233537, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3075, 'accuracy': 0.9996, 'precision': 0.5333, 'recall': 0.0085, 'f1': 0.0168, 'macro-f1': 0.5083, 'micro-f1': 0.9996, 'auc': 0.9693, 'pr-auc': 0.0689}
+23:30:19 train: {'epoch': 9, 'time_epoch': 155.9398, 'eta': 14071.0305, 'eta_hours': 3.9086, 'loss': 0.01173607, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3046, 'accuracy': 0.9996, 'precision': 0.5714, 'recall': 0.0305, 'f1': 0.058, 'macro-f1': 0.5289, 'micro-f1': 0.9996, 'auc': 0.9716, 'pr-auc': 0.0931}
+23:38:09 train: {'epoch': 10, 'time_epoch': 157.1892, 'eta': 13921.5177, 'eta_hours': 3.8671, 'loss': 0.01211461, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.307, 'accuracy': 0.9995, 'precision': 0.5047, 'recall': 0.0556, 'f1': 0.1001, 'macro-f1': 0.5499, 'micro-f1': 0.9995, 'auc': 0.9729, 'pr-auc': 0.1127}
+23:45:58 train: {'epoch': 11, 'time_epoch': 155.9128, 'eta': 13761.3656, 'eta_hours': 3.8226, 'loss': 0.01179436, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3045, 'accuracy': 0.9995, 'precision': 0.4444, 'recall': 0.0957, 'f1': 0.1575, 'macro-f1': 0.5786, 'micro-f1': 0.9995, 'auc': 0.9749, 'pr-auc': 0.1232}
+23:47:39 val: {'epoch': 11, 'time_epoch': 96.2297, 'loss': 0.01361976, 'lr': 0, 'params': 79171, 'time_iter': 0.2989, 'accuracy': 0.9988, 'precision': 0.1655, 'recall': 0.2727, 'f1': 0.206, 'macro-f1': 0.6027, 'micro-f1': 0.9988, 'auc': 0.9754, 'pr-auc': 0.1928}
+23:49:15 test: {'epoch': 11, 'time_epoch': 91.1126, 'loss': 0.01409001, 'lr': 0, 'params': 79171, 'time_iter': 0.3175, 'accuracy': 0.9985, 'precision': 0.1904, 'recall': 0.3766, 'f1': 0.2529, 'macro-f1': 0.6261, 'micro-f1': 0.9985, 'auc': 0.9817, 'pr-auc': 0.2962}
+23:49:15 > Epoch 11: took 666.5s (avg 533.7s) | Best so far: epoch 11	train_loss: 0.0118 train_f1: 0.1575	val_loss: 0.0136 val_f1: 0.2060	test_loss: 0.0141 test_f1: 0.2529
+23:57:06 train: {'epoch': 12, 'time_epoch': 157.3001, 'eta': 13611.1498, 'eta_hours': 3.7809, 'loss': 0.01100673, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9995, 'precision': 0.3235, 'recall': 0.1545, 'f1': 0.2091, 'macro-f1': 0.6044, 'micro-f1': 0.9995, 'auc': 0.9773, 'pr-auc': 0.1399}
+00:04:55 train: {'epoch': 13, 'time_epoch': 156.0048, 'eta': 13451.965, 'eta_hours': 3.7367, 'loss': 0.01154088, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3047, 'accuracy': 0.9995, 'precision': 0.433, 'recall': 0.1593, 'f1': 0.233, 'macro-f1': 0.6164, 'micro-f1': 0.9995, 'auc': 0.9745, 'pr-auc': 0.1571}
+00:12:46 train: {'epoch': 14, 'time_epoch': 157.2868, 'eta': 13300.4688, 'eta_hours': 3.6946, 'loss': 0.01124705, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9995, 'precision': 0.4297, 'recall': 0.1735, 'f1': 0.2472, 'macro-f1': 0.6235, 'micro-f1': 0.9995, 'auc': 0.9757, 'pr-auc': 0.1753}
+00:20:35 train: {'epoch': 15, 'time_epoch': 155.8892, 'eta': 13140.9115, 'eta_hours': 3.6503, 'loss': 0.01086625, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3045, 'accuracy': 0.9995, 'precision': 0.4507, 'recall': 0.1813, 'f1': 0.2586, 'macro-f1': 0.6292, 'micro-f1': 0.9995, 'auc': 0.9773, 'pr-auc': 0.1797}
+00:22:16 val: {'epoch': 15, 'time_epoch': 96.2103, 'loss': 0.01314823, 'lr': 0, 'params': 79171, 'time_iter': 0.2988, 'accuracy': 0.9995, 'precision': 0.6422, 'recall': 0.1935, 'f1': 0.2974, 'macro-f1': 0.6486, 'micro-f1': 0.9995, 'auc': 0.9772, 'pr-auc': 0.2374}
+00:23:52 test: {'epoch': 15, 'time_epoch': 91.254, 'loss': 0.01367375, 'lr': 0, 'params': 79171, 'time_iter': 0.318, 'accuracy': 0.9994, 'precision': 0.6293, 'recall': 0.2943, 'f1': 0.401, 'macro-f1': 0.7004, 'micro-f1': 0.9994, 'auc': 0.979, 'pr-auc': 0.3245}
+00:23:53 > Epoch 15: took 666.6s (avg 530.1s) | Best so far: epoch 15	train_loss: 0.0109 train_f1: 0.2586	val_loss: 0.0131 val_f1: 0.2974	test_loss: 0.0137 test_f1: 0.4010
+00:31:44 train: {'epoch': 16, 'time_epoch': 157.5331, 'eta': 12989.8119, 'eta_hours': 3.6083, 'loss': 0.01100054, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3077, 'accuracy': 0.9995, 'precision': 0.4694, 'recall': 0.1804, 'f1': 0.2606, 'macro-f1': 0.6302, 'micro-f1': 0.9995, 'auc': 0.9766, 'pr-auc': 0.1779}
+00:39:33 train: {'epoch': 17, 'time_epoch': 156.169, 'eta': 12831.783, 'eta_hours': 3.5644, 'loss': 0.01121925, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.305, 'accuracy': 0.9995, 'precision': 0.4667, 'recall': 0.181, 'f1': 0.2608, 'macro-f1': 0.6303, 'micro-f1': 0.9995, 'auc': 0.9757, 'pr-auc': 0.1929}
+00:47:24 train: {'epoch': 18, 'time_epoch': 156.6804, 'eta': 12676.1303, 'eta_hours': 3.5211, 'loss': 0.0107188, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.306, 'accuracy': 0.9995, 'precision': 0.4274, 'recall': 0.177, 'f1': 0.2504, 'macro-f1': 0.6251, 'micro-f1': 0.9995, 'auc': 0.9775, 'pr-auc': 0.1857}
+00:55:14 train: {'epoch': 19, 'time_epoch': 157.3824, 'eta': 12523.1828, 'eta_hours': 3.4787, 'loss': 0.01121617, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3074, 'accuracy': 0.9995, 'precision': 0.4929, 'recall': 0.1788, 'f1': 0.2624, 'macro-f1': 0.6311, 'micro-f1': 0.9995, 'auc': 0.9763, 'pr-auc': 0.1985}
+00:56:55 val: {'epoch': 19, 'time_epoch': 96.2104, 'loss': 0.0130208, 'lr': 0, 'params': 79171, 'time_iter': 0.2988, 'accuracy': 0.9994, 'precision': 0.5417, 'recall': 0.2364, 'f1': 0.3291, 'macro-f1': 0.6644, 'micro-f1': 0.9994, 'auc': 0.9768, 'pr-auc': 0.262}
+00:58:31 test: {'epoch': 19, 'time_epoch': 91.2572, 'loss': 0.01374821, 'lr': 0, 'params': 79171, 'time_iter': 0.318, 'accuracy': 0.9992, 'precision': 0.4154, 'recall': 0.3491, 'f1': 0.3794, 'macro-f1': 0.6895, 'micro-f1': 0.9992, 'auc': 0.9773, 'pr-auc': 0.3495}
+00:58:31 > Epoch 19: took 667.7s (avg 528.0s) | Best so far: epoch 19	train_loss: 0.0112 train_f1: 0.2624	val_loss: 0.0130 val_f1: 0.3291	test_loss: 0.0137 test_f1: 0.3794
+01:06:21 train: {'epoch': 20, 'time_epoch': 156.415, 'eta': 12366.1736, 'eta_hours': 3.435, 'loss': 0.01066734, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3055, 'accuracy': 0.9996, 'precision': 0.4796, 'recall': 0.1923, 'f1': 0.2746, 'macro-f1': 0.6372, 'micro-f1': 0.9996, 'auc': 0.9777, 'pr-auc': 0.2047}
+01:14:12 train: {'epoch': 21, 'time_epoch': 157.2753, 'eta': 12212.2687, 'eta_hours': 3.3923, 'loss': 0.01094835, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9996, 'precision': 0.5235, 'recall': 0.1788, 'f1': 0.2666, 'macro-f1': 0.6332, 'micro-f1': 0.9996, 'auc': 0.9758, 'pr-auc': 0.1937}
+01:22:02 train: {'epoch': 22, 'time_epoch': 156.3108, 'eta': 12054.8416, 'eta_hours': 3.3486, 'loss': 0.01069087, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3053, 'accuracy': 0.9996, 'precision': 0.5638, 'recall': 0.2017, 'f1': 0.2971, 'macro-f1': 0.6484, 'micro-f1': 0.9996, 'auc': 0.9774, 'pr-auc': 0.22}
+01:29:52 train: {'epoch': 23, 'time_epoch': 157.5871, 'eta': 11901.5492, 'eta_hours': 3.306, 'loss': 0.01095723, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3078, 'accuracy': 0.9995, 'precision': 0.5279, 'recall': 0.2052, 'f1': 0.2955, 'macro-f1': 0.6476, 'micro-f1': 0.9995, 'auc': 0.9782, 'pr-auc': 0.218}
+01:31:34 val: {'epoch': 23, 'time_epoch': 96.5077, 'loss': 0.01265293, 'lr': 0, 'params': 79171, 'time_iter': 0.2997, 'accuracy': 0.9994, 'precision': 0.4484, 'recall': 0.2481, 'f1': 0.3194, 'macro-f1': 0.6595, 'micro-f1': 0.9994, 'auc': 0.9782, 'pr-auc': 0.2641}
+01:33:10 test: {'epoch': 23, 'time_epoch': 91.2771, 'loss': 0.01714724, 'lr': 0, 'params': 79171, 'time_iter': 0.318, 'accuracy': 0.9987, 'precision': 0.2213, 'recall': 0.3753, 'f1': 0.2784, 'macro-f1': 0.6389, 'micro-f1': 0.9987, 'auc': 0.9711, 'pr-auc': 0.334}
+01:33:10 > Epoch 23: took 668.3s (avg 526.6s) | Best so far: epoch 19	train_loss: 0.0112 train_f1: 0.2624	val_loss: 0.0130 val_f1: 0.3291	test_loss: 0.0137 test_f1: 0.3794
+01:40:59 train: {'epoch': 24, 'time_epoch': 156.2392, 'eta': 11743.8695, 'eta_hours': 3.2622, 'loss': 0.01056613, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3052, 'accuracy': 0.9995, 'precision': 0.4846, 'recall': 0.1994, 'f1': 0.2825, 'macro-f1': 0.6411, 'micro-f1': 0.9995, 'auc': 0.9799, 'pr-auc': 0.2142}
+01:48:50 train: {'epoch': 25, 'time_epoch': 157.348, 'eta': 11589.4565, 'eta_hours': 3.2193, 'loss': 0.01037703, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3073, 'accuracy': 0.9996, 'precision': 0.5205, 'recall': 0.1971, 'f1': 0.2859, 'macro-f1': 0.6429, 'micro-f1': 0.9996, 'auc': 0.978, 'pr-auc': 0.2123}
+01:56:39 train: {'epoch': 26, 'time_epoch': 155.9878, 'eta': 11431.1485, 'eta_hours': 3.1753, 'loss': 0.01080424, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3047, 'accuracy': 0.9996, 'precision': 0.554, 'recall': 0.2019, 'f1': 0.2959, 'macro-f1': 0.6478, 'micro-f1': 0.9996, 'auc': 0.9783, 'pr-auc': 0.2276}
+02:04:30 train: {'epoch': 27, 'time_epoch': 157.1611, 'eta': 11276.0233, 'eta_hours': 3.1322, 'loss': 0.01042973, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.307, 'accuracy': 0.9996, 'precision': 0.5182, 'recall': 0.2002, 'f1': 0.2888, 'macro-f1': 0.6443, 'micro-f1': 0.9996, 'auc': 0.9788, 'pr-auc': 0.224}
+02:06:11 val: {'epoch': 27, 'time_epoch': 96.4903, 'loss': 0.01269461, 'lr': 0, 'params': 79171, 'time_iter': 0.2997, 'accuracy': 0.9994, 'precision': 0.4248, 'recall': 0.2532, 'f1': 0.3173, 'macro-f1': 0.6585, 'micro-f1': 0.9994, 'auc': 0.9788, 'pr-auc': 0.2702}
+02:07:47 test: {'epoch': 27, 'time_epoch': 91.2661, 'loss': 0.01669319, 'lr': 0, 'params': 79171, 'time_iter': 0.318, 'accuracy': 0.9989, 'precision': 0.2771, 'recall': 0.3703, 'f1': 0.317, 'macro-f1': 0.6582, 'micro-f1': 0.9989, 'auc': 0.9707, 'pr-auc': 0.3363}
+02:07:47 > Epoch 27: took 667.7s (avg 525.6s) | Best so far: epoch 19	train_loss: 0.0112 train_f1: 0.2624	val_loss: 0.0130 val_f1: 0.3291	test_loss: 0.0137 test_f1: 0.3794
+02:15:37 train: {'epoch': 28, 'time_epoch': 156.2844, 'eta': 11118.6112, 'eta_hours': 3.0885, 'loss': 0.01046159, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3052, 'accuracy': 0.9996, 'precision': 0.5449, 'recall': 0.1973, 'f1': 0.2897, 'macro-f1': 0.6447, 'micro-f1': 0.9996, 'auc': 0.9808, 'pr-auc': 0.2213}
+02:23:27 train: {'epoch': 29, 'time_epoch': 157.3726, 'eta': 10963.8135, 'eta_hours': 3.0455, 'loss': 0.01068835, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3074, 'accuracy': 0.9996, 'precision': 0.5784, 'recall': 0.2213, 'f1': 0.3201, 'macro-f1': 0.66, 'micro-f1': 0.9996, 'auc': 0.979, 'pr-auc': 0.2397}
+02:31:17 train: {'epoch': 30, 'time_epoch': 156.0843, 'eta': 10805.9821, 'eta_hours': 3.0017, 'loss': 0.01053497, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3049, 'accuracy': 0.9996, 'precision': 0.6222, 'recall': 0.2096, 'f1': 0.3136, 'macro-f1': 0.6567, 'micro-f1': 0.9996, 'auc': 0.9781, 'pr-auc': 0.2275}
+02:39:07 train: {'epoch': 31, 'time_epoch': 157.3498, 'eta': 10650.9491, 'eta_hours': 2.9586, 'loss': 0.01018081, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3073, 'accuracy': 0.9996, 'precision': 0.5269, 'recall': 0.1919, 'f1': 0.2814, 'macro-f1': 0.6406, 'micro-f1': 0.9996, 'auc': 0.9804, 'pr-auc': 0.2211}
+02:40:49 val: {'epoch': 31, 'time_epoch': 96.4588, 'loss': 0.0126491, 'lr': 0, 'params': 79171, 'time_iter': 0.2996, 'accuracy': 0.9994, 'precision': 0.4457, 'recall': 0.2558, 'f1': 0.3251, 'macro-f1': 0.6624, 'micro-f1': 0.9994, 'auc': 0.9767, 'pr-auc': 0.2686}
+02:42:24 test: {'epoch': 31, 'time_epoch': 91.1549, 'loss': 0.01499278, 'lr': 0, 'params': 79171, 'time_iter': 0.3176, 'accuracy': 0.9988, 'precision': 0.2593, 'recall': 0.3741, 'f1': 0.3063, 'macro-f1': 0.6528, 'micro-f1': 0.9988, 'auc': 0.9753, 'pr-auc': 0.3497}
+02:42:24 > Epoch 31: took 667.7s (avg 524.8s) | Best so far: epoch 19	train_loss: 0.0112 train_f1: 0.2624	val_loss: 0.0130 val_f1: 0.3291	test_loss: 0.0137 test_f1: 0.3794
+02:50:14 train: {'epoch': 32, 'time_epoch': 156.2368, 'eta': 10493.5159, 'eta_hours': 2.9149, 'loss': 0.01072124, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3051, 'accuracy': 0.9996, 'precision': 0.6047, 'recall': 0.1918, 'f1': 0.2912, 'macro-f1': 0.6455, 'micro-f1': 0.9996, 'auc': 0.9784, 'pr-auc': 0.2235}
+02:58:05 train: {'epoch': 33, 'time_epoch': 157.5071, 'eta': 10338.619, 'eta_hours': 2.8718, 'loss': 0.01045256, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3076, 'accuracy': 0.9996, 'precision': 0.571, 'recall': 0.2242, 'f1': 0.322, 'macro-f1': 0.6609, 'micro-f1': 0.9996, 'auc': 0.9795, 'pr-auc': 0.2561}
+03:05:55 train: {'epoch': 34, 'time_epoch': 156.4176, 'eta': 10181.5497, 'eta_hours': 2.8282, 'loss': 0.01014628, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3055, 'accuracy': 0.9996, 'precision': 0.5462, 'recall': 0.2155, 'f1': 0.309, 'macro-f1': 0.6544, 'micro-f1': 0.9996, 'auc': 0.979, 'pr-auc': 0.2337}
+03:13:45 train: {'epoch': 35, 'time_epoch': 157.3068, 'eta': 10026.0973, 'eta_hours': 2.785, 'loss': 0.0107789, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9996, 'precision': 0.5691, 'recall': 0.183, 'f1': 0.277, 'macro-f1': 0.6384, 'micro-f1': 0.9996, 'auc': 0.9791, 'pr-auc': 0.2125}
+03:15:27 val: {'epoch': 35, 'time_epoch': 96.7443, 'loss': 0.01269671, 'lr': 0, 'params': 79171, 'time_iter': 0.3004, 'accuracy': 0.9994, 'precision': 0.5579, 'recall': 0.2442, 'f1': 0.3397, 'macro-f1': 0.6697, 'micro-f1': 0.9994, 'auc': 0.977, 'pr-auc': 0.2725}
+03:17:03 test: {'epoch': 35, 'time_epoch': 91.3818, 'loss': 0.01453359, 'lr': 0, 'params': 79171, 'time_iter': 0.3184, 'accuracy': 0.9994, 'precision': 0.5748, 'recall': 0.3641, 'f1': 0.4458, 'macro-f1': 0.7227, 'micro-f1': 0.9994, 'auc': 0.9752, 'pr-auc': 0.3733}
+03:17:03 > Epoch 35: took 668.4s (avg 524.2s) | Best so far: epoch 35	train_loss: 0.0108 train_f1: 0.2770	val_loss: 0.0127 val_f1: 0.3397	test_loss: 0.0145 test_f1: 0.4458
+03:24:53 train: {'epoch': 36, 'time_epoch': 156.3959, 'eta': 9868.9936, 'eta_hours': 2.7414, 'loss': 0.01091808, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3055, 'accuracy': 0.9996, 'precision': 0.5841, 'recall': 0.2037, 'f1': 0.3021, 'macro-f1': 0.6509, 'micro-f1': 0.9996, 'auc': 0.9792, 'pr-auc': 0.2303}
+03:32:43 train: {'epoch': 37, 'time_epoch': 156.5192, 'eta': 9712.1283, 'eta_hours': 2.6978, 'loss': 0.01054336, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3057, 'accuracy': 0.9996, 'precision': 0.5886, 'recall': 0.2004, 'f1': 0.299, 'macro-f1': 0.6494, 'micro-f1': 0.9996, 'auc': 0.9787, 'pr-auc': 0.2158}
+03:40:34 train: {'epoch': 38, 'time_epoch': 157.3031, 'eta': 9556.507, 'eta_hours': 2.6546, 'loss': 0.01025947, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9996, 'precision': 0.6141, 'recall': 0.2344, 'f1': 0.3393, 'macro-f1': 0.6695, 'micro-f1': 0.9996, 'auc': 0.979, 'pr-auc': 0.2576}
+03:48:24 train: {'epoch': 39, 'time_epoch': 156.091, 'eta': 9398.9833, 'eta_hours': 2.6108, 'loss': 0.01061148, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3049, 'accuracy': 0.9996, 'precision': 0.5212, 'recall': 0.1953, 'f1': 0.2842, 'macro-f1': 0.642, 'micro-f1': 0.9996, 'auc': 0.979, 'pr-auc': 0.2109}
+03:50:05 val: {'epoch': 39, 'time_epoch': 96.5637, 'loss': 0.0126107, 'lr': 0, 'params': 79171, 'time_iter': 0.2999, 'accuracy': 0.9995, 'precision': 0.6303, 'recall': 0.2325, 'f1': 0.3397, 'macro-f1': 0.6697, 'micro-f1': 0.9995, 'auc': 0.978, 'pr-auc': 0.2683}
+03:51:41 test: {'epoch': 39, 'time_epoch': 91.3541, 'loss': 0.01510287, 'lr': 0, 'params': 79171, 'time_iter': 0.3183, 'accuracy': 0.9993, 'precision': 0.4528, 'recall': 0.3466, 'f1': 0.3927, 'macro-f1': 0.6961, 'micro-f1': 0.9993, 'auc': 0.9738, 'pr-auc': 0.3445}
+03:51:41 > Epoch 39: took 667.0s (avg 523.8s) | Best so far: epoch 35	train_loss: 0.0108 train_f1: 0.2770	val_loss: 0.0127 val_f1: 0.3397	test_loss: 0.0145 test_f1: 0.4458
+03:59:32 train: {'epoch': 40, 'time_epoch': 157.5363, 'eta': 9243.6094, 'eta_hours': 2.5677, 'loss': 0.01036519, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3077, 'accuracy': 0.9996, 'precision': 0.6195, 'recall': 0.2061, 'f1': 0.3093, 'macro-f1': 0.6545, 'micro-f1': 0.9996, 'auc': 0.9816, 'pr-auc': 0.2284}
+04:07:21 train: {'epoch': 41, 'time_epoch': 156.0288, 'eta': 9086.0507, 'eta_hours': 2.5239, 'loss': 0.01006026, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3047, 'accuracy': 0.9996, 'precision': 0.5677, 'recall': 0.2184, 'f1': 0.3155, 'macro-f1': 0.6576, 'micro-f1': 0.9996, 'auc': 0.9796, 'pr-auc': 0.2424}
+04:15:12 train: {'epoch': 42, 'time_epoch': 157.334, 'eta': 8930.2933, 'eta_hours': 2.4806, 'loss': 0.01018145, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3073, 'accuracy': 0.9996, 'precision': 0.6074, 'recall': 0.2134, 'f1': 0.3158, 'macro-f1': 0.6578, 'micro-f1': 0.9996, 'auc': 0.9797, 'pr-auc': 0.2418}
+04:23:02 train: {'epoch': 43, 'time_epoch': 156.129, 'eta': 8772.9306, 'eta_hours': 2.4369, 'loss': 0.01100408, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3049, 'accuracy': 0.9995, 'precision': 0.5259, 'recall': 0.1955, 'f1': 0.2851, 'macro-f1': 0.6424, 'micro-f1': 0.9995, 'auc': 0.9794, 'pr-auc': 0.216}
+04:24:44 val: {'epoch': 43, 'time_epoch': 96.5311, 'loss': 0.01270745, 'lr': 0, 'params': 79171, 'time_iter': 0.2998, 'accuracy': 0.9995, 'precision': 0.6475, 'recall': 0.2338, 'f1': 0.3435, 'macro-f1': 0.6716, 'micro-f1': 0.9995, 'auc': 0.9782, 'pr-auc': 0.2686}
+04:26:20 test: {'epoch': 43, 'time_epoch': 91.4141, 'loss': 0.01552094, 'lr': 0, 'params': 79171, 'time_iter': 0.3185, 'accuracy': 0.9994, 'precision': 0.6242, 'recall': 0.3541, 'f1': 0.4519, 'macro-f1': 0.7258, 'micro-f1': 0.9994, 'auc': 0.9699, 'pr-auc': 0.3506}
+04:26:20 > Epoch 43: took 667.9s (avg 523.4s) | Best so far: epoch 43	train_loss: 0.0110 train_f1: 0.2851	val_loss: 0.0127 val_f1: 0.3435	test_loss: 0.0155 test_f1: 0.4519
+04:34:10 train: {'epoch': 44, 'time_epoch': 157.5677, 'eta': 8617.3812, 'eta_hours': 2.3937, 'loss': 0.01011455, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3077, 'accuracy': 0.9996, 'precision': 0.6006, 'recall': 0.22, 'f1': 0.3221, 'macro-f1': 0.6609, 'micro-f1': 0.9996, 'auc': 0.9793, 'pr-auc': 0.2493}
+04:42:01 train: {'epoch': 45, 'time_epoch': 156.6543, 'eta': 8460.6718, 'eta_hours': 2.3502, 'loss': 0.01055395, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.306, 'accuracy': 0.9996, 'precision': 0.6139, 'recall': 0.204, 'f1': 0.3062, 'macro-f1': 0.653, 'micro-f1': 0.9996, 'auc': 0.9794, 'pr-auc': 0.2246}
+04:49:51 train: {'epoch': 46, 'time_epoch': 157.2954, 'eta': 8304.6876, 'eta_hours': 2.3069, 'loss': 0.01059089, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3072, 'accuracy': 0.9996, 'precision': 0.6449, 'recall': 0.2288, 'f1': 0.3378, 'macro-f1': 0.6688, 'micro-f1': 0.9996, 'auc': 0.9806, 'pr-auc': 0.2616}
+04:57:41 train: {'epoch': 47, 'time_epoch': 156.0579, 'eta': 8147.3083, 'eta_hours': 2.2631, 'loss': 0.01033668, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3048, 'accuracy': 0.9996, 'precision': 0.5452, 'recall': 0.208, 'f1': 0.3011, 'macro-f1': 0.6504, 'micro-f1': 0.9996, 'auc': 0.9798, 'pr-auc': 0.2291}
+04:59:23 val: {'epoch': 47, 'time_epoch': 96.2169, 'loss': 0.01274586, 'lr': 0, 'params': 79171, 'time_iter': 0.2988, 'accuracy': 0.9995, 'precision': 0.7703, 'recall': 0.2091, 'f1': 0.3289, 'macro-f1': 0.6643, 'micro-f1': 0.9995, 'auc': 0.9779, 'pr-auc': 0.2576}
+05:00:58 test: {'epoch': 47, 'time_epoch': 91.2119, 'loss': 0.01505853, 'lr': 0, 'params': 79171, 'time_iter': 0.3178, 'accuracy': 0.9995, 'precision': 0.7528, 'recall': 0.3342, 'f1': 0.4629, 'macro-f1': 0.7313, 'micro-f1': 0.9995, 'auc': 0.9744, 'pr-auc': 0.348}
+05:00:58 > Epoch 47: took 667.0s (avg 523.1s) | Best so far: epoch 43	train_loss: 0.0110 train_f1: 0.2851	val_loss: 0.0127 val_f1: 0.3435	test_loss: 0.0155 test_f1: 0.4519
+05:08:49 train: {'epoch': 48, 'time_epoch': 157.8129, 'eta': 7991.8094, 'eta_hours': 2.2199, 'loss': 0.00991233, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3082, 'accuracy': 0.9996, 'precision': 0.6265, 'recall': 0.231, 'f1': 0.3376, 'macro-f1': 0.6687, 'micro-f1': 0.9996, 'auc': 0.9811, 'pr-auc': 0.2525}
+05:16:39 train: {'epoch': 49, 'time_epoch': 156.281, 'eta': 7834.6861, 'eta_hours': 2.1763, 'loss': 0.01030761, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3052, 'accuracy': 0.9996, 'precision': 0.594, 'recall': 0.2131, 'f1': 0.3136, 'macro-f1': 0.6567, 'micro-f1': 0.9996, 'auc': 0.9806, 'pr-auc': 0.2352}
+05:24:29 train: {'epoch': 50, 'time_epoch': 157.7173, 'eta': 7678.9758, 'eta_hours': 2.133, 'loss': 0.01032945, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.308, 'accuracy': 0.9996, 'precision': 0.5894, 'recall': 0.2114, 'f1': 0.3111, 'macro-f1': 0.6555, 'micro-f1': 0.9996, 'auc': 0.9811, 'pr-auc': 0.2407}
+05:32:19 train: {'epoch': 51, 'time_epoch': 156.3479, 'eta': 7521.9243, 'eta_hours': 2.0894, 'loss': 0.01062092, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3054, 'accuracy': 0.9995, 'precision': 0.5584, 'recall': 0.2211, 'f1': 0.3168, 'macro-f1': 0.6583, 'micro-f1': 0.9995, 'auc': 0.9812, 'pr-auc': 0.2446}
+05:34:01 val: {'epoch': 51, 'time_epoch': 96.7591, 'loss': 0.01264453, 'lr': 0, 'params': 79171, 'time_iter': 0.3005, 'accuracy': 0.9994, 'precision': 0.4787, 'recall': 0.2481, 'f1': 0.3268, 'macro-f1': 0.6632, 'micro-f1': 0.9994, 'auc': 0.978, 'pr-auc': 0.2704}
+05:35:38 test: {'epoch': 51, 'time_epoch': 91.6907, 'loss': 0.01599257, 'lr': 0, 'params': 79171, 'time_iter': 0.3195, 'accuracy': 0.9991, 'precision': 0.3491, 'recall': 0.3766, 'f1': 0.3623, 'macro-f1': 0.6809, 'micro-f1': 0.9991, 'auc': 0.9734, 'pr-auc': 0.3652}
+05:35:38 > Epoch 51: took 668.4s (avg 522.8s) | Best so far: epoch 43	train_loss: 0.0110 train_f1: 0.2851	val_loss: 0.0127 val_f1: 0.3435	test_loss: 0.0155 test_f1: 0.4519
+05:43:29 train: {'epoch': 52, 'time_epoch': 157.5247, 'eta': 7365.9429, 'eta_hours': 2.0461, 'loss': 0.00988267, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3077, 'accuracy': 0.9996, 'precision': 0.6225, 'recall': 0.2115, 'f1': 0.3157, 'macro-f1': 0.6578, 'micro-f1': 0.9996, 'auc': 0.9808, 'pr-auc': 0.2401}
+05:51:19 train: {'epoch': 53, 'time_epoch': 156.5827, 'eta': 7209.1019, 'eta_hours': 2.0025, 'loss': 0.01036356, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3058, 'accuracy': 0.9996, 'precision': 0.5836, 'recall': 0.2148, 'f1': 0.314, 'macro-f1': 0.6569, 'micro-f1': 0.9996, 'auc': 0.9813, 'pr-auc': 0.2355}
+05:59:09 train: {'epoch': 54, 'time_epoch': 157.3911, 'eta': 7052.9317, 'eta_hours': 1.9591, 'loss': 0.01004678, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3074, 'accuracy': 0.9996, 'precision': 0.5852, 'recall': 0.2303, 'f1': 0.3305, 'macro-f1': 0.6651, 'micro-f1': 0.9996, 'auc': 0.9808, 'pr-auc': 0.2495}
+06:06:59 train: {'epoch': 55, 'time_epoch': 156.1141, 'eta': 6895.7145, 'eta_hours': 1.9155, 'loss': 0.01003684, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3049, 'accuracy': 0.9996, 'precision': 0.6113, 'recall': 0.2291, 'f1': 0.3333, 'macro-f1': 0.6666, 'micro-f1': 0.9996, 'auc': 0.9819, 'pr-auc': 0.2591}
+06:08:40 val: {'epoch': 55, 'time_epoch': 96.2271, 'loss': 0.01281193, 'lr': 0, 'params': 79171, 'time_iter': 0.2988, 'accuracy': 0.9995, 'precision': 0.7671, 'recall': 0.2182, 'f1': 0.3397, 'macro-f1': 0.6697, 'micro-f1': 0.9995, 'auc': 0.9774, 'pr-auc': 0.2674}
+06:10:16 test: {'epoch': 55, 'time_epoch': 91.5158, 'loss': 0.01546474, 'lr': 0, 'params': 79171, 'time_iter': 0.3189, 'accuracy': 0.9995, 'precision': 0.706, 'recall': 0.3504, 'f1': 0.4683, 'macro-f1': 0.734, 'micro-f1': 0.9995, 'auc': 0.9709, 'pr-auc': 0.3582}
+06:10:16 > Epoch 55: took 667.1s (avg 522.6s) | Best so far: epoch 43	train_loss: 0.0110 train_f1: 0.2851	val_loss: 0.0127 val_f1: 0.3435	test_loss: 0.0155 test_f1: 0.4519
+06:18:06 train: {'epoch': 56, 'time_epoch': 156.3688, 'eta': 6738.7282, 'eta_hours': 1.8719, 'loss': 0.01040547, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3054, 'accuracy': 0.9996, 'precision': 0.6149, 'recall': 0.2091, 'f1': 0.3121, 'macro-f1': 0.6559, 'micro-f1': 0.9996, 'auc': 0.9801, 'pr-auc': 0.2394}
+06:25:57 train: {'epoch': 57, 'time_epoch': 157.4079, 'eta': 6582.5156, 'eta_hours': 1.8285, 'loss': 0.00995276, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3074, 'accuracy': 0.9996, 'precision': 0.6175, 'recall': 0.219, 'f1': 0.3233, 'macro-f1': 0.6616, 'micro-f1': 0.9996, 'auc': 0.9819, 'pr-auc': 0.2541}
+06:33:48 train: {'epoch': 58, 'time_epoch': 156.5931, 'eta': 6425.6963, 'eta_hours': 1.7849, 'loss': 0.01046514, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3058, 'accuracy': 0.9996, 'precision': 0.5464, 'recall': 0.2194, 'f1': 0.3131, 'macro-f1': 0.6564, 'micro-f1': 0.9996, 'auc': 0.9796, 'pr-auc': 0.2305}
+06:41:40 train: {'epoch': 59, 'time_epoch': 158.6801, 'eta': 6270.2759, 'eta_hours': 1.7417, 'loss': 0.01025116, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.3099, 'accuracy': 0.9996, 'precision': 0.6514, 'recall': 0.2219, 'f1': 0.331, 'macro-f1': 0.6654, 'micro-f1': 0.9996, 'auc': 0.9816, 'pr-auc': 0.2649}
+06:43:22 val: {'epoch': 59, 'time_epoch': 97.0965, 'loss': 0.013166, 'lr': 0, 'params': 79171, 'time_iter': 0.3015, 'accuracy': 0.9995, 'precision': 0.8173, 'recall': 0.2091, 'f1': 0.333, 'macro-f1': 0.6664, 'micro-f1': 0.9995, 'auc': 0.9775, 'pr-auc': 0.2641}
+06:44:18 Traceback (most recent call last):
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/runpy.py", line 197, in _run_module_as_main
+06:44:18     return _run_code(code, main_globals, None,
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/runpy.py", line 87, in _run_code
+06:44:18     exec(code, run_globals)
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/main.py", line 95, in <module>
+06:44:18     main()
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/main.py", line 89, in main
+06:44:18     train_dict[cfg.train.mode](loggers, loaders, model, optimizer, scheduler)
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/train/custom_train.py", line 229, in custom_train
+06:44:18     eval_epoch(loggers[i], loaders[i], model, split=split_names[i-1])
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/utils/_contextlib.py", line 115, in decorate_context
+06:44:18     return func(*args, **kwargs)
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/train/custom_train.py", line 105, in eval_epoch
+06:44:18     pred, true = model(batch)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/network/megagnn.py", line 114, in forward
+06:44:18     batch = self.gnn(batch)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/MEGA-GNN-TMLR/MegaGNN/network/megagnn.py", line 246, in forward
+06:44:18     x_dict_new = self.convs[i](x_dict, batch.edge_index_dict, batch.edge_attr_dict)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/conv/hetero_conv.py", line 158, in forward
+06:44:18     out = conv(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/conv/pna_conv.py", line 167, in forward
+06:44:18     out = self.propagate(edge_index, x=x, edge_attr=edge_attr)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/conv/message_passing.py", line 565, in propagate
+06:44:18     out = self.aggregate(out, **aggr_kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/conv/message_passing.py", line 618, in aggregate
+06:44:18     return self.aggr_module(inputs, index, ptr=ptr, dim_size=dim_size,
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/experimental.py", line 117, in wrapper
+06:44:18     return func(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/base.py", line 128, in __call__
+06:44:18     return super().__call__(x, index=index, ptr=ptr, dim_size=dim_size,
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/scaler.py", line 82, in forward
+06:44:18     out = self.aggr(x, index, ptr, dim_size, dim)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/experimental.py", line 117, in wrapper
+06:44:18     return func(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/base.py", line 128, in __call__
+06:44:18     return super().__call__(x, index=index, ptr=ptr, dim_size=dim_size,
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/multi.py", line 158, in forward
+06:44:18     outs = [aggr(x, index, ptr, dim_size, dim) for aggr in self.aggrs]
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/multi.py", line 158, in <listcomp>
+06:44:18     outs = [aggr(x, index, ptr, dim_size, dim) for aggr in self.aggrs]
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/experimental.py", line 117, in wrapper
+06:44:18     return func(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/base.py", line 128, in __call__
+06:44:18     return super().__call__(x, index=index, ptr=ptr, dim_size=dim_size,
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1511, in _wrapped_call_impl
+06:44:18     return self._call_impl(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch/nn/modules/module.py", line 1520, in _call_impl
+06:44:18     return forward_call(*args, **kwargs)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/basic.py", line 64, in forward
+06:44:18     return self.reduce(x, index, ptr, dim_size, dim, reduce='min')
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/nn/aggr/base.py", line 182, in reduce
+06:44:18     return scatter(x, index, dim, dim_size, reduce)
+06:44:18   File "/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/utils/_scatter.py", line 100, in scatter
+06:44:18     return src.new_zeros(size).scatter_reduce_(
+06:44:18 KeyboardInterrupt
