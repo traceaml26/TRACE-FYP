@@ -1,2 +1,3 @@
 {"epoch": 0, "time_epoch": 31.8327, "loss": 0.04525647, "lr": 0, "params": 79171, "time_iter": 0.1509, "accuracy": 0.9981, "precision": 0.0, "recall": 0.0, "f1": 0.0, "macro-f1": 0.4995, "micro-f1": 0.9981, "auc": 0.9531, "pr-auc": 0.0863}
 {"epoch": 3, "time_epoch": 31.8225, "loss": 0.02354458, "lr": 0, "params": 79171, "time_iter": 0.1508, "accuracy": 0.9986, "precision": 0.6577, "recall": 0.545, "f1": 0.5961, "macro-f1": 0.7977, "micro-f1": 0.9986, "auc": 0.9879, "pr-auc": 0.5899}
+{"epoch": 7, "time_epoch": 31.8941, "loss": 0.01700689, "lr": 0, "params": 79171, "time_iter": 0.1512, "accuracy": 0.9988, "precision": 0.6741, "recall": 0.7114, "f1": 0.6922, "macro-f1": 0.8458, "micro-f1": 0.9988, "auc": 0.9904, "pr-auc": 0.7095}
