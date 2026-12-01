@@ -95,6 +95,11 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   Budget DECIDED with user 26 Nov: 100 epochs + the same early-stop rule for seeds 1, 2
   and Multi-PNA (same protocol as seed 0).
   Launch each run together with scripts/autosave_and_early_stop_mega_run.sh in its own tmux.
+- Seed 1 DONE (cut short): attempt 1 stopped by user at epoch 23 (26 Nov); attempt 2
+  ended by PC shutdown after epoch 27 (30 Nov). Chosen by val F1: attempt 2 epoch 27,
+  val F1 0.669, test F1 0.760, test PR-AUC 0.754
+  (results/mega_pna_seed1_100_epochs/seed1_final_best_model_summary.md).
+- Seed 2 started 1 Dec 09:56 (tmux mega_seed2 + autosave_seed2).
   Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
 
 ## Plan, in order
