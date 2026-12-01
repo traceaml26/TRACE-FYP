@@ -510,3 +510,4 @@
 2026-12-01 15:28:47 val: {'epoch': 63, 'time_epoch': 33.5086, 'loss': 0.01251815, 'lr': 0, 'params': 79171, 'time_iter': 0.142, 'accuracy': 0.9992, 'precision': 0.6038, 'recall': 0.612, 'f1': 0.6079, 'macro-f1': 0.8037, 'micro-f1': 0.9992, 'auc': 0.989, 'pr-auc': 0.6255}
 2026-12-01 15:29:20 test: {'epoch': 63, 'time_epoch': 31.6826, 'loss': 0.01678679, 'lr': 0, 'params': 79171, 'time_iter': 0.1502, 'accuracy': 0.9987, 'precision': 0.6217, 'recall': 0.7467, 'f1': 0.6785, 'macro-f1': 0.8389, 'micro-f1': 0.9987, 'auc': 0.9895, 'pr-auc': 0.7523}
 2026-12-01 15:29:20 > Epoch 63: took 355.9s (avg 311.5s) | Best so far: epoch 35	train_loss: 0.0113 train_f1: 0.5755	val_loss: 0.0124 val_f1: 0.6620	test_loss: 0.0153 test_f1: 0.7435
+2026-12-01 15:31:13 STOPPED BY EARLY-STOP RULE
