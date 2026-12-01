@@ -1,0 +1,63 @@
+{
+  "model": "MEGA-PNA",
+  "dataset": "AMLworld HI-Small",
+  "n_seeds": 3,
+  "test_f1_mean_std": [
+    75.84,
+    1.4
+  ],
+  "test_pr_auc_mean_std": [
+    75.86,
+    0.47
+  ],
+  "val_f1_mean_std": [
+    66.66,
+    0.4
+  ],
+  "test_precision_mean_std": [
+    79.05,
+    3.77
+  ],
+  "test_recall_mean_std": [
+    72.96,
+    0.81
+  ],
+  "runs": [
+    {
+      "seed": 0,
+      "run": "mega_pna_seed0_100_epochs",
+      "best_epoch": 39,
+      "val_f1": 0.6689,
+      "val_pr_auc": 0.6168,
+      "test_f1": 0.7712,
+      "test_pr_auc": 0.763,
+      "test_precision": 0.8212,
+      "test_recall": 0.7269,
+      "test_roc_auc": 0.9903
+    },
+    {
+      "seed": 1,
+      "run": "mega_pna_seed1_100_epochs",
+      "best_epoch": 27,
+      "val_f1": 0.6689,
+      "val_pr_auc": 0.6082,
+      "test_f1": 0.7604,
+      "test_pr_auc": 0.7537,
+      "test_precision": 0.8018,
+      "test_recall": 0.7232,
+      "test_roc_auc": 0.9918
+    },
+    {
+      "seed": 2,
+      "run": "mega_pna_seed2_100_epochs",
+      "best_epoch": 35,
+      "val_f1": 0.662,
+      "val_pr_auc": 0.6153,
+      "test_f1": 0.7435,
+      "test_pr_auc": 0.7591,
+      "test_precision": 0.7484,
+      "test_recall": 0.7387,
+      "test_roc_auc": 0.9907
+    }
+  ]
+}

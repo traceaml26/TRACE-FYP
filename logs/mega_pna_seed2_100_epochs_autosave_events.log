@@ -34,3 +34,4 @@
 2026-12-01 15:31:04 new validation point (17 total)
 2026-12-01 15:31:08 saved + pushed
 2026-12-01 15:31:08 early-stop rule fired: - EARLY_STOP: yes (validation stalled (F1 and PR-AUC))
+2026-12-01 15:31:19 final save + push done; autosave exiting

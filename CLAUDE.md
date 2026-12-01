@@ -99,7 +99,12 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   ended by PC shutdown after epoch 27 (30 Nov). Chosen by val F1: attempt 2 epoch 27,
   val F1 0.669, test F1 0.760, test PR-AUC 0.754
   (results/mega_pna_seed1_100_epochs/seed1_final_best_model_summary.md).
-- Seed 2 started 1 Dec 09:56 (tmux mega_seed2 + autosave_seed2).
+- Seed 2 DONE 1 Dec 15:31: early stop at epoch 63, best val F1 0.662 at epoch 35,
+  test F1 0.744.
+- MEGA-PNA 3-seed result: test F1 75.84 ± 1.40, test PR-AUC 75.86 ± 0.47 (paper 74.01 ± 1.55)
+  in results/mega_pna_hi_small_3_seeds_final_test_scores.md (+ .json).
+- Next: Multi-PNA seed 0 (side benchmark), then E3 pipeline (MEGA inference scores,
+  identifier generator, B2 linkage, fusion, sweep).
   Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
 
 ## Plan, in order
