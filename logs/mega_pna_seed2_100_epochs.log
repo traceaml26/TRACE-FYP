@@ -395,3 +395,13 @@
 2026-12-01 10:02:52 test: {'epoch': 0, 'time_epoch': 31.8161, 'loss': 0.05054379, 'lr': 0, 'params': 79171, 'time_iter': 0.1508, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.9409, 'pr-auc': 0.0457}
 2026-12-01 10:02:52 ...computing epoch stats took: 0.70s
 2026-12-01 10:02:52 > Epoch 0: took 361.0s (avg 361.0s) | Best so far: epoch 0	train_loss: 0.1347 train_f1: 0.0009	val_loss: 0.0326 val_f1: 0.0000	test_loss: 0.0505 test_f1: 0.0000
+2026-12-01 10:07:44 /home/trace0609/miniconda3/envs/megagnn/lib/python3.9/site-packages/sklearn/metrics/_classification.py:1469: UndefinedMetricWarning: Precision is ill-defined and being set to 0.0 due to no predicted samples. Use `zero_division` parameter to control this behavior.
+2026-12-01 10:07:44   _warn_prf(average, modifier, msg_start, len(result))
+2026-12-01 10:07:45 train: {'epoch': 1, 'time_epoch': 79.9062, 'eta': 7784.0848, 'eta_hours': 2.1622, 'loss': 0.02263432, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1561, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.923, 'pr-auc': 0.0527}
+2026-12-01 10:07:45 ...computing epoch stats took: 1.62s
+2026-12-01 10:12:37 train: {'epoch': 2, 'time_epoch': 78.0379, 'eta': 7659.662, 'eta_hours': 2.1277, 'loss': 0.01842379, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.1524, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.9645, 'pr-auc': 0.1434}
+2026-12-01 10:12:37 ...computing epoch stats took: 1.63s
+2026-12-01 10:17:30 train: {'epoch': 3, 'time_epoch': 79.3736, 'eta': 7590.4895, 'eta_hours': 2.1085, 'loss': 0.01535638, 'lr': 0.0008, 'params': 79171, 'time_iter': 0.155, 'accuracy': 0.9992, 'precision': 0.5044, 'recall': 0.1751, 'f1': 0.26, 'macro-f1': 0.6298, 'micro-f1': 0.9992, 'auc': 0.9784, 'pr-auc': 0.2385}
+2026-12-01 10:18:03 val: {'epoch': 3, 'time_epoch': 32.682, 'loss': 0.0163742, 'lr': 0, 'params': 79171, 'time_iter': 0.1385, 'accuracy': 0.9989, 'precision': 0.4995, 'recall': 0.5068, 'f1': 0.5031, 'macro-f1': 0.7513, 'micro-f1': 0.9989, 'auc': 0.9847, 'pr-auc': 0.4571}
+2026-12-01 10:18:35 test: {'epoch': 3, 'time_epoch': 31.1196, 'loss': 0.02028473, 'lr': 0, 'params': 79171, 'time_iter': 0.1475, 'accuracy': 0.9983, 'precision': 0.5434, 'recall': 0.6648, 'f1': 0.598, 'macro-f1': 0.7986, 'micro-f1': 0.9983, 'auc': 0.9897, 'pr-auc': 0.6373}
+2026-12-01 10:18:36 > Epoch 3: took 358.4s (avg 326.2s) | Best so far: epoch 3	train_loss: 0.0154 train_f1: 0.2600	val_loss: 0.0164 val_f1: 0.5031	test_loss: 0.0203 test_f1: 0.5980
