@@ -1,0 +1,1 @@
+{"epoch": 0, "time_epoch": 119.9053, "eta": 11870.6277, "eta_hours": 3.2974, "loss": 0.42294053, "lr": 0.0008, "params": 59971, "time_iter": 0.2346, "accuracy": 0.737, "precision": 0.0006, "recall": 0.2053, "f1": 0.0012, "macro-f1": 0.4249, "micro-f1": 0.737, "auc": 0.4522, "pr-auc": 0.0007}
