@@ -13,10 +13,14 @@
 #   results: ~/MEGA-GNN-TMLR/results_<model>_seed<S>_<E>_epochs/<config>/<seed>/
 #            (copy into the repo with save_mega_run_progress.sh)
 #
-# Deviations from the paper (report them):
-#   batch 4096 x accumulation 8 (paper 8192 x 4: 8192 runs out of GPU memory under WSL);
-#   512 iterations/epoch (paper 256) so each epoch still sees ~2.1M transactions;
-#   epoch budget <E> (paper 400) plus our early-stop rule
+# Batch settings are PER MODEL:
+#   mega_pna:  batch 4096 x accumulation 8, 512 iterations/epoch. Deviation: paper config
+#              is 8192 x 4 x 256, which runs out of GPU memory under WSL; ours keeps the
+#              same 32,768 tx per update and ~2.1M tx per epoch.
+#   multi_pna: the paper config's own 2048 x 4, 256 iterations/epoch (8,192 tx per
+#              update, ~0.5M tx per epoch). Fits in memory, so no deviation. (Fixed 2 Dec:
+#              the first Multi-PNA attempt wrongly used MEGA's settings.)
+# Other deviations (report them): epoch budget <E> (paper 400) plus our early-stop rule
 #   (scripts/summarise_mega_validation_progress.py); 6 data-loader workers (speed only).
 set -euo pipefail
 
@@ -26,8 +30,8 @@ EPOCHS="${3:?epochs}"
 NUM_WORKERS="${NUM_WORKERS:-6}"
 
 case "$MODEL" in
-  mega_pna)  CFG=configs/PNA/AML-Small-HI-MEGA-PNA.yaml ;;
-  multi_pna) CFG=configs/PNA/AML-Small-HI-Multi-PNA.yaml ;;
+  mega_pna)  CFG=configs/PNA/AML-Small-HI-MEGA-PNA.yaml;  BATCH=4096; ACCUM=8; ITERS=512 ;;
+  multi_pna) CFG=configs/PNA/AML-Small-HI-Multi-PNA.yaml; BATCH=2048; ACCUM=4; ITERS=256 ;;
   *) echo "unknown model: $MODEL (use mega_pna or multi_pna)"; exit 1 ;;
 esac
 
@@ -45,16 +49,16 @@ cd "$HOME/MEGA-GNN-TMLR"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True   # less GPU memory fragmentation
 
 {
-  echo "START $(date '+%F %T') | $RUN | cfg $CFG | workers $NUM_WORKERS"
+  echo "START $(date '+%F %T') | $RUN | cfg $CFG | batch $BATCH x accum $ACCUM, $ITERS iters/epoch | workers $NUM_WORKERS"
   python -u -m MegaGNN.main --cfg "$CFG" \
     dataset.dir "$HOME/data" \
     out_dir "$OUT_DIR" \
     wandb.use False \
     seed "$SEED" \
     optim.max_epoch "$EPOCHS" \
-    train.batch_size 4096 \
-    optim.batch_accumulation 8 \
-    train.iter_per_epoch 512 \
+    train.batch_size "$BATCH" \
+    optim.batch_accumulation "$ACCUM" \
+    train.iter_per_epoch "$ITERS" \
     num_workers "$NUM_WORKERS" 2>&1
   echo "END $(date '+%F %T')"
 } | while IFS= read -r line; do echo "$(date '+%F %T') $line"; done | tee "$LOG"
