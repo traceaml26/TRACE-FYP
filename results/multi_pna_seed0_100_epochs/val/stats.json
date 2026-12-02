@@ -1,1 +1,2 @@
 {"epoch": 0, "time_epoch": 67.9472, "loss": 0.05604496, "lr": 0, "params": 59971, "time_iter": 0.144, "accuracy": 0.9989, "precision": 0.0, "recall": 0.0, "f1": 0.0, "macro-f1": 0.4997, "micro-f1": 0.9989, "auc": 0.5087, "pr-auc": 0.0011}
+{"epoch": 3, "time_epoch": 68.3216, "loss": 0.04462704, "lr": 0, "params": 59971, "time_iter": 0.1447, "accuracy": 0.9989, "precision": 0.0, "recall": 0.0, "f1": 0.0, "macro-f1": 0.4997, "micro-f1": 0.9989, "auc": 0.7423, "pr-auc": 0.0027}
