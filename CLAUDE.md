@@ -103,8 +103,10 @@ results/baseline_xgboost_with_graph_features/test_scores_3_seeds.json.
   test F1 0.744.
 - MEGA-PNA 3-seed result: test F1 75.84 ± 1.40, test PR-AUC 75.86 ± 0.47 (paper 74.01 ± 1.55)
   in results/mega_pna_hi_small_3_seeds_final_test_scores.md (+ .json).
-- Next: Multi-PNA seed 0 (side benchmark), then E3 pipeline (MEGA inference scores,
-  identifier generator, B2 linkage, fusion, sweep).
+- Multi-PNA+EU seed 0 (edge_updates, ports, reverse_mp on) started 2 Dec 11:57, tmux
+  multi_pna_seed0 + autosave_multi_pna_seed0; planned stop 15:40 (lab PC shuts down
+  16:00), so it will likely end on the time limit (~38 epochs), not the early-stop rule.
+- Next: E3 pipeline (MEGA inference scores, identifier generator, B2 linkage, fusion, sweep).
   Save progress: scripts/save_mega_run_progress.sh (repo results + D: + checkpoint + commit).
 
 ## Plan, in order
