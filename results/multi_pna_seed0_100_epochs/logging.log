@@ -366,3 +366,11 @@ val: {'epoch': 0, 'time_epoch': 54.0893, 'loss': 0.0567871, 'lr': 0, 'params': 5
 test: {'epoch': 0, 'time_epoch': 54.4329, 'loss': 0.09994354, 'lr': 0, 'params': 59971, 'time_iter': 0.258, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.4465, 'pr-auc': 0.0016}
 ...computing epoch stats took: 0.71s
 > Epoch 0: took 574.8s (avg 574.8s) | Best so far: epoch 0	train_loss: 0.4229 train_f1: 0.0012	val_loss: 0.0568 val_f1: 0.0000	test_loss: 0.0999 test_f1: 0.0000
+train: {'epoch': 1, 'time_epoch': 120.6246, 'eta': 11785.9649, 'eta_hours': 3.2739, 'loss': 0.04382321, 'lr': 0.0008, 'params': 59971, 'time_iter': 0.2356, 'accuracy': 0.999, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.999, 'auc': 0.5259, 'pr-auc': 0.0009}
+...computing epoch stats took: 1.60s
+train: {'epoch': 2, 'time_epoch': 119.6031, 'eta': 11644.3016, 'eta_hours': 3.2345, 'loss': 0.03989606, 'lr': 0.0008, 'params': 59971, 'time_iter': 0.2336, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.5725, 'pr-auc': 0.001}
+...computing epoch stats took: 1.55s
+train: {'epoch': 3, 'time_epoch': 119.0967, 'eta': 11501.5141, 'eta_hours': 3.1949, 'loss': 0.03594587, 'lr': 0.0008, 'params': 59971, 'time_iter': 0.2326, 'accuracy': 0.9992, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4998, 'micro-f1': 0.9992, 'auc': 0.6599, 'pr-auc': 0.0014}
+val: {'epoch': 3, 'time_epoch': 54.2972, 'loss': 0.04316442, 'lr': 0, 'params': 59971, 'time_iter': 0.2301, 'accuracy': 0.9989, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4997, 'micro-f1': 0.9989, 'auc': 0.7962, 'pr-auc': 0.0028}
+test: {'epoch': 3, 'time_epoch': 53.8585, 'loss': 0.07262484, 'lr': 0, 'params': 59971, 'time_iter': 0.2553, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.7141, 'pr-auc': 0.0034}
+> Epoch 3: took 575.7s (avg 524.0s) | Best so far: epoch 0	train_loss: 0.4229 train_f1: 0.0012	val_loss: 0.0568 val_f1: 0.0000	test_loss: 0.0999 test_f1: 0.0000
