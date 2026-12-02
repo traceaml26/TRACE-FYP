@@ -395,3 +395,4 @@
 2026-12-02 12:33:48   _warn_prf(average, modifier, msg_start, len(result))
 2026-12-02 12:33:49 test: {'epoch': 3, 'time_epoch': 53.8585, 'loss': 0.07262484, 'lr': 0, 'params': 59971, 'time_iter': 0.2553, 'accuracy': 0.9981, 'precision': 0.0, 'recall': 0.0, 'f1': 0.0, 'macro-f1': 0.4995, 'micro-f1': 0.9981, 'auc': 0.7141, 'pr-auc': 0.0034}
 2026-12-02 12:33:49 > Epoch 3: took 575.7s (avg 524.0s) | Best so far: epoch 0	train_loss: 0.4229 train_f1: 0.0012	val_loss: 0.0568 val_f1: 0.0000	test_loss: 0.0999 test_f1: 0.0000
+2026-12-02 12:35:51 STOPPED: wrong batch settings (MEGA's 4096x8x512 instead of Multi-PNA's 2048x4x256); restarted with correct ones
