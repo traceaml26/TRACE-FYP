@@ -1,0 +1,32 @@
+[     0 s] 370 attempts, 210 merged groups; rings.csv matches the patterns file
+[     4 s] seed 0: val 965,524 transfers, 76 rings; test 863,900 transfers, 135 rings; test_before_cut 862,792 transfers, 68 rings
+[     5 s] seed 0: GNN alone theta_M 0.562 (val account F1 0.648), gamma 0.05, test ring recall 0.793
+[     6 s] seed 0 level 100%: B2 test ring recall 0.830 (112/135), 209 B2 groups
+[     8 s] seed 0 level  75%: B2 test ring recall 0.770 (104/135), 208 B2 groups
+[    10 s] seed 0 level  50%: B2 test ring recall 0.570 (77/135), 230 B2 groups
+[    11 s] seed 0 level  25%: B2 test ring recall 0.126 (17/135), 273 B2 groups
+[    13 s] seed 0 level  10%: B2 test ring recall 0.015 (2/135), 165 B2 groups
+[    15 s] seed 0 level   0%: B2 test ring recall 0.000 (0/135), 0 B2 groups
+[    19 s] seed 0 full_trace: weights {'w_M': 10.849, 'w_L': 3.0332, 'w_logN': 0.0849, 'b': -6.325}, theta_s 0.435, gamma 0.05; test ring recall by level 100%:0.815 75%:0.815 50%:0.815 25%:0.807 10%:0.800 0%:0.793
+[    22 s] seed 0 full_trace_without_N: weights {'w_M': 10.852, 'w_L': 3.3233, 'b': -6.3247}, theta_s 0.435, gamma 0.05; test ring recall by level 100%:0.815 75%:0.815 50%:0.815 25%:0.807 10%:0.800 0%:0.793
+[    27 s] seed 1: val 965,524 transfers, 76 rings; test 863,900 transfers, 135 rings; test_before_cut 862,792 transfers, 68 rings
+[    28 s] seed 1: GNN alone theta_M 0.465 (val account F1 0.651), gamma 0.05, test ring recall 0.770
+[    30 s] seed 1 level 100%: B2 test ring recall 0.778 (105/135), 209 B2 groups
+[    32 s] seed 1 level  75%: B2 test ring recall 0.770 (104/135), 209 B2 groups
+[    33 s] seed 1 level  50%: B2 test ring recall 0.600 (81/135), 231 B2 groups
+[    35 s] seed 1 level  25%: B2 test ring recall 0.133 (18/135), 273 B2 groups
+[    37 s] seed 1 level  10%: B2 test ring recall 0.044 (6/135), 166 B2 groups
+[    39 s] seed 1 level   0%: B2 test ring recall 0.000 (0/135), 0 B2 groups
+[    43 s] seed 1 full_trace: weights {'w_M': 10.8561, 'w_L': 3.3592, 'w_logN': 0.0048, 'b': -6.2576}, theta_s 0.212, gamma 0.05; test ring recall by level 100%:0.778 75%:0.778 50%:0.778 25%:0.778 10%:0.778 0%:0.778
+[    47 s] seed 1 full_trace_without_N: weights {'w_M': 10.8564, 'w_L': 3.3752, 'b': -6.2575}, theta_s 0.210, gamma 0.05; test ring recall by level 100%:0.778 75%:0.770 50%:0.778 25%:0.778 10%:0.778 0%:0.778
+[    52 s] seed 2: val 965,524 transfers, 76 rings; test 863,900 transfers, 135 rings; test_before_cut 862,792 transfers, 68 rings
+[    53 s] seed 2: GNN alone theta_M 0.600 (val account F1 0.652), gamma 0.05, test ring recall 0.822
+[    54 s] seed 2 level 100%: B2 test ring recall 0.778 (105/135), 209 B2 groups
+[    56 s] seed 2 level  75%: B2 test ring recall 0.733 (99/135), 209 B2 groups
+[    58 s] seed 2 level  50%: B2 test ring recall 0.615 (83/135), 214 B2 groups
+[    60 s] seed 2 level  25%: B2 test ring recall 0.185 (25/135), 280 B2 groups
+[    61 s] seed 2 level  10%: B2 test ring recall 0.015 (2/135), 157 B2 groups
+[    63 s] seed 2 level   0%: B2 test ring recall 0.000 (0/135), 0 B2 groups
+[    67 s] seed 2 full_trace: weights {'w_M': 9.399, 'w_L': 3.2199, 'w_logN': 0.0287, 'b': -6.2619}, theta_s 0.774, gamma 0.05; test ring recall by level 100%:0.822 75%:0.822 50%:0.822 25%:0.815 10%:0.807 0%:0.807
+[    71 s] seed 2 full_trace_without_N: weights {'w_M': 9.4001, 'w_L': 3.3157, 'b': -6.2618}, theta_s 0.774, gamma 0.05; test ring recall by level 100%:0.822 75%:0.822 50%:0.822 25%:0.815 10%:0.807 0%:0.807
+[    72 s] saved results/identifier_sweep_e3_hi_small_mega_pna_3_seeds_overlay_v1_1_sensitivity_bg0/identifier_sweep_summary.md and identifier_sweep_results.json

@@ -1,0 +1,79 @@
+{
+  "what": "MEGA-PNA edge scores for the identifier sweep (E3); M = mean laundering probability over draws",
+  "run_dir": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-hi-small-runs-for-score-export/results/mega_pna_seed0_100_epochs",
+  "checkpoint": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-hi-small-runs-for-score-export/results/mega_pna_seed0_100_epochs/best_model_checkpoint/39.ckpt",
+  "checkpoint_epoch": 39,
+  "checkpoint_sha256": "aca1261812c58000d4a03fdc73bf9023b3303b71bbd8e3f855c68b62a84dde31",
+  "training_seed": 0,
+  "dataset": "Small-HI",
+  "transactions_csv": "/kaggle/input/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml/HI-Small_Trans.csv",
+  "transactions_csv_sha256": "b19d39f515523373f991b689c07e11e7b0b95c17a2c27a87d91584ae16c5b040",
+  "output": "/kaggle/working/mega_pna_edge_scores/mega_pna_hi_small_seed0_epoch39_edge_scores_val_test.csv.gz",
+  "output_sha256": "c78d419bde88964ca43862a9f0e5fcbcfb221c425f31c3f98df43b1fe4c5b540",
+  "sampling_draws": 1,
+  "sampling_seed": 0,
+  "device": "cuda:0",
+  "num_workers": 3,
+  "batch_size": 4096,
+  "coverage": {
+    "val": {
+      "transfers": 965524,
+      "scored": 965468,
+      "laundering": 1036,
+      "laundering_scored": 1036
+    },
+    "test": {
+      "transfers": 863900,
+      "scored": 863059,
+      "laundering": 1611,
+      "laundering_scored": 1611
+    }
+  },
+  "self_check_against_training_run": {
+    "val": {
+      "export": {
+        "f1": 0.6667,
+        "pr-auc": 0.6162,
+        "auc": 0.9888
+      },
+      "training_run": {
+        "f1": 0.6689,
+        "pr-auc": 0.6168,
+        "auc": 0.9889
+      },
+      "difference": {
+        "f1": -0.0022,
+        "pr-auc": -0.0006,
+        "auc": -0.0001
+      },
+      "within_0.01": true
+    },
+    "test": {
+      "export": {
+        "f1": 0.7713,
+        "pr-auc": 0.7632,
+        "auc": 0.9903
+      },
+      "training_run": {
+        "f1": 0.7712,
+        "pr-auc": 0.763,
+        "auc": 0.9903
+      },
+      "difference": {
+        "f1": 0.0001,
+        "pr-auc": 0.0002,
+        "auc": -0.0
+      },
+      "within_0.01": true
+    }
+  },
+  "versions": {
+    "python": "3.9.23",
+    "torch": "2.2.2+cu118",
+    "torch_geometric": "2.5.2",
+    "pandas": "2.0.3",
+    "numpy": "1.26.4",
+    "mega_commit": "770a8919cc64a19fdf4a4de470f3176d6a62ccbc"
+  },
+  "runtime_seconds": 212.4
+}

@@ -1,0 +1,7 @@
+# Python packages for run_identifier_sweep.py (any CPU; not needed for the MEGA score export,
+# which runs in conda env "megagnn"). Tested 4 Dec 2026 with Python 3.14, pandas 3.1.1,
+# numpy 2.5.5, igraph 1.0.0, leidenalg 0.12.0.
+numpy
+pandas
+python-igraph
+leidenalg

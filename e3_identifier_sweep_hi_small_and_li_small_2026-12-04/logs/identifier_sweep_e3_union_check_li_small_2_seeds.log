@@ -1,0 +1,42 @@
+seed 0: theta_M 0.408, gamma 0.02, GNN finds 25/37
+  level 100%: GNN 25, B2 26, both 18, only B2 8, union 33 | pooled 33 (precision 0.021) | filtered 29 (precision 0.207, 217 rings)
+  level  75%: GNN 25, B2 24, both 17, only B2 7, union 32 | pooled 32 (precision 0.021) | filtered 29 (precision 0.204, 216 rings)
+  level  50%: GNN 25, B2 19, both 14, only B2 5, union 30 | pooled 30 (precision 0.018) | filtered 29 (precision 0.189, 217 rings)
+  level  25%: GNN 25, B2 10, both 8, only B2 2, union 27 | pooled 27 (precision 0.014) | filtered 27 (precision 0.145, 228 rings)
+  level  10%: GNN 25, B2 1, both 1, only B2 0, union 25 | pooled 25 (precision 0.011) | filtered 25 (precision 0.122, 205 rings)
+  level   0%: GNN 25, B2 1, both 1, only B2 0, union 25 | pooled 25 (precision 0.011) | filtered 25 (precision 0.139, 180 rings)
+seed 1: theta_M 0.437, gamma 0.001, GNN finds 21/37
+  level 100%: GNN 21, B2 27, both 17, only B2 10, union 31 | pooled 31 (precision 0.020) | filtered 26 (precision 0.183, 218 rings)
+  level  75%: GNN 21, B2 24, both 15, only B2 9, union 30 | pooled 30 (precision 0.018) | filtered 26 (precision 0.175, 217 rings)
+  level  50%: GNN 21, B2 13, both 8, only B2 5, union 26 | pooled 26 (precision 0.014) | filtered 24 (precision 0.137, 219 rings)
+  level  25%: GNN 21, B2 7, both 4, only B2 3, union 24 | pooled 24 (precision 0.011) | filtered 23 (precision 0.116, 216 rings)
+  level  10%: GNN 21, B2 0, both 0, only B2 0, union 21 | pooled 21 (precision 0.008) | filtered 21 (precision 0.091, 209 rings)
+  level   0%: GNN 21, B2 0, both 0, only B2 0, union 21 | pooled 21 (precision 0.009) | filtered 21 (precision 0.103, 184 rings)
+# E3 union check: B2 linkage rings vs GNN rings (HI-Small test attempts)
+
+Seeds 0, 1 · 37 true test rings · mean ± sd over seeds · theta_M and Leiden gamma from validation (as in the main sweep).
+
+## Which rings each method finds
+
+| Level | GNN finds | B2 finds | Both | Only GNN | Only B2 | Neither | Union (ceiling) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100% | 23.0 ± 2.8 | 26.5 ± 0.7 | 17.5 ± 0.7 | 5.5 ± 2.1 | 9.0 ± 1.4 | 5.0 ± 1.4 | 32.0 ± 1.4 |
+| 75% | 23.0 ± 2.8 | 24.0 ± 0.0 | 16.0 ± 1.4 | 7.0 ± 1.4 | 8.0 ± 1.4 | 6.0 ± 1.4 | 31.0 ± 1.4 |
+| 50% | 23.0 ± 2.8 | 16.0 ± 4.2 | 11.0 ± 4.2 | 12.0 ± 1.4 | 5.0 ± 0.0 | 9.0 ± 2.8 | 28.0 ± 2.8 |
+| 25% | 23.0 ± 2.8 | 8.5 ± 2.1 | 6.0 ± 2.8 | 17.0 ± 0.0 | 2.5 ± 0.7 | 11.5 ± 2.1 | 25.5 ± 2.1 |
+| 10% | 23.0 ± 2.8 | 0.5 ± 0.7 | 0.5 ± 0.7 | 22.5 ± 2.1 | 0.0 ± 0.0 | 14.0 ± 2.8 | 23.0 ± 2.8 |
+| 0% | 23.0 ± 2.8 | 0.5 ± 0.7 | 0.5 ± 0.7 | 22.5 ± 2.1 | 0.0 ± 0.0 | 14.0 ± 2.8 | 23.0 ± 2.8 |
+
+## What pooling the two ring sets would cost
+
+| Level | GNN alone: found / precision / rings | Pool all: found / precision / rings | Pool, B2 groups with ≥1 flagged member: found / precision / rings |
+| --- | --- | --- | --- |
+| 100% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 32.0 ± 1.4 / 0.020 ± 0.001 / 2298 ± 1 | 27.5 ± 2.1 / 0.195 ± 0.017 / 218 ± 1 |
+| 75% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 31.0 ± 1.4 / 0.019 ± 0.002 / 2291 ± 1 | 27.5 ± 2.1 / 0.189 ± 0.020 / 216 ± 1 |
+| 50% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 28.0 ± 2.8 / 0.016 ± 0.003 / 2294 ± 6 | 26.5 ± 3.5 / 0.163 ± 0.037 / 218 ± 1 |
+| 25% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 25.5 ± 2.1 / 0.013 ± 0.002 / 2294 ± 4 | 25.0 ± 2.8 / 0.130 ± 0.021 / 222 ± 8 |
+| 10% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 23.0 ± 2.8 / 0.010 ± 0.002 / 2269 ± 3 | 23.0 ± 2.8 / 0.106 ± 0.022 / 207 ± 3 |
+| 0% | 23.0 ± 2.8 / 0.128 ± 0.018 / 168 ± 4 | 23.0 ± 2.8 / 0.010 ± 0.002 / 2226 ± 1 | 23.0 ± 2.8 / 0.121 ± 0.025 / 182 ± 3 |
+
+Diagnostic only; the E3 results are unchanged.
+

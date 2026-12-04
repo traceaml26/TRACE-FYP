@@ -1,0 +1,15 @@
+/tmp/megagnn_env/lib/python3.9/site-packages/outdated/__init__.py:36: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+/tmp/megagnn_env/lib/python3.9/site-packages/torch_geometric/graphgym/imports.py:14: UserWarning: Please install 'pytorch_lightning' via  'pip install pytorch_lightning' in order to use GraphGym
+  warnings.warn("Please install 'pytorch_lightning' via  "
+Load dataset
+Create train loader
+Create val/test loader
+09:20:29 run mega_pna_seed2_100_epochs: dataset Small-HI, seed 2, checkpoint epoch 35, device cuda:0
+09:20:46 all 5,078,345 cache positions matched to rows of HI-Small_Trans.csv (time, payer, payee and label agree on every transfer)
+09:22:01 val: draw 1/1 done in 75 s, 99.9942% of 965,524 transfers scored so far
+09:22:03 val: export F1 0.6631 PR-AUC 0.6152 | training run {'f1': 0.662, 'pr-auc': 0.6153, 'auc': 0.9889} | OK
+09:23:14 test: draw 1/1 done in 71 s, 99.9027% of 863,900 transfers scored so far
+09:23:16 test: export F1 0.7445 PR-AUC 0.7599 | training run {'f1': 0.7435, 'pr-auc': 0.7591, 'auc': 0.9907} | OK
+09:23:45 wrote /kaggle/working/mega_pna_edge_scores/mega_pna_hi_small_seed2_epoch35_edge_scores_val_test.csv.gz
+09:23:47 done in 208 s; manifest mega_pna_hi_small_seed2_epoch35_edge_scores_manifest.json

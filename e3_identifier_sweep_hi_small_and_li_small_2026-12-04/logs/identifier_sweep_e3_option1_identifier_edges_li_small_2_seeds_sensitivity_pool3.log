@@ -1,0 +1,68 @@
+[     6 s] seed 0: theta_M 0.408, GNN gamma 0.02, GNN finds 25/37 (option 1 with no identifiers reproduces it exactly)
+[    23 s] seed 0: identifier pairs per level (val) 100%:17,111 75%:13,151 50%:9,775 25%:7,080 10%:6,371 0%:6,249
+[    49 s] seed 0: chosen alpha 0.5, w_id 1.0, gamma 0.02 (val ring F1 0.203 vs GNN-alone setting 0.126)
+[    49 s] seed 0 level 100%: option 1 finds 28/37 (precision 0.208, 130 rings, 591 accounts) | GNN 25 | B2 24
+[    49 s] seed 0 level  75%: option 1 finds 28/37 (precision 0.197, 137 rings, 591 accounts) | GNN 25 | B2 22
+[    49 s] seed 0 level  50%: option 1 finds 28/37 (precision 0.182, 148 rings, 587 accounts) | GNN 25 | B2 17
+[    49 s] seed 0 level  25%: option 1 finds 28/37 (precision 0.172, 157 rings, 583 accounts) | GNN 25 | B2 7
+[    49 s] seed 0 level  10%: option 1 finds 26/37 (precision 0.152, 165 rings, 571 accounts) | GNN 25 | B2 1
+[    49 s] seed 0 level   0%: option 1 finds 25/37 (precision 0.141, 170 rings, 568 accounts) | GNN 25 | B2 1
+[    55 s] seed 1: theta_M 0.437, GNN gamma 0.001, GNN finds 21/37 (option 1 with no identifiers reproduces it exactly)
+[    73 s] seed 1: identifier pairs per level (val) 100%:15,244 75%:11,586 50%:7,765 25%:5,222 10%:4,596 0%:4,440
+[    97 s] seed 1: chosen alpha 0.25, w_id 3.0, gamma 0.02 (val ring F1 0.236 vs GNN-alone setting 0.164)
+[    97 s] seed 1 level 100%: option 1 finds 25/37 (precision 0.192, 120 rings, 664 accounts) | GNN 21 | B2 24
+[    98 s] seed 1 level  75%: option 1 finds 25/37 (precision 0.193, 119 rings, 659 accounts) | GNN 21 | B2 22
+[    98 s] seed 1 level  50%: option 1 finds 25/37 (precision 0.177, 130 rings, 648 accounts) | GNN 21 | B2 11
+[    98 s] seed 1 level  25%: option 1 finds 26/37 (precision 0.166, 145 rings, 622 accounts) | GNN 21 | B2 3
+[    98 s] seed 1 level  10%: option 1 finds 25/37 (precision 0.140, 164 rings, 611 accounts) | GNN 21 | B2 1
+[    98 s] seed 1 level   0%: option 1 finds 26/37 (precision 0.140, 172 rings, 606 accounts) | GNN 21 | B2 0
+# E3 option 1: shared identifiers as edges in ring assembly (LI-Small)
+
+Seeds 0, 1 · 37 true test rings · mean ± sd over seeds · theta_M, alpha, w_id and gamma from validation (pooled over levels); test only reported.
+
+## Ring recall on test rings (count = mean rings found)
+
+| Level | B2 linkage alone | GNN alone | Full TR@CE (account fusion) | Option 1 (identifier edges) |
+| --- | --- | --- | --- | --- |
+| 100% | 0.649 ± 0.000 (24) | 0.622 ± 0.076 (23) | 0.662 ± 0.057 (24) | **0.716 ± 0.057 (26)** |
+| 75% | 0.595 ± 0.000 (22) | 0.622 ± 0.076 (23) | 0.635 ± 0.019 (24) | **0.716 ± 0.057 (26)** |
+| 50% | 0.378 ± 0.115 (14) | 0.622 ± 0.076 (23) | 0.635 ± 0.019 (24) | **0.716 ± 0.057 (26)** |
+| 25% | 0.135 ± 0.076 (5) | 0.622 ± 0.076 (23) | 0.635 ± 0.019 (24) | **0.730 ± 0.038 (27)** |
+| 10% | 0.027 ± 0.000 (1) | 0.622 ± 0.076 (23) | 0.622 ± 0.000 (23) | **0.689 ± 0.019 (26)** |
+| 0% | 0.014 ± 0.019 (0) | 0.622 ± 0.076 (23) | 0.622 ± 0.000 (23) | **0.689 ± 0.019 (26)** |
+
+## Ring precision and size of the case list
+
+| Level | GNN alone: precision / rings | Full TR@CE: precision / rings | Option 1: precision / rings / purity |
+| --- | --- | --- | --- |
+| 100% | 0.128 ± 0.018 / 168 | 0.108 ± 0.004 / 214 | 0.200 ± 0.011 / 125 / 0.320 ± 0.022 |
+| 75% | 0.128 ± 0.018 / 168 | 0.104 ± 0.002 / 211 | 0.195 ± 0.003 / 128 / 0.337 ± 0.044 |
+| 50% | 0.128 ± 0.018 / 168 | 0.106 ± 0.003 / 208 | 0.180 ± 0.004 / 139 / 0.369 ± 0.054 |
+| 25% | 0.128 ± 0.018 / 168 | 0.109 ± 0.004 / 203 | 0.169 ± 0.005 / 151 / 0.418 ± 0.026 |
+| 10% | 0.128 ± 0.018 / 168 | 0.108 ± 0.006 / 200 | 0.146 ± 0.008 / 164 / 0.455 ± 0.004 |
+| 0% | 0.128 ± 0.018 / 168 | 0.108 ± 0.006 / 199 | 0.140 ± 0.001 / 171 / 0.467 ± 0.004 |
+
+## Targets (option 1)
+
+- Target 1, recall at 0% ÷ at 100%: 0.966 ± 0.104, 95% interval [0.776, 1.201] (pass if ≥ 0.70).
+- Target 2, share of B2-missed rings found (levels [75, 50, 25, 10, 0]): 0.637 ± 0.035, 95% interval [0.503, 0.782] (pass if ≥ 0.30).
+
+## Extra views: ring recall
+
+| Level | Merged groups: GNN / Option 1 | Wholly in test: GNN / Option 1 |
+| --- | --- | --- |
+| 100% | 0.727 ± 0.000 / 0.909 ± 0.064 | 0.605 ± 0.037 / 0.711 ± 0.037 |
+| 75% | 0.727 ± 0.000 / 0.864 ± 0.064 | 0.605 ± 0.037 / 0.684 ± 0.074 |
+| 50% | 0.727 ± 0.000 / 0.864 ± 0.064 | 0.605 ± 0.037 / 0.658 ± 0.037 |
+| 25% | 0.727 ± 0.000 / 0.818 ± 0.000 | 0.605 ± 0.037 / 0.684 ± 0.000 |
+| 10% | 0.727 ± 0.000 / 0.795 ± 0.032 | 0.605 ± 0.037 / 0.658 ± 0.037 |
+| 0% | 0.727 ± 0.000 / 0.773 ± 0.064 | 0.605 ± 0.037 / 0.658 ± 0.037 |
+
+## Chosen on validation
+
+| Seed | theta_M | alpha (expansion floor = alpha·theta_M) | w_id | gamma | val ring F1 (chosen) | val ring F1 (GNN-alone setting) |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0.408 | 0.5 | 1.0 | 0.02 | 0.203 | 0.126 |
+| 1 | 0.437 | 0.25 | 3.0 | 0.02 | 0.236 | 0.164 |
+
+Check: with alpha 1 and w_id 0 the code reproduces GNN alone exactly (asserted for every seed).
