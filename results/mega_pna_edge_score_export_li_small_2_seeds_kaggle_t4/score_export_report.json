@@ -1,0 +1,176 @@
+{
+ "versions": {
+  "python": "3.9",
+  "torch": "2.2.2+cu118",
+  "cuda": "11.8",
+  "cudnn": 8700,
+  "torch_geometric": "2.5.2",
+  "numpy": "1.26.4",
+  "pandas": "2.0.3",
+  "sklearn": "1.3.0",
+  "datatable": "1.1.0",
+  "gpu": "Tesla T4",
+  "mega_commit": "770a8919cc64a19fdf4a4de470f3176d6a62ccbc"
+ },
+ "seeds": {
+  "0": {
+   "what": "MEGA-PNA edge scores for the identifier sweep (E3); M = mean laundering probability over draws",
+   "run_dir": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-li-small-runs-for-score-export/kaggle/results/mega_pna_li_small_seed0_100_epochs_kaggle_t4",
+   "checkpoint": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-li-small-runs-for-score-export/kaggle/results/mega_pna_li_small_seed0_100_epochs_kaggle_t4/best_model_checkpoint/67.ckpt",
+   "checkpoint_epoch": 67,
+   "checkpoint_sha256": "97b02e6b46d706ff1fe5c6897eefd61605edaaeba4819367757b690204758d2d",
+   "training_seed": 0,
+   "dataset": "Small-LI",
+   "transactions_csv": "/kaggle/input/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml/LI-Small_Trans.csv",
+   "transactions_csv_sha256": "f7a9940339c78b5d1476071505b5867c0f5319640b9c4279d13f531bf965319d",
+   "output": "/kaggle/working/mega_pna_edge_scores/mega_pna_li_small_seed0_epoch67_edge_scores_val_test.csv.gz",
+   "output_sha256": "6e241f769079abb516536b075d5f0e69f9a4e09161387de296ceb39f9582dd16",
+   "sampling_draws": 1,
+   "sampling_seed": 0,
+   "device": "cuda:0",
+   "num_workers": 3,
+   "batch_size": 4096,
+   "coverage": {
+    "val": {
+     "transfers": 1316442,
+     "scored": 1316408,
+     "laundering": 770,
+     "laundering_scored": 770
+    },
+    "test": {
+     "transfers": 1174673,
+     "scored": 1173246,
+     "laundering": 802,
+     "laundering_scored": 802
+    }
+   },
+   "self_check_against_training_run": {
+    "val": {
+     "export": {
+      "f1": 0.3594,
+      "pr-auc": 0.2839,
+      "auc": 0.9786
+     },
+     "training_run": {
+      "f1": 0.3594,
+      "pr-auc": 0.2841,
+      "auc": 0.9786
+     },
+     "difference": {
+      "f1": -0.0,
+      "pr-auc": -0.0002,
+      "auc": 0.0
+     },
+     "within_0.01": true
+    },
+    "test": {
+     "export": {
+      "f1": 0.4639,
+      "pr-auc": 0.3742,
+      "auc": 0.972
+     },
+     "training_run": {
+      "f1": 0.4654,
+      "pr-auc": 0.374,
+      "auc": 0.9722
+     },
+     "difference": {
+      "f1": -0.0015,
+      "pr-auc": 0.0002,
+      "auc": -0.0002
+     },
+     "within_0.01": true
+    }
+   },
+   "versions": {
+    "python": "3.9.23",
+    "torch": "2.2.2+cu118",
+    "torch_geometric": "2.5.2",
+    "pandas": "2.0.3",
+    "numpy": "1.26.4",
+    "mega_commit": "770a8919cc64a19fdf4a4de470f3176d6a62ccbc"
+   },
+   "runtime_seconds": 315.2
+  },
+  "1": {
+   "what": "MEGA-PNA edge scores for the identifier sweep (E3); M = mean laundering probability over draws",
+   "run_dir": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-li-small-runs-for-score-export/kaggle/results/mega_pna_li_small_seed1_100_epochs_kaggle_t4",
+   "checkpoint": "/kaggle/input/datasets/abdulrehmanzuberi/trace-mega-pna-li-small-runs-for-score-export/kaggle/results/mega_pna_li_small_seed1_100_epochs_kaggle_t4/best_model_checkpoint/43.ckpt",
+   "checkpoint_epoch": 43,
+   "checkpoint_sha256": "8bc823ae7dcf4a2047a5e5a5ec59205e1418e4646e2a887990403f015ad236c6",
+   "training_seed": 1,
+   "dataset": "Small-LI",
+   "transactions_csv": "/kaggle/input/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml/LI-Small_Trans.csv",
+   "transactions_csv_sha256": "f7a9940339c78b5d1476071505b5867c0f5319640b9c4279d13f531bf965319d",
+   "output": "/kaggle/working/mega_pna_edge_scores/mega_pna_li_small_seed1_epoch43_edge_scores_val_test.csv.gz",
+   "output_sha256": "9e7fe37962090f01e04466f43b697d80c19bb127f4c239a08c4b88c3234b71a2",
+   "sampling_draws": 1,
+   "sampling_seed": 0,
+   "device": "cuda:0",
+   "num_workers": 3,
+   "batch_size": 4096,
+   "coverage": {
+    "val": {
+     "transfers": 1316442,
+     "scored": 1316408,
+     "laundering": 770,
+     "laundering_scored": 770
+    },
+    "test": {
+     "transfers": 1174673,
+     "scored": 1173246,
+     "laundering": 802,
+     "laundering_scored": 802
+    }
+   },
+   "self_check_against_training_run": {
+    "val": {
+     "export": {
+      "f1": 0.3442,
+      "pr-auc": 0.2677,
+      "auc": 0.9783
+     },
+     "training_run": {
+      "f1": 0.3435,
+      "pr-auc": 0.2686,
+      "auc": 0.9782
+     },
+     "difference": {
+      "f1": 0.0007,
+      "pr-auc": -0.0009,
+      "auc": 0.0001
+     },
+     "within_0.01": true
+    },
+    "test": {
+     "export": {
+      "f1": 0.4537,
+      "pr-auc": 0.354,
+      "auc": 0.97
+     },
+     "training_run": {
+      "f1": 0.4519,
+      "pr-auc": 0.3506,
+      "auc": 0.9699
+     },
+     "difference": {
+      "f1": 0.0018,
+      "pr-auc": 0.0034,
+      "auc": 0.0001
+     },
+     "within_0.01": true
+    }
+   },
+   "versions": {
+    "python": "3.9.23",
+    "torch": "2.2.2+cu118",
+    "torch_geometric": "2.5.2",
+    "pandas": "2.0.3",
+    "numpy": "1.26.4",
+    "mega_commit": "770a8919cc64a19fdf4a4de470f3176d6a62ccbc"
+   },
+   "runtime_seconds": 312.8
+  }
+ },
+ "all_within_0.01": true
+}

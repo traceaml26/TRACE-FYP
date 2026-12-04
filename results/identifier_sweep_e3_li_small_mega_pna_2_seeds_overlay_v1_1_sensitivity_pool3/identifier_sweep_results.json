@@ -1,0 +1,4286 @@
+{
+ "design": "identifier_sweep_E3_explained_v3.pdf (4 Dec 2026)",
+ "inputs": {
+  "scores": [
+   "/private/tmp/claude-501/-Users-abdulrehmanzuberi-Downloads-TRACE-FYP/30ce3de4-e4db-45a1-98f2-cfa331e3be05/scratchpad/kaggle_score_export_li_small/mega_pna_edge_scores/mega_pna_li_small_seed0_epoch67_edge_scores_val_test.csv.gz",
+   "/private/tmp/claude-501/-Users-abdulrehmanzuberi-Downloads-TRACE-FYP/30ce3de4-e4db-45a1-98f2-cfa331e3be05/scratchpad/kaggle_score_export_li_small/mega_pna_edge_scores/mega_pna_li_small_seed1_epoch43_edge_scores_val_test.csv.gz"
+  ],
+  "overlay_dir": "data/amlworld_identifier_overlay_v1_1/generated_sensitivity/li_small_pool3",
+  "patterns": "data/amlworld_identifier_overlay_v1_1/AMLWorld/LI-Small_Patterns.txt"
+ },
+ "settings": {
+  "levels": [
+   100,
+   75,
+   50,
+   25,
+   10,
+   0
+  ],
+  "grids": {
+   "leiden": [
+    0.001,
+    0.002,
+    0.005,
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2,
+    0.5,
+    1.0
+   ],
+   "louvain": [
+    0.1,
+    0.2,
+    0.5,
+    1.0,
+    2.0,
+    5.0,
+    10.0,
+    20.0
+   ]
+  },
+  "variants": {
+   "full_trace": [
+    "M",
+    "L",
+    "logN"
+   ],
+   "full_trace_without_N": [
+    "M",
+    "L"
+   ]
+  },
+  "test_cut": "2022-09-11",
+  "bootstrap": 2000,
+  "match_rule": "two-sided 50% (D9)",
+  "leiden_edge_weight": "transfer count, undirected",
+  "fusion_l2": 1.0
+ },
+ "targets": {
+  "full_trace": {
+   "target_1_recall_at_lowest_over_highest_level": {
+    "per_seed": [
+     0.8846153846153846,
+     1.0
+    ],
+    "mean": 0.9423076923076923,
+    "sd": 0.08158924398306319,
+    "counts_per_seed": [
+     "23 of 37 at 0% vs 26 at 100%",
+     "23 of 37 at 0% vs 23 at 100%"
+    ],
+    "pass_if": ">= 0.70",
+    "bootstrap_95ci_over_test_rings": [
+     0.875,
+     1.0
+    ]
+   },
+   "target_2_share_of_b2_missed_rings_found": {
+    "per_seed": [
+     0.5677777777777778,
+     0.5595782207546913
+    ],
+    "mean": 0.5636779992662346,
+    "sd": 0.005797962373750245,
+    "levels_averaged": [
+     75,
+     50,
+     25,
+     10,
+     0
+    ],
+    "pass_if": ">= 0.30",
+    "bootstrap_95ci_over_test_rings": [
+     0.40508695933328287,
+     0.7236319140360356
+    ]
+   }
+  },
+  "full_trace_without_N": {
+   "target_1_recall_at_lowest_over_highest_level": {
+    "per_seed": [
+     0.8846153846153846,
+     1.0
+    ],
+    "mean": 0.9423076923076923,
+    "sd": 0.08158924398306319,
+    "counts_per_seed": [
+     "23 of 37 at 0% vs 26 at 100%",
+     "23 of 37 at 0% vs 23 at 100%"
+    ],
+    "pass_if": ">= 0.70",
+    "bootstrap_95ci_over_test_rings": [
+     0.875,
+     1.0
+    ]
+   },
+   "target_2_share_of_b2_missed_rings_found": {
+    "per_seed": [
+     0.5677777777777778,
+     0.5595782207546913
+    ],
+    "mean": 0.5636779992662346,
+    "sd": 0.005797962373750245,
+    "levels_averaged": [
+     75,
+     50,
+     25,
+     10,
+     0
+    ],
+    "pass_if": ">= 0.30",
+    "bootstrap_95ci_over_test_rings": [
+     0.40508695933328287,
+     0.7236319140360356
+    ]
+   }
+  }
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "score_file": "/private/tmp/claude-501/-Users-abdulrehmanzuberi-Downloads-TRACE-FYP/30ce3de4-e4db-45a1-98f2-cfa331e3be05/scratchpad/kaggle_score_export_li_small/mega_pna_edge_scores/mega_pna_li_small_seed0_epoch67_edge_scores_val_test.csv.gz",
+   "windows": {
+    "val": {
+     "start": "2022-09-07 00:00:00",
+     "end": "2022-09-09 00:00:00",
+     "transfers": 1316442,
+     "transfers_scored": 1316408,
+     "active_accounts": 321322,
+     "laundering_accounts": 1246,
+     "true_rings_attempts": 23
+    },
+    "test": {
+     "start": "2022-09-09 00:00:00",
+     "end": "None",
+     "transfers": 1174673,
+     "transfers_scored": 1173246,
+     "active_accounts": 483666,
+     "laundering_accounts": 1224,
+     "true_rings_attempts": 37,
+     "true_rings_groups": 22,
+     "true_rings_attempts_wholly_in_test": 19
+    },
+    "test_before_cut": {
+     "start": "2022-09-09 00:00:00",
+     "end": "2022-09-11 00:00:00",
+     "transfers": 1174450,
+     "transfers_scored": 1173023,
+     "active_accounts": 483644,
+     "laundering_accounts": 1101,
+     "true_rings_attempts": 26
+    }
+   },
+   "gnn_alone": {
+    "theta_M": 0.40791,
+    "val_account_f1": 0.35208711433756806,
+    "resolution": {
+     "leiden": 0.02,
+     "louvain": 2.0
+    },
+    "tuning_grid": {
+     "leiden": [
+      {
+       "resolution": 0.001,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.002,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.005,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.01,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.02,
+       "mean_val_ring_f1": 0.1264367816091954
+      },
+      {
+       "resolution": 0.05,
+       "mean_val_ring_f1": 0.1264367816091954
+      },
+      {
+       "resolution": 0.1,
+       "mean_val_ring_f1": 0.12429378531073447
+      },
+      {
+       "resolution": 0.2,
+       "mean_val_ring_f1": 0.08839779005524862
+      },
+      {
+       "resolution": 0.5,
+       "mean_val_ring_f1": 0.03333333333333333
+      },
+      {
+       "resolution": 1.0,
+       "mean_val_ring_f1": 0.09523809523809525
+      }
+     ],
+     "louvain": [
+      {
+       "resolution": 0.1,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.2,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 0.5,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 1.0,
+       "mean_val_ring_f1": 0.11560693641618497
+      },
+      {
+       "resolution": 2.0,
+       "mean_val_ring_f1": 0.1264367816091954
+      },
+      {
+       "resolution": 5.0,
+       "mean_val_ring_f1": 0.1264367816091954
+      },
+      {
+       "resolution": 10.0,
+       "mean_val_ring_f1": 0.12571428571428572
+      },
+      {
+       "resolution": 20.0,
+       "mean_val_ring_f1": 0.12359550561797755
+      }
+     ]
+    },
+    "eval": {
+     "test/leiden/attempts": {
+      "ring_recall": 0.6756756756756757,
+      "rings_found": 25,
+      "true_rings": 37,
+      "ring_precision": 0.1411764705882353,
+      "predicted_rings_matching": 24,
+      "predicted_rings": 170,
+      "ring_f1": 0.23355391202802647,
+      "mean_ring_purity": 0.4696055088702147,
+      "flagged_accounts": 568
+     },
+     "test/leiden/groups": {
+      "ring_recall": 0.7272727272727273,
+      "rings_found": 16,
+      "true_rings": 22,
+      "ring_precision": 0.09411764705882353,
+      "predicted_rings_matching": 16,
+      "predicted_rings": 170,
+      "ring_f1": 0.16666666666666666,
+      "mean_ring_purity": 0.4696055088702147,
+      "flagged_accounts": 568
+     },
+     "test/leiden/attempts_wholly_in_test": {
+      "ring_recall": 0.631578947368421,
+      "rings_found": 12,
+      "true_rings": 19,
+      "ring_precision": 0.07058823529411765,
+      "predicted_rings_matching": 12,
+      "predicted_rings": 170,
+      "ring_f1": 0.12698412698412698,
+      "mean_ring_purity": 0.4696055088702147,
+      "flagged_accounts": 568
+     },
+     "test/louvain/attempts": {
+      "ring_recall": 0.6486486486486487,
+      "rings_found": 24,
+      "true_rings": 37,
+      "ring_precision": 0.13529411764705881,
+      "predicted_rings_matching": 23,
+      "predicted_rings": 170,
+      "ring_f1": 0.22388967755019265,
+      "mean_ring_purity": 0.4699731559290382,
+      "flagged_accounts": 568
+     },
+     "test/louvain/groups": {
+      "ring_recall": 0.7272727272727273,
+      "rings_found": 16,
+      "true_rings": 22,
+      "ring_precision": 0.09411764705882353,
+      "predicted_rings_matching": 16,
+      "predicted_rings": 170,
+      "ring_f1": 0.16666666666666666,
+      "mean_ring_purity": 0.4699731559290382,
+      "flagged_accounts": 568
+     },
+     "test/louvain/attempts_wholly_in_test": {
+      "ring_recall": 0.631578947368421,
+      "rings_found": 12,
+      "true_rings": 19,
+      "ring_precision": 0.07058823529411765,
+      "predicted_rings_matching": 12,
+      "predicted_rings": 170,
+      "ring_f1": 0.12698412698412698,
+      "mean_ring_purity": 0.4699731559290382,
+      "flagged_accounts": 568
+     },
+     "test_before_cut/leiden/attempts": {
+      "ring_recall": 0.6153846153846154,
+      "rings_found": 16,
+      "true_rings": 26,
+      "ring_precision": 0.09696969696969697,
+      "predicted_rings_matching": 16,
+      "predicted_rings": 165,
+      "ring_f1": 0.16753926701570682,
+      "mean_ring_purity": 0.4373496873496873,
+      "flagged_accounts": 447
+     },
+     "test_before_cut/louvain/attempts": {
+      "ring_recall": 0.6153846153846154,
+      "rings_found": 16,
+      "true_rings": 26,
+      "ring_precision": 0.09696969696969697,
+      "predicted_rings_matching": 16,
+      "predicted_rings": 165,
+      "ring_f1": 0.16753926701570682,
+      "mean_ring_purity": 0.4373496873496873,
+      "flagged_accounts": 447
+     },
+     "test/theta_0.5/leiden/attempts": {
+      "ring_recall": 0.6756756756756757,
+      "rings_found": 25,
+      "true_rings": 37,
+      "ring_precision": 0.17777777777777778,
+      "predicted_rings_matching": 24,
+      "predicted_rings": 135,
+      "ring_f1": 0.28149190710767064,
+      "mean_ring_purity": 0.5695032333921224,
+      "flagged_accounts": 489
+     }
+    }
+   },
+   "fusion": {
+    "full_trace": {
+     "weights": {
+      "w_M": 12.5348,
+      "w_L": 2.8128,
+      "w_logN": 0.0053,
+      "b": -6.328
+     },
+     "theta_s": 0.16115092188515856,
+     "val_account_f1_pooled": 0.36381437242999803,
+     "resolution": {
+      "leiden": 0.1,
+      "louvain": 10.0
+     },
+     "tuning_grid": {
+      "leiden": [
+       {
+        "resolution": 0.001,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.002,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.005,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.01,
+        "mean_val_ring_f1": 0.11669094172135143
+       },
+       {
+        "resolution": 0.02,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 0.05,
+        "mean_val_ring_f1": 0.12153323731978523
+       },
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.1281915267270549
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.1066255488370942
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.034840478480480414
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.0931236509404872
+       }
+      ],
+      "louvain": [
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 2.0,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 5.0,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 10.0,
+        "mean_val_ring_f1": 0.12961170169125077
+       },
+       {
+        "resolution": 20.0,
+        "mean_val_ring_f1": 0.12754583472301237
+       }
+      ]
+     }
+    },
+    "full_trace_without_N": {
+     "weights": {
+      "w_M": 12.535,
+      "w_L": 2.8265,
+      "b": -6.3279
+     },
+     "theta_s": 0.16054711912050104,
+     "val_account_f1_pooled": 0.36381437242999803,
+     "resolution": {
+      "leiden": 0.1,
+      "louvain": 10.0
+     },
+     "tuning_grid": {
+      "leiden": [
+       {
+        "resolution": 0.001,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.002,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.005,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.01,
+        "mean_val_ring_f1": 0.11669094172135143
+       },
+       {
+        "resolution": 0.02,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 0.05,
+        "mean_val_ring_f1": 0.12153323731978523
+       },
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.1281915267270549
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.1066255488370942
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.034840478480480414
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.0931236509404872
+       }
+      ],
+      "louvain": [
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.11187746080277722
+       },
+       {
+        "resolution": 2.0,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 5.0,
+        "mean_val_ring_f1": 0.12174256824538299
+       },
+       {
+        "resolution": 10.0,
+        "mean_val_ring_f1": 0.12961170169125077
+       },
+       {
+        "resolution": 20.0,
+        "mean_val_ring_f1": 0.12754583472301237
+       }
+      ]
+     }
+    }
+   },
+   "levels": {
+    "100": {
+     "identifier_file": "identifiers_p100_s0.csv.gz",
+     "measured_pair_share_pct": 70.01,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2760,
+     "accounts_with_N_above_0": 13332,
+     "b2_groups_all_accounts": 2286,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.010823529411764706,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 2125,
+       "ring_f1": 0.02129177836493028,
+       "mean_ring_purity": 0.0164875160741093
+      },
+      "test/groups": {
+       "ring_recall": 0.9545454545454546,
+       "rings_found": 21,
+       "true_rings": 22,
+       "ring_precision": 0.00988235294117647,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 2125,
+       "ring_f1": 0.019562179785747553,
+       "mean_ring_purity": 0.0164875160741093
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.005647058823529412,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 2125,
+       "ring_f1": 0.01119402985074627,
+       "mean_ring_purity": 0.0164875160741093
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.5769230769230769,
+       "rings_found": 15,
+       "true_rings": 26,
+       "ring_precision": 0.007058823529411765,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 2125,
+       "ring_f1": 0.013947001394700138,
+       "mean_ring_purity": 0.01302771408725672
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11013215859030837,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 227,
+       "ring_f1": 0.19042038962941263,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07048458149779736,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 227,
+       "ring_f1": 0.12851405622489961,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.048458149779735685,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 227,
+       "ring_f1": 0.08943089430894309,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7837837837837838,
+       "rings_found": 29,
+       "true_rings": 37,
+       "ring_precision": 0.12612612612612611,
+       "predicted_rings_matching": 28,
+       "predicted_rings": 222,
+       "ring_f1": 0.21728659352421728,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.8181818181818182,
+       "rings_found": 18,
+       "true_rings": 22,
+       "ring_precision": 0.08108108108108109,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 222,
+       "ring_f1": 0.1475409836065574,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.05855855855855856,
+       "predicted_rings_matching": 13,
+       "predicted_rings": 222,
+       "ring_f1": 0.10788381742738588,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.7692307692307693,
+       "rings_found": 20,
+       "true_rings": 26,
+       "ring_precision": 0.09345794392523364,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 214,
+       "ring_f1": 0.16666666666666666,
+       "mean_ring_purity": 0.4331330663106364,
+       "flagged_accounts": 561
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.7692307692307693,
+       "rings_found": 20,
+       "true_rings": 26,
+       "ring_precision": 0.0947867298578199,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 211,
+       "ring_f1": 0.16877637130801687,
+       "mean_ring_purity": 0.42691642217708564,
+       "flagged_accounts": 561
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14473684210526316,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 152,
+       "ring_f1": 0.23480278422273781,
+       "mean_ring_purity": 0.62515664160401,
+       "flagged_accounts": 508
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11013215859030837,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 227,
+       "ring_f1": 0.19042038962941263,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07048458149779736,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 227,
+       "ring_f1": 0.12851405622489961,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.048458149779735685,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 227,
+       "ring_f1": 0.08943089430894309,
+       "mean_ring_purity": 0.47609607719739877,
+       "flagged_accounts": 680
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7837837837837838,
+       "rings_found": 29,
+       "true_rings": 37,
+       "ring_precision": 0.12612612612612611,
+       "predicted_rings_matching": 28,
+       "predicted_rings": 222,
+       "ring_f1": 0.21728659352421728,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.8181818181818182,
+       "rings_found": 18,
+       "true_rings": 22,
+       "ring_precision": 0.08108108108108109,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 222,
+       "ring_f1": 0.1475409836065574,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.05855855855855856,
+       "predicted_rings_matching": 13,
+       "predicted_rings": 222,
+       "ring_f1": 0.10788381742738588,
+       "mean_ring_purity": 0.46519734019734016,
+       "flagged_accounts": 680
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.7692307692307693,
+       "rings_found": 20,
+       "true_rings": 26,
+       "ring_precision": 0.09345794392523364,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 214,
+       "ring_f1": 0.16666666666666666,
+       "mean_ring_purity": 0.4331330663106364,
+       "flagged_accounts": 561
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.7692307692307693,
+       "rings_found": 20,
+       "true_rings": 26,
+       "ring_precision": 0.0947867298578199,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 211,
+       "ring_f1": 0.16877637130801687,
+       "mean_ring_purity": 0.42691642217708564,
+       "flagged_accounts": 561
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14473684210526316,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 152,
+       "ring_f1": 0.23480278422273781,
+       "mean_ring_purity": 0.62515664160401,
+       "flagged_accounts": 508
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.5553,
+       "w_L": 2.4654,
+       "w_logN": 0.1388,
+       "b": -6.2711
+      },
+      "theta_s": 0.12878658973418575,
+      "test/leiden/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11210762331838565,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 223,
+       "ring_f1": 0.1933660568198721,
+       "mean_ring_purity": 0.48015161221439245,
+       "flagged_accounts": 678
+      }
+     }
+    },
+    "75": {
+     "identifier_file": "identifiers_p075_s0.csv.gz",
+     "measured_pair_share_pct": 45.92,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2676,
+     "accounts_with_N_above_0": 13287,
+     "b2_groups_all_accounts": 2285,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.009891662741403674,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 2123,
+       "ring_f1": 0.019459596065960448,
+       "mean_ring_purity": 0.01711310354208294
+      },
+      "test/groups": {
+       "ring_recall": 0.9090909090909091,
+       "rings_found": 20,
+       "true_rings": 22,
+       "ring_precision": 0.009420631182289214,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 2123,
+       "ring_f1": 0.018648018648018648,
+       "mean_ring_purity": 0.01711310354208294
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.005652378709373528,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 2123,
+       "ring_f1": 0.011204481792717087,
+       "mean_ring_purity": 0.01711310354208294
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.5,
+       "rings_found": 13,
+       "true_rings": 26,
+       "ring_precision": 0.006123410268487989,
+       "predicted_rings_matching": 13,
+       "predicted_rings": 2123,
+       "ring_f1": 0.012098650535132621,
+       "mean_ring_purity": 0.013039362738032632
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.1031390134529148,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 223,
+       "ring_f1": 0.17797839754957281,
+       "mean_ring_purity": 0.4663250053384582,
+       "flagged_accounts": 676
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.06726457399103139,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 223,
+       "ring_f1": 0.12244897959183675,
+       "mean_ring_purity": 0.4663250053384582,
+       "flagged_accounts": 676
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.04932735426008968,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 223,
+       "ring_f1": 0.0909090909090909,
+       "mean_ring_purity": 0.4663250053384582,
+       "flagged_accounts": 676
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11312217194570136,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 221,
+       "ring_f1": 0.1948733323339829,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 676
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07239819004524888,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 221,
+       "ring_f1": 0.13168724279835392,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 676
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05429864253393665,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 221,
+       "ring_f1": 0.09999999999999999,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 676
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08530805687203792,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 211,
+       "ring_f1": 0.1518987341772152,
+       "mean_ring_purity": 0.4250733468742947,
+       "flagged_accounts": 557
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.0861244019138756,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 209,
+       "ring_f1": 0.15319148936170213,
+       "mean_ring_purity": 0.4214323688007898,
+       "flagged_accounts": 557
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14473684210526316,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 152,
+       "ring_f1": 0.23480278422273781,
+       "mean_ring_purity": 0.62515664160401,
+       "flagged_accounts": 508
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.10267857142857142,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 224,
+       "ring_f1": 0.17729243616508752,
+       "mean_ring_purity": 0.46930272108843535,
+       "flagged_accounts": 677
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.06696428571428571,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 224,
+       "ring_f1": 0.12195121951219512,
+       "mean_ring_purity": 0.46930272108843535,
+       "flagged_accounts": 677
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.049107142857142856,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 224,
+       "ring_f1": 0.0905349794238683,
+       "mean_ring_purity": 0.46930272108843535,
+       "flagged_accounts": 677
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11312217194570136,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 221,
+       "ring_f1": 0.1948733323339829,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 677
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07239819004524888,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 221,
+       "ring_f1": 0.13168724279835392,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 677
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05429864253393665,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 221,
+       "ring_f1": 0.09999999999999999,
+       "mean_ring_purity": 0.46209868562809736,
+       "flagged_accounts": 677
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08490566037735849,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 212,
+       "ring_f1": 0.15126050420168066,
+       "mean_ring_purity": 0.427785265049416,
+       "flagged_accounts": 558
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.0861244019138756,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 209,
+       "ring_f1": 0.15319148936170213,
+       "mean_ring_purity": 0.4214323688007898,
+       "flagged_accounts": 558
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14473684210526316,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 152,
+       "ring_f1": 0.23480278422273781,
+       "mean_ring_purity": 0.62515664160401,
+       "flagged_accounts": 508
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.6247,
+       "w_L": 2.3605,
+       "w_logN": 0.1679,
+       "b": -6.2714
+      },
+      "theta_s": 0.13018287951578103,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.1036036036036036,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 222,
+       "ring_f1": 0.17866968765172356,
+       "mean_ring_purity": 0.47353067353067346,
+       "flagged_accounts": 677
+      }
+     }
+    },
+    "50": {
+     "identifier_file": "identifiers_p050_s0.csv.gz",
+     "measured_pair_share_pct": 24.51,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2583,
+     "accounts_with_N_above_0": 13138,
+     "b2_groups_all_accounts": 2296,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.4594594594594595,
+       "rings_found": 17,
+       "true_rings": 37,
+       "ring_precision": 0.007518796992481203,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 2128,
+       "ring_f1": 0.014795474325500435,
+       "mean_ring_purity": 0.01815258153196119
+      },
+      "test/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.007048872180451127,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 2128,
+       "ring_f1": 0.013953488372093021,
+       "mean_ring_purity": 0.01815258153196119
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.47368421052631576,
+       "rings_found": 9,
+       "true_rings": 19,
+       "ring_precision": 0.0042293233082706765,
+       "predicted_rings_matching": 9,
+       "predicted_rings": 2128,
+       "ring_f1": 0.008383791336748951,
+       "mean_ring_purity": 0.01815258153196119
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.3076923076923077,
+       "rings_found": 8,
+       "true_rings": 26,
+       "ring_precision": 0.0037611659614480487,
+       "predicted_rings_matching": 8,
+       "predicted_rings": 2127,
+       "ring_f1": 0.0074314909428704135,
+       "mean_ring_purity": 0.012333634434470902
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.10407239819004525,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 221,
+       "ring_f1": 0.17936636880584894,
+       "mean_ring_purity": 0.46187244128420596,
+       "flagged_accounts": 672
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.06787330316742081,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 221,
+       "ring_f1": 0.12345679012345677,
+       "mean_ring_purity": 0.46187244128420596,
+       "flagged_accounts": 672
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.049773755656108594,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 221,
+       "ring_f1": 0.09166666666666665,
+       "mean_ring_purity": 0.46187244128420596,
+       "flagged_accounts": 672
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7297297297297297,
+       "rings_found": 27,
+       "true_rings": 37,
+       "ring_precision": 0.11926605504587157,
+       "predicted_rings_matching": 26,
+       "predicted_rings": 218,
+       "ring_f1": 0.2050233644859813,
+       "mean_ring_purity": 0.45530253385757974,
+       "flagged_accounts": 672
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0779816513761468,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 218,
+       "ring_f1": 0.1416666666666667,
+       "mean_ring_purity": 0.45530253385757974,
+       "flagged_accounts": 672
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.05963302752293578,
+       "predicted_rings_matching": 13,
+       "predicted_rings": 218,
+       "ring_f1": 0.10970464135021099,
+       "mean_ring_purity": 0.45530253385757974,
+       "flagged_accounts": 672
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.0861244019138756,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 209,
+       "ring_f1": 0.15319148936170213,
+       "mean_ring_purity": 0.41957165641376165,
+       "flagged_accounts": 554
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08695652173913043,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 207,
+       "ring_f1": 0.15450643776824036,
+       "mean_ring_purity": 0.4158423433785753,
+       "flagged_accounts": 554
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14864864864864866,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 148,
+       "ring_f1": 0.23992413466097676,
+       "mean_ring_purity": 0.61502574002574,
+       "flagged_accounts": 503
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.1031390134529148,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 223,
+       "ring_f1": 0.17797839754957281,
+       "mean_ring_purity": 0.46669869741618625,
+       "flagged_accounts": 673
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.06726457399103139,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 223,
+       "ring_f1": 0.12244897959183675,
+       "mean_ring_purity": 0.46669869741618625,
+       "flagged_accounts": 673
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.04932735426008968,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 223,
+       "ring_f1": 0.0909090909090909,
+       "mean_ring_purity": 0.46669869741618625,
+       "flagged_accounts": 673
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.1141552511415525,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 219,
+       "ring_f1": 0.1964042906783502,
+       "mean_ring_purity": 0.4574472711459013,
+       "flagged_accounts": 673
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0730593607305936,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 219,
+       "ring_f1": 0.13278008298755187,
+       "mean_ring_purity": 0.4574472711459013,
+       "flagged_accounts": 673
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.0547945205479452,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 219,
+       "ring_f1": 0.10084033613445378,
+       "mean_ring_purity": 0.4574472711459013,
+       "flagged_accounts": 673
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08571428571428572,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 210,
+       "ring_f1": 0.15254237288135591,
+       "mean_ring_purity": 0.4223356009070295,
+       "flagged_accounts": 555
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08695652173913043,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 207,
+       "ring_f1": 0.15450643776824036,
+       "mean_ring_purity": 0.4158423433785753,
+       "flagged_accounts": 555
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.14864864864864866,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 148,
+       "ring_f1": 0.23992413466097676,
+       "mean_ring_purity": 0.61502574002574,
+       "flagged_accounts": 503
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.7348,
+       "w_L": 2.4904,
+       "w_logN": 0.1284,
+       "b": -6.2716
+      },
+      "theta_s": 0.15086879781593418,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.11330049261083744,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 203,
+       "ring_f1": 0.19290581862659445,
+       "mean_ring_purity": 0.4929744311517711,
+       "flagged_accounts": 635
+      }
+     }
+    },
+    "25": {
+     "identifier_file": "identifiers_p025_s0.csv.gz",
+     "measured_pair_share_pct": 5.64,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2407,
+     "accounts_with_N_above_0": 12694,
+     "b2_groups_all_accounts": 2305,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.1891891891891892,
+       "rings_found": 7,
+       "true_rings": 37,
+       "ring_precision": 0.00328484279680901,
+       "predicted_rings_matching": 7,
+       "predicted_rings": 2131,
+       "ring_f1": 0.006457564575645756,
+       "mean_ring_purity": 0.017490218796337362
+      },
+      "test/groups": {
+       "ring_recall": 0.2727272727272727,
+       "rings_found": 6,
+       "true_rings": 22,
+       "ring_precision": 0.0028155795401220087,
+       "predicted_rings_matching": 6,
+       "predicted_rings": 2131,
+       "ring_f1": 0.00557361820715281,
+       "mean_ring_purity": 0.017490218796337362
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.10526315789473684,
+       "rings_found": 2,
+       "true_rings": 19,
+       "ring_precision": 0.0009385265133740028,
+       "predicted_rings_matching": 2,
+       "predicted_rings": 2131,
+       "ring_f1": 0.0018604651162790699,
+       "mean_ring_purity": 0.017490218796337362
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.15384615384615385,
+       "rings_found": 4,
+       "true_rings": 26,
+       "ring_precision": 0.0018796992481203006,
+       "predicted_rings_matching": 4,
+       "predicted_rings": 2128,
+       "ring_f1": 0.0037140204271123483,
+       "mean_ring_purity": 0.012228121022901153
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.10550458715596331,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 218,
+       "ring_f1": 0.18148939667927008,
+       "mean_ring_purity": 0.45454346876365226,
+       "flagged_accounts": 661
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.06880733944954129,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 218,
+       "ring_f1": 0.125,
+       "mean_ring_purity": 0.45454346876365226,
+       "flagged_accounts": 661
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05045871559633028,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 218,
+       "ring_f1": 0.09282700421940929,
+       "mean_ring_purity": 0.45454346876365226,
+       "flagged_accounts": 661
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11574074074074074,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 216,
+       "ring_f1": 0.19874636905671916,
+       "mean_ring_purity": 0.4494929453262787,
+       "flagged_accounts": 661
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07407407407407407,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 216,
+       "ring_f1": 0.13445378151260504,
+       "mean_ring_purity": 0.4494929453262787,
+       "flagged_accounts": 661
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05555555555555555,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 216,
+       "ring_f1": 0.10212765957446808,
+       "mean_ring_purity": 0.4494929453262787,
+       "flagged_accounts": 661
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08737864077669903,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 206,
+       "ring_f1": 0.15517241379310348,
+       "mean_ring_purity": 0.41095700416088765,
+       "flagged_accounts": 541
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08823529411764706,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 204,
+       "ring_f1": 0.1565217391304348,
+       "mean_ring_purity": 0.40708839091192034,
+       "flagged_accounts": 541
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1506849315068493,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 146,
+       "ring_f1": 0.2425695110258868,
+       "mean_ring_purity": 0.6097521200260926,
+       "flagged_accounts": 497
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.1050228310502283,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 219,
+       "ring_f1": 0.1807761585066317,
+       "mean_ring_purity": 0.4570341378560557,
+       "flagged_accounts": 662
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.0684931506849315,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 219,
+       "ring_f1": 0.12448132780082988,
+       "mean_ring_purity": 0.4570341378560557,
+       "flagged_accounts": 662
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.0502283105022831,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 219,
+       "ring_f1": 0.09243697478991594,
+       "mean_ring_purity": 0.4570341378560557,
+       "flagged_accounts": 662
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.11574074074074074,
+       "predicted_rings_matching": 25,
+       "predicted_rings": 216,
+       "ring_f1": 0.19874636905671916,
+       "mean_ring_purity": 0.44990446796002354,
+       "flagged_accounts": 662
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07407407407407407,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 216,
+       "ring_f1": 0.13445378151260504,
+       "mean_ring_purity": 0.44990446796002354,
+       "flagged_accounts": 662
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05555555555555555,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 216,
+       "ring_f1": 0.10212765957446808,
+       "mean_ring_purity": 0.44990446796002354,
+       "flagged_accounts": 662
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08695652173913043,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 207,
+       "ring_f1": 0.15450643776824036,
+       "mean_ring_purity": 0.41380262249827465,
+       "flagged_accounts": 542
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6923076923076923,
+       "rings_found": 18,
+       "true_rings": 26,
+       "ring_precision": 0.08823529411764706,
+       "predicted_rings_matching": 18,
+       "predicted_rings": 204,
+       "ring_f1": 0.1565217391304348,
+       "mean_ring_purity": 0.40708839091192034,
+       "flagged_accounts": 542
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1506849315068493,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 146,
+       "ring_f1": 0.2425695110258868,
+       "mean_ring_purity": 0.6097521200260926,
+       "flagged_accounts": 497
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.9529,
+       "w_L": 2.1752,
+       "w_logN": 0.124,
+       "b": -6.2716
+      },
+      "theta_s": 0.14650884871801634,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10328638497652583,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 213,
+       "ring_f1": 0.17713985646770522,
+       "mean_ring_purity": 0.4555890900961324,
+       "flagged_accounts": 648
+      }
+     }
+    },
+    "10": {
+     "identifier_file": "identifiers_p010_s0.csv.gz",
+     "measured_pair_share_pct": 1.07,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2292,
+     "accounts_with_N_above_0": 12381,
+     "b2_groups_all_accounts": 2264,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.02702702702702703,
+       "rings_found": 1,
+       "true_rings": 37,
+       "ring_precision": 0.0004780114722753346,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2092,
+       "ring_f1": 0.0009394081728511038,
+       "mean_ring_purity": 0.012364504501740295
+      },
+      "test/groups": {
+       "ring_recall": 0.045454545454545456,
+       "rings_found": 1,
+       "true_rings": 22,
+       "ring_precision": 0.0004780114722753346,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2092,
+       "ring_f1": 0.000946073793755913,
+       "mean_ring_purity": 0.012364504501740295
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 19,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2092,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.012364504501740295
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.038461538461538464,
+       "rings_found": 1,
+       "true_rings": 26,
+       "ring_precision": 0.0004786979415988511,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2089,
+       "ring_f1": 0.0009456264775413711,
+       "mean_ring_purity": 0.008627901519762353
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10377358490566038,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 212,
+       "ring_f1": 0.17785588752196838,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.07075471698113207,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 212,
+       "ring_f1": 0.1282051282051282,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5263157894736842,
+       "rings_found": 10,
+       "true_rings": 19,
+       "ring_precision": 0.04716981132075472,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 212,
+       "ring_f1": 0.08658008658008658,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11428571428571428,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 210,
+       "ring_f1": 0.19550342130987292,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0761904761904762,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 210,
+       "ring_f1": 0.13793103448275865,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05238095238095238,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 210,
+       "ring_f1": 0.09606986899563318,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.0845771144278607,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 201,
+       "ring_f1": 0.14977973568281938,
+       "mean_ring_purity": 0.39605543710021324,
+       "flagged_accounts": 528
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08542713567839195,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 199,
+       "ring_f1": 0.1511111111111111,
+       "mean_ring_purity": 0.39193985802026005,
+       "flagged_accounts": 528
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.14583333333333334,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 144,
+       "ring_f1": 0.23422053231939166,
+       "mean_ring_purity": 0.6043320105820106,
+       "flagged_accounts": 489
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10377358490566038,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 212,
+       "ring_f1": 0.17785588752196838,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.07075471698113207,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 212,
+       "ring_f1": 0.1282051282051282,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5263157894736842,
+       "rings_found": 10,
+       "true_rings": 19,
+       "ring_precision": 0.04716981132075472,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 212,
+       "ring_f1": 0.08658008658008658,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11428571428571428,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 210,
+       "ring_f1": 0.19550342130987292,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0761904761904762,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 210,
+       "ring_f1": 0.13793103448275865,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05238095238095238,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 210,
+       "ring_f1": 0.09606986899563318,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 647
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.0845771144278607,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 201,
+       "ring_f1": 0.14977973568281938,
+       "mean_ring_purity": 0.39605543710021324,
+       "flagged_accounts": 528
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08542713567839195,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 199,
+       "ring_f1": 0.1511111111111111,
+       "mean_ring_purity": 0.39193985802026005,
+       "flagged_accounts": 528
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.14583333333333334,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 144,
+       "ring_f1": 0.23422053231939166,
+       "mean_ring_purity": 0.6043320105820106,
+       "flagged_accounts": 489
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 12.0646,
+       "w_L": 1.5355,
+       "w_logN": 0.2214,
+       "b": -6.2742
+      },
+      "theta_s": 0.15152663505771571,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10576923076923077,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 208,
+       "ring_f1": 0.18077884958913898,
+       "mean_ring_purity": 0.44226190476190474,
+       "flagged_accounts": 635
+      }
+     }
+    },
+    "0": {
+     "identifier_file": "identifiers_p000_s0.csv.gz",
+     "measured_pair_share_pct": 0.05,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2227,
+     "accounts_with_N_above_0": 12223,
+     "b2_groups_all_accounts": 2215,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.02702702702702703,
+       "rings_found": 1,
+       "true_rings": 37,
+       "ring_precision": 0.00048661800486618007,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2055,
+       "ring_f1": 0.0009560229445506692,
+       "mean_ring_purity": 0.0035589357735816523
+      },
+      "test/groups": {
+       "ring_recall": 0.045454545454545456,
+       "rings_found": 1,
+       "true_rings": 22,
+       "ring_precision": 0.00048661800486618007,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2055,
+       "ring_f1": 0.0009629272989889263,
+       "mean_ring_purity": 0.0035589357735816523
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 19,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2055,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.0035589357735816523
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.038461538461538464,
+       "rings_found": 1,
+       "true_rings": 26,
+       "ring_precision": 0.00048661800486618007,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2055,
+       "ring_f1": 0.0009610764055742432,
+       "mean_ring_purity": 0.0030966486689587816
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10377358490566038,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 212,
+       "ring_f1": 0.17785588752196838,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.07075471698113207,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 212,
+       "ring_f1": 0.1282051282051282,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5263157894736842,
+       "rings_found": 10,
+       "true_rings": 19,
+       "ring_precision": 0.04716981132075472,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 212,
+       "ring_f1": 0.08658008658008658,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11428571428571428,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 210,
+       "ring_f1": 0.19550342130987292,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0761904761904762,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 210,
+       "ring_f1": 0.13793103448275865,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05238095238095238,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 210,
+       "ring_f1": 0.09606986899563318,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.0845771144278607,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 201,
+       "ring_f1": 0.14977973568281938,
+       "mean_ring_purity": 0.39605543710021324,
+       "flagged_accounts": 522
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08542713567839195,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 199,
+       "ring_f1": 0.1511111111111111,
+       "mean_ring_purity": 0.39193985802026005,
+       "flagged_accounts": 522
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.14685314685314685,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 143,
+       "ring_f1": 0.23553403007902116,
+       "mean_ring_purity": 0.600982350982351,
+       "flagged_accounts": 486
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10377358490566038,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 212,
+       "ring_f1": 0.17785588752196838,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.6818181818181818,
+       "rings_found": 15,
+       "true_rings": 22,
+       "ring_precision": 0.07075471698113207,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 212,
+       "ring_f1": 0.1282051282051282,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5263157894736842,
+       "rings_found": 10,
+       "true_rings": 19,
+       "ring_precision": 0.04716981132075472,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 212,
+       "ring_f1": 0.08658008658008658,
+       "mean_ring_purity": 0.43863432165318955,
+       "flagged_accounts": 641
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11428571428571428,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 210,
+       "ring_f1": 0.19550342130987292,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0761904761904762,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 210,
+       "ring_f1": 0.13793103448275865,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05238095238095238,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 210,
+       "ring_f1": 0.09606986899563318,
+       "mean_ring_purity": 0.43368480725623587,
+       "flagged_accounts": 641
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.0845771144278607,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 201,
+       "ring_f1": 0.14977973568281938,
+       "mean_ring_purity": 0.39605543710021324,
+       "flagged_accounts": 522
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08542713567839195,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 199,
+       "ring_f1": 0.1511111111111111,
+       "mean_ring_purity": 0.39193985802026005,
+       "flagged_accounts": 522
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.14685314685314685,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 143,
+       "ring_f1": 0.23553403007902116,
+       "mean_ring_purity": 0.600982350982351,
+       "flagged_accounts": 486
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 12.1015,
+       "w_L": -0.1093,
+       "w_logN": 0.0602,
+       "b": -6.272
+      },
+      "theta_s": 0.20822641638707315,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.12154696132596685,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 181,
+       "ring_f1": 0.20333534257584887,
+       "mean_ring_purity": 0.49396211523283345,
+       "flagged_accounts": 569
+      }
+     }
+    }
+   }
+  },
+  {
+   "seed": 1,
+   "score_file": "/private/tmp/claude-501/-Users-abdulrehmanzuberi-Downloads-TRACE-FYP/30ce3de4-e4db-45a1-98f2-cfa331e3be05/scratchpad/kaggle_score_export_li_small/mega_pna_edge_scores/mega_pna_li_small_seed1_epoch43_edge_scores_val_test.csv.gz",
+   "windows": {
+    "val": {
+     "start": "2022-09-07 00:00:00",
+     "end": "2022-09-09 00:00:00",
+     "transfers": 1316442,
+     "transfers_scored": 1316408,
+     "active_accounts": 321322,
+     "laundering_accounts": 1246,
+     "true_rings_attempts": 23
+    },
+    "test": {
+     "start": "2022-09-09 00:00:00",
+     "end": "None",
+     "transfers": 1174673,
+     "transfers_scored": 1173246,
+     "active_accounts": 483666,
+     "laundering_accounts": 1224,
+     "true_rings_attempts": 37,
+     "true_rings_groups": 22,
+     "true_rings_attempts_wholly_in_test": 19
+    },
+    "test_before_cut": {
+     "start": "2022-09-09 00:00:00",
+     "end": "2022-09-11 00:00:00",
+     "transfers": 1174450,
+     "transfers_scored": 1173023,
+     "active_accounts": 483644,
+     "laundering_accounts": 1101,
+     "true_rings_attempts": 26
+    }
+   },
+   "gnn_alone": {
+    "theta_M": 0.437235,
+    "val_account_f1": 0.3367655966081163,
+    "resolution": {
+     "leiden": 0.001,
+     "louvain": 0.1
+    },
+    "tuning_grid": {
+     "leiden": [
+      {
+       "resolution": 0.001,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.002,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.005,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.01,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.02,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.05,
+       "mean_val_ring_f1": 0.16149068322981366
+      },
+      {
+       "resolution": 0.1,
+       "mean_val_ring_f1": 0.16149068322981366
+      },
+      {
+       "resolution": 0.2,
+       "mean_val_ring_f1": 0.12195121951219512
+      },
+      {
+       "resolution": 0.5,
+       "mean_val_ring_f1": 0.04848484848484849
+      },
+      {
+       "resolution": 1.0,
+       "mean_val_ring_f1": 0.1111111111111111
+      }
+     ],
+     "louvain": [
+      {
+       "resolution": 0.1,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.2,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 0.5,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 1.0,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 2.0,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 5.0,
+       "mean_val_ring_f1": 0.16352201257861634
+      },
+      {
+       "resolution": 10.0,
+       "mean_val_ring_f1": 0.16149068322981366
+      },
+      {
+       "resolution": 20.0,
+       "mean_val_ring_f1": 0.16049382716049385
+      }
+     ]
+    },
+    "eval": {
+     "test/leiden/attempts": {
+      "ring_recall": 0.5675675675675675,
+      "rings_found": 21,
+      "true_rings": 37,
+      "ring_precision": 0.11515151515151516,
+      "predicted_rings_matching": 19,
+      "predicted_rings": 165,
+      "ring_f1": 0.19145873320537432,
+      "mean_ring_purity": 0.4484842926088256,
+      "flagged_accounts": 605
+     },
+     "test/leiden/groups": {
+      "ring_recall": 0.7272727272727273,
+      "rings_found": 16,
+      "true_rings": 22,
+      "ring_precision": 0.09090909090909091,
+      "predicted_rings_matching": 15,
+      "predicted_rings": 165,
+      "ring_f1": 0.1616161616161616,
+      "mean_ring_purity": 0.4484842926088256,
+      "flagged_accounts": 605
+     },
+     "test/leiden/attempts_wholly_in_test": {
+      "ring_recall": 0.5789473684210527,
+      "rings_found": 11,
+      "true_rings": 19,
+      "ring_precision": 0.06060606060606061,
+      "predicted_rings_matching": 10,
+      "predicted_rings": 165,
+      "ring_f1": 0.10972568578553618,
+      "mean_ring_purity": 0.4484842926088256,
+      "flagged_accounts": 605
+     },
+     "test/louvain/attempts": {
+      "ring_recall": 0.5405405405405406,
+      "rings_found": 20,
+      "true_rings": 37,
+      "ring_precision": 0.11042944785276074,
+      "predicted_rings_matching": 18,
+      "predicted_rings": 163,
+      "ring_f1": 0.18339276617422312,
+      "mean_ring_purity": 0.44264396816544055,
+      "flagged_accounts": 605
+     },
+     "test/louvain/groups": {
+      "ring_recall": 0.6818181818181818,
+      "rings_found": 15,
+      "true_rings": 22,
+      "ring_precision": 0.08588957055214724,
+      "predicted_rings_matching": 14,
+      "predicted_rings": 163,
+      "ring_f1": 0.15256084271703593,
+      "mean_ring_purity": 0.44264396816544055,
+      "flagged_accounts": 605
+     },
+     "test/louvain/attempts_wholly_in_test": {
+      "ring_recall": 0.5789473684210527,
+      "rings_found": 11,
+      "true_rings": 19,
+      "ring_precision": 0.06134969325153374,
+      "predicted_rings_matching": 10,
+      "predicted_rings": 163,
+      "ring_f1": 0.11094301563287948,
+      "mean_ring_purity": 0.44264396816544055,
+      "flagged_accounts": 605
+     },
+     "test_before_cut/leiden/attempts": {
+      "ring_recall": 0.5,
+      "rings_found": 13,
+      "true_rings": 26,
+      "ring_precision": 0.07317073170731707,
+      "predicted_rings_matching": 12,
+      "predicted_rings": 164,
+      "ring_f1": 0.1276595744680851,
+      "mean_ring_purity": 0.41057766367137355,
+      "flagged_accounts": 490
+     },
+     "test_before_cut/louvain/attempts": {
+      "ring_recall": 0.5,
+      "rings_found": 13,
+      "true_rings": 26,
+      "ring_precision": 0.0736196319018405,
+      "predicted_rings_matching": 12,
+      "predicted_rings": 163,
+      "ring_f1": 0.12834224598930483,
+      "mean_ring_purity": 0.4075381705798237,
+      "flagged_accounts": 490
+     },
+     "test/theta_0.5/leiden/attempts": {
+      "ring_recall": 0.6216216216216216,
+      "rings_found": 23,
+      "true_rings": 37,
+      "ring_precision": 0.15333333333333332,
+      "predicted_rings_matching": 23,
+      "predicted_rings": 150,
+      "ring_f1": 0.24598930481283418,
+      "mean_ring_purity": 0.5070834409255461,
+      "flagged_accounts": 536
+     }
+    }
+   },
+   "fusion": {
+    "full_trace": {
+     "weights": {
+      "w_M": 11.5824,
+      "w_L": 3.4705,
+      "w_logN": 0.0603,
+      "b": -6.2735
+     },
+     "theta_s": 0.21517662953466216,
+     "val_account_f1_pooled": 0.3611688954928182,
+     "resolution": {
+      "leiden": 0.1,
+      "louvain": 10.0
+     },
+     "tuning_grid": {
+      "leiden": [
+       {
+        "resolution": 0.001,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.002,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.005,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.01,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.02,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.05,
+        "mean_val_ring_f1": 0.1537558895239071
+       },
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.1582179867794262
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.12664523225389043
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.05354853419236749
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.10552574397247054
+       }
+      ],
+      "louvain": [
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 2.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 5.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 10.0,
+        "mean_val_ring_f1": 0.15866195630284566
+       },
+       {
+        "resolution": 20.0,
+        "mean_val_ring_f1": 0.1572944169249714
+       }
+      ]
+     }
+    },
+    "full_trace_without_N": {
+     "weights": {
+      "w_M": 11.5826,
+      "w_L": 3.638,
+      "b": -6.2726
+     },
+     "theta_s": 0.21954604566568128,
+     "val_account_f1_pooled": 0.36095143706640237,
+     "resolution": {
+      "leiden": 0.1,
+      "louvain": 10.0
+     },
+     "tuning_grid": {
+      "leiden": [
+       {
+        "resolution": 0.001,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.002,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.005,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.01,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.02,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.05,
+        "mean_val_ring_f1": 0.1537558895239071
+       },
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.1582179867794262
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.12664523225389043
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.05364862527498221
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.10678694889221203
+       }
+      ],
+      "louvain": [
+       {
+        "resolution": 0.1,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.2,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 0.5,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 1.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 2.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 5.0,
+        "mean_val_ring_f1": 0.15559879678796082
+       },
+       {
+        "resolution": 10.0,
+        "mean_val_ring_f1": 0.15866195630284566
+       },
+       {
+        "resolution": 20.0,
+        "mean_val_ring_f1": 0.1572944169249714
+       }
+      ]
+     }
+    }
+   },
+   "levels": {
+    "100": {
+     "identifier_file": "identifiers_p100_s1.csv.gz",
+     "measured_pair_share_pct": 69.87,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2757,
+     "accounts_with_N_above_0": 16242,
+     "b2_groups_all_accounts": 2291,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.6486486486486487,
+       "rings_found": 24,
+       "true_rings": 37,
+       "ring_precision": 0.010793054903801032,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 2131,
+       "ring_f1": 0.02123281084719685,
+       "mean_ring_purity": 0.015995945470327115
+      },
+      "test/groups": {
+       "ring_recall": 1.0,
+       "rings_found": 22,
+       "true_rings": 22,
+       "ring_precision": 0.010323791647114031,
+       "predicted_rings_matching": 22,
+       "predicted_rings": 2131,
+       "ring_f1": 0.02043660009289364,
+       "mean_ring_purity": 0.015995945470327115
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.005631159080244017,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 2131,
+       "ring_f1": 0.011162790697674419,
+       "mean_ring_purity": 0.015995945470327115
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.5769230769230769,
+       "rings_found": 15,
+       "true_rings": 26,
+       "ring_precision": 0.0070389488503050214,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 2131,
+       "ring_f1": 0.013908205841446454,
+       "mean_ring_purity": 0.012545884831161591
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.105,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 200,
+       "ring_f1": 0.17965408220197138,
+       "mean_ring_purity": 0.5141190476190477,
+       "flagged_accounts": 664
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.075,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 200,
+       "ring_f1": 0.13597733711048157,
+       "mean_ring_purity": 0.5141190476190477,
+       "flagged_accounts": 664
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 200,
+       "ring_f1": 0.09205020920502092,
+       "mean_ring_purity": 0.5141190476190477,
+       "flagged_accounts": 664
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11386138613861387,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 202,
+       "ring_f1": 0.19488222335197428,
+       "mean_ring_purity": 0.5015220807795064,
+       "flagged_accounts": 664
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.07920792079207921,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 202,
+       "ring_f1": 0.14368726888536715,
+       "mean_ring_purity": 0.5015220807795064,
+       "flagged_accounts": 664
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.054455445544554455,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 202,
+       "ring_f1": 0.10026585643752373,
+       "mean_ring_purity": 0.5015220807795064,
+       "flagged_accounts": 664
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08465608465608465,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 189,
+       "ring_f1": 0.14990355469826397,
+       "mean_ring_purity": 0.4670571932476694,
+       "flagged_accounts": 546
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08333333333333333,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 192,
+       "ring_f1": 0.14782608695652172,
+       "mean_ring_purity": 0.4532837301587302,
+       "flagged_accounts": 546
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1337579617834395,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 157,
+       "ring_f1": 0.2201458523245214,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 532
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10606060606060606,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 198,
+       "ring_f1": 0.18120427687113114,
+       "mean_ring_purity": 0.5145141895141895,
+       "flagged_accounts": 662
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07575757575757576,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 198,
+       "ring_f1": 0.137221269296741,
+       "mean_ring_purity": 0.5145141895141895,
+       "flagged_accounts": 662
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.050505050505050504,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 198,
+       "ring_f1": 0.09290540540540541,
+       "mean_ring_purity": 0.5145141895141895,
+       "flagged_accounts": 662
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11616161616161616,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 198,
+       "ring_f1": 0.1982416824685399,
+       "mean_ring_purity": 0.5095815295815296,
+       "flagged_accounts": 662
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.08080808080808081,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 198,
+       "ring_f1": 0.14631522323830018,
+       "mean_ring_purity": 0.5095815295815296,
+       "flagged_accounts": 662
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05555555555555555,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 198,
+       "ring_f1": 0.10212765957446808,
+       "mean_ring_purity": 0.5095815295815296,
+       "flagged_accounts": 662
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08021390374331551,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 187,
+       "ring_f1": 0.1419278533412182,
+       "mean_ring_purity": 0.4618029029793736,
+       "flagged_accounts": 542
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.07894736842105263,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 190,
+       "ring_f1": 0.1399416909620991,
+       "mean_ring_purity": 0.45279197994987463,
+       "flagged_accounts": 542
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1337579617834395,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 157,
+       "ring_f1": 0.2201458523245214,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 532
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 10.6533,
+       "w_L": 2.7749,
+       "w_logN": 0.2284,
+       "b": -6.2332
+      },
+      "theta_s": 0.1908478874169026,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10552763819095477,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 199,
+       "ring_f1": 0.1804258498319014,
+       "mean_ring_purity": 0.5192151232352238,
+       "flagged_accounts": 641
+      }
+     }
+    },
+    "75": {
+     "identifier_file": "identifiers_p075_s1.csv.gz",
+     "measured_pair_share_pct": 47.6,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2689,
+     "accounts_with_N_above_0": 16222,
+     "b2_groups_all_accounts": 2284,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.5945945945945946,
+       "rings_found": 22,
+       "true_rings": 37,
+       "ring_precision": 0.009896324222431668,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 2122,
+       "ring_f1": 0.019468616337624575,
+       "mean_ring_purity": 0.015443482601098667
+      },
+      "test/groups": {
+       "ring_recall": 0.9090909090909091,
+       "rings_found": 20,
+       "true_rings": 22,
+       "ring_precision": 0.00942507068803016,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 2122,
+       "ring_f1": 0.018656716417910446,
+       "mean_ring_purity": 0.015443482601098667
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.0051837888784165885,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 2122,
+       "ring_f1": 0.010275572162540868,
+       "mean_ring_purity": 0.015443482601098667
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.5,
+       "rings_found": 13,
+       "true_rings": 26,
+       "ring_precision": 0.006126295947219604,
+       "predicted_rings_matching": 13,
+       "predicted_rings": 2122,
+       "ring_f1": 0.012104283054003726,
+       "mean_ring_purity": 0.01175931467877509
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10552763819095477,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 199,
+       "ring_f1": 0.1804258498319014,
+       "mean_ring_purity": 0.5114261785116057,
+       "flagged_accounts": 659
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07537688442211055,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 199,
+       "ring_f1": 0.13659647125782584,
+       "mean_ring_purity": 0.5114261785116057,
+       "flagged_accounts": 659
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05025125628140704,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 199,
+       "ring_f1": 0.09247583018074822,
+       "mean_ring_purity": 0.5114261785116057,
+       "flagged_accounts": 659
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11442786069651742,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 201,
+       "ring_f1": 0.19571136827773994,
+       "mean_ring_purity": 0.4987656953328595,
+       "flagged_accounts": 659
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.07960199004975124,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 201,
+       "ring_f1": 0.14433536747147785,
+       "mean_ring_purity": 0.4987656953328595,
+       "flagged_accounts": 659
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05472636815920398,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 201,
+       "ring_f1": 0.10072491415490271,
+       "mean_ring_purity": 0.4987656953328595,
+       "flagged_accounts": 659
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08465608465608465,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 189,
+       "ring_f1": 0.14990355469826397,
+       "mean_ring_purity": 0.4670571932476694,
+       "flagged_accounts": 543
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08333333333333333,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 192,
+       "ring_f1": 0.14782608695652172,
+       "mean_ring_purity": 0.4532837301587302,
+       "flagged_accounts": 543
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1337579617834395,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 157,
+       "ring_f1": 0.2201458523245214,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 530
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10606060606060606,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 198,
+       "ring_f1": 0.18120427687113114,
+       "mean_ring_purity": 0.5142616642616643,
+       "flagged_accounts": 657
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07575757575757576,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 198,
+       "ring_f1": 0.137221269296741,
+       "mean_ring_purity": 0.5142616642616643,
+       "flagged_accounts": 657
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.050505050505050504,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 198,
+       "ring_f1": 0.09290540540540541,
+       "mean_ring_purity": 0.5142616642616643,
+       "flagged_accounts": 657
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.11557788944723618,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 199,
+       "ring_f1": 0.197391005835908,
+       "mean_ring_purity": 0.5031403046980937,
+       "flagged_accounts": 657
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.08040201005025126,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 199,
+       "ring_f1": 0.14564926372155287,
+       "mean_ring_purity": 0.5031403046980937,
+       "flagged_accounts": 657
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05527638190954774,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 199,
+       "ring_f1": 0.10165575664227956,
+       "mean_ring_purity": 0.5031403046980937,
+       "flagged_accounts": 657
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08021390374331551,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 187,
+       "ring_f1": 0.1419278533412182,
+       "mean_ring_purity": 0.4618029029793736,
+       "flagged_accounts": 539
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.07894736842105263,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 190,
+       "ring_f1": 0.1399416909620991,
+       "mean_ring_purity": 0.45279197994987463,
+       "flagged_accounts": 539
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1337579617834395,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 157,
+       "ring_f1": 0.2201458523245214,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 530
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 10.6672,
+       "w_L": 3.0878,
+       "w_logN": 0.1811,
+       "b": -6.2337
+      },
+      "theta_s": 0.19173874770240332,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.10552763819095477,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 199,
+       "ring_f1": 0.1804258498319014,
+       "mean_ring_purity": 0.5192151232352238,
+       "flagged_accounts": 639
+      }
+     }
+    },
+    "50": {
+     "identifier_file": "identifiers_p050_s1.csv.gz",
+     "measured_pair_share_pct": 22.85,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2569,
+     "accounts_with_N_above_0": 16038,
+     "b2_groups_all_accounts": 2302,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.2972972972972973,
+       "rings_found": 11,
+       "true_rings": 37,
+       "ring_precision": 0.005147402901263453,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 2137,
+       "ring_f1": 0.010119595216191352,
+       "mean_ring_purity": 0.01574705107833328
+      },
+      "test/groups": {
+       "ring_recall": 0.45454545454545453,
+       "rings_found": 10,
+       "true_rings": 22,
+       "ring_precision": 0.004679457182966776,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 2137,
+       "ring_f1": 0.009263547938860583,
+       "mean_ring_purity": 0.01574705107833328
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.3157894736842105,
+       "rings_found": 6,
+       "true_rings": 19,
+       "ring_precision": 0.0028076743097800653,
+       "predicted_rings_matching": 6,
+       "predicted_rings": 2137,
+       "ring_f1": 0.0055658627087198514,
+       "mean_ring_purity": 0.01574705107833328
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.3076923076923077,
+       "rings_found": 8,
+       "true_rings": 26,
+       "ring_precision": 0.003743565746373421,
+       "predicted_rings_matching": 8,
+       "predicted_rings": 2137,
+       "ring_f1": 0.007397133610725844,
+       "mean_ring_purity": 0.01093593350070541
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1076923076923077,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 195,
+       "ring_f1": 0.18358038768529078,
+       "mean_ring_purity": 0.4967887667887667,
+       "flagged_accounts": 647
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07692307692307693,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 195,
+       "ring_f1": 0.13913043478260873,
+       "mean_ring_purity": 0.4967887667887667,
+       "flagged_accounts": 647
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05128205128205128,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 195,
+       "ring_f1": 0.09421841541755888,
+       "mean_ring_purity": 0.4967887667887667,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.12307692307692308,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 195,
+       "ring_f1": 0.2094662638469285,
+       "mean_ring_purity": 0.4881558811558811,
+       "flagged_accounts": 647
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.8181818181818182,
+       "rings_found": 18,
+       "true_rings": 22,
+       "ring_precision": 0.08717948717948718,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 195,
+       "ring_f1": 0.1575695159629248,
+       "mean_ring_purity": 0.4881558811558811,
+       "flagged_accounts": 647
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.06153846153846154,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 195,
+       "ring_f1": 0.11292073832790446,
+       "mean_ring_purity": 0.4881558811558811,
+       "flagged_accounts": 647
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.08648648648648649,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 185,
+       "ring_f1": 0.15276607694467847,
+       "mean_ring_purity": 0.4555341055341055,
+       "flagged_accounts": 531
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6538461538461539,
+       "rings_found": 17,
+       "true_rings": 26,
+       "ring_precision": 0.0851063829787234,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 188,
+       "ring_f1": 0.150609080841639,
+       "mean_ring_purity": 0.4421833839918946,
+       "flagged_accounts": 531
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.12738853503184713,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 157,
+       "ring_f1": 0.20618556701030927,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 523
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.1076923076923077,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 195,
+       "ring_f1": 0.18358038768529078,
+       "mean_ring_purity": 0.5014896214896215,
+       "flagged_accounts": 646
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.07692307692307693,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 195,
+       "ring_f1": 0.13913043478260873,
+       "mean_ring_purity": 0.5014896214896215,
+       "flagged_accounts": 646
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05128205128205128,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 195,
+       "ring_f1": 0.09421841541755888,
+       "mean_ring_purity": 0.5014896214896215,
+       "flagged_accounts": 646
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.12371134020618557,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 194,
+       "ring_f1": 0.21038435603506406,
+       "mean_ring_purity": 0.49002781868761247,
+       "flagged_accounts": 646
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.8181818181818182,
+       "rings_found": 18,
+       "true_rings": 22,
+       "ring_precision": 0.08762886597938144,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 194,
+       "ring_f1": 0.15830315571650283,
+       "mean_ring_purity": 0.49002781868761247,
+       "flagged_accounts": 646
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.061855670103092786,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 194,
+       "ring_f1": 0.11345454545454546,
+       "mean_ring_purity": 0.49002781868761247,
+       "flagged_accounts": 646
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08196721311475409,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 183,
+       "ring_f1": 0.14466546112115733,
+       "mean_ring_purity": 0.45504813947436895,
+       "flagged_accounts": 528
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08064516129032258,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 186,
+       "ring_f1": 0.14260249554367202,
+       "mean_ring_purity": 0.4410240655401945,
+       "flagged_accounts": 528
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.12738853503184713,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 157,
+       "ring_f1": 0.20618556701030927,
+       "mean_ring_purity": 0.5920837124658781,
+       "flagged_accounts": 523
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 10.8002,
+       "w_L": 2.8975,
+       "w_logN": 0.264,
+       "b": -6.231
+      },
+      "theta_s": 0.18750374744145368,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11052631578947368,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 190,
+       "ring_f1": 0.1876821449387993,
+       "mean_ring_purity": 0.510125313283208,
+       "flagged_accounts": 636
+      }
+     }
+    },
+    "25": {
+     "identifier_file": "identifiers_p025_s1.csv.gz",
+     "measured_pair_share_pct": 5.39,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2414,
+     "accounts_with_N_above_0": 15617,
+     "b2_groups_all_accounts": 2314,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.08108108108108109,
+       "rings_found": 3,
+       "true_rings": 37,
+       "ring_precision": 0.001402524544179523,
+       "predicted_rings_matching": 3,
+       "predicted_rings": 2139,
+       "ring_f1": 0.0027573529411764703,
+       "mean_ring_purity": 0.015791522969699934
+      },
+      "test/groups": {
+       "ring_recall": 0.13636363636363635,
+       "rings_found": 3,
+       "true_rings": 22,
+       "ring_precision": 0.001402524544179523,
+       "predicted_rings_matching": 3,
+       "predicted_rings": 2139,
+       "ring_f1": 0.002776492364645997,
+       "mean_ring_purity": 0.015791522969699934
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.10526315789473684,
+       "rings_found": 2,
+       "true_rings": 19,
+       "ring_precision": 0.0009350163627863488,
+       "predicted_rings_matching": 2,
+       "predicted_rings": 2139,
+       "ring_f1": 0.0018535681186283596,
+       "mean_ring_purity": 0.015791522969699934
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.07692307692307693,
+       "rings_found": 2,
+       "true_rings": 26,
+       "ring_precision": 0.0009350163627863488,
+       "predicted_rings_matching": 2,
+       "predicted_rings": 2139,
+       "ring_f1": 0.0018475750577367205,
+       "mean_ring_purity": 0.011006989732959075
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11170212765957446,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 188,
+       "ring_f1": 0.18937463242501473,
+       "mean_ring_purity": 0.4778909919867366,
+       "flagged_accounts": 626
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0797872340425532,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 188,
+       "ring_f1": 0.14379868184541642,
+       "mean_ring_purity": 0.4778909919867366,
+       "flagged_accounts": 626
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05319148936170213,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 188,
+       "ring_f1": 0.09743135518157661,
+       "mean_ring_purity": 0.4778909919867366,
+       "flagged_accounts": 626
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.12299465240641712,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 187,
+       "ring_f1": 0.20810712993123417,
+       "mean_ring_purity": 0.4706026653085477,
+       "flagged_accounts": 626
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0855614973262032,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 187,
+       "ring_f1": 0.15406400453129424,
+       "mean_ring_purity": 0.4706026653085477,
+       "flagged_accounts": 626
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.058823529411764705,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 187,
+       "ring_f1": 0.10762331838565023,
+       "mean_ring_purity": 0.4706026653085477,
+       "flagged_accounts": 626
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08426966292134831,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 178,
+       "ring_f1": 0.14823965410747375,
+       "mean_ring_purity": 0.43412252541466023,
+       "flagged_accounts": 512
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08287292817679558,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 181,
+       "ring_f1": 0.14607425441265978,
+       "mean_ring_purity": 0.4206103656932386,
+       "flagged_accounts": 512
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13071895424836602,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 153,
+       "ring_f1": 0.21052631578947367,
+       "mean_ring_purity": 0.5785869903516963,
+       "flagged_accounts": 511
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11170212765957446,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 188,
+       "ring_f1": 0.18937463242501473,
+       "mean_ring_purity": 0.48250092106475084,
+       "flagged_accounts": 624
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0797872340425532,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 188,
+       "ring_f1": 0.14379868184541642,
+       "mean_ring_purity": 0.48250092106475084,
+       "flagged_accounts": 624
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05319148936170213,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 188,
+       "ring_f1": 0.09743135518157661,
+       "mean_ring_purity": 0.48250092106475084,
+       "flagged_accounts": 624
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.12299465240641712,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 187,
+       "ring_f1": 0.20810712993123417,
+       "mean_ring_purity": 0.471502419149478,
+       "flagged_accounts": 624
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0855614973262032,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 187,
+       "ring_f1": 0.15406400453129424,
+       "mean_ring_purity": 0.471502419149478,
+       "flagged_accounts": 624
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.058823529411764705,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 187,
+       "ring_f1": 0.10762331838565023,
+       "mean_ring_purity": 0.471502419149478,
+       "flagged_accounts": 624
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.0847457627118644,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 177,
+       "ring_f1": 0.148975791433892,
+       "mean_ring_purity": 0.43657519504977127,
+       "flagged_accounts": 510
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08333333333333333,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 180,
+       "ring_f1": 0.14678899082568805,
+       "mean_ring_purity": 0.4229470899470899,
+       "flagged_accounts": 510
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13071895424836602,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 153,
+       "ring_f1": 0.21052631578947367,
+       "mean_ring_purity": 0.5785869903516963,
+       "flagged_accounts": 511
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.1164,
+       "w_L": 2.7277,
+       "w_logN": 0.4242,
+       "b": -6.2326
+      },
+      "theta_s": 0.20227028346848933,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11351351351351352,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 185,
+       "ring_f1": 0.19197138314785372,
+       "mean_ring_purity": 0.48562419562419556,
+       "flagged_accounts": 620
+      }
+     }
+    },
+    "10": {
+     "identifier_file": "identifiers_p010_s1.csv.gz",
+     "measured_pair_share_pct": 1.0,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2291,
+     "accounts_with_N_above_0": 15284,
+     "b2_groups_all_accounts": 2266,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.02702702702702703,
+       "rings_found": 1,
+       "true_rings": 37,
+       "ring_precision": 0.00047664442326024784,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2098,
+       "ring_f1": 0.0009367681498829039,
+       "mean_ring_purity": 0.01121192872874638
+      },
+      "test/groups": {
+       "ring_recall": 0.045454545454545456,
+       "rings_found": 1,
+       "true_rings": 22,
+       "ring_precision": 0.00047664442326024784,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2098,
+       "ring_f1": 0.0009433962264150945,
+       "mean_ring_purity": 0.01121192872874638
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 19,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2098,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.01121192872874638
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.038461538461538464,
+       "rings_found": 1,
+       "true_rings": 26,
+       "ring_precision": 0.00047664442326024784,
+       "predicted_rings_matching": 1,
+       "predicted_rings": 2098,
+       "ring_f1": 0.0009416195856873824,
+       "mean_ring_purity": 0.0078152697791799
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11170212765957446,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 188,
+       "ring_f1": 0.18937463242501473,
+       "mean_ring_purity": 0.48113083724785854,
+       "flagged_accounts": 616
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.0797872340425532,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 188,
+       "ring_f1": 0.14379868184541642,
+       "mean_ring_purity": 0.48113083724785854,
+       "flagged_accounts": 616
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.05319148936170213,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 188,
+       "ring_f1": 0.09743135518157661,
+       "mean_ring_purity": 0.48113083724785854,
+       "flagged_accounts": 616
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.7027027027027027,
+       "rings_found": 26,
+       "true_rings": 37,
+       "ring_precision": 0.12834224598930483,
+       "predicted_rings_matching": 24,
+       "predicted_rings": 187,
+       "ring_f1": 0.21704347826086962,
+       "mean_ring_purity": 0.4654418130888719,
+       "flagged_accounts": 616
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.8181818181818182,
+       "rings_found": 18,
+       "true_rings": 22,
+       "ring_precision": 0.09090909090909091,
+       "predicted_rings_matching": 17,
+       "predicted_rings": 187,
+       "ring_f1": 0.16363636363636364,
+       "mean_ring_purity": 0.4654418130888719,
+       "flagged_accounts": 616
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.6842105263157895,
+       "rings_found": 13,
+       "true_rings": 19,
+       "ring_precision": 0.06417112299465241,
+       "predicted_rings_matching": 12,
+       "predicted_rings": 187,
+       "ring_f1": 0.11733734486649117,
+       "mean_ring_purity": 0.4654418130888719,
+       "flagged_accounts": 616
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08426966292134831,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 178,
+       "ring_f1": 0.14823965410747375,
+       "mean_ring_purity": 0.4331861958266453,
+       "flagged_accounts": 502
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08287292817679558,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 181,
+       "ring_f1": 0.14607425441265978,
+       "mean_ring_purity": 0.41968955538016306,
+       "flagged_accounts": 502
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13071895424836602,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 153,
+       "ring_f1": 0.21052631578947367,
+       "mean_ring_purity": 0.5789137877373172,
+       "flagged_accounts": 507
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11229946524064172,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 187,
+       "ring_f1": 0.19023237495076803,
+       "mean_ring_purity": 0.48417366946778717,
+       "flagged_accounts": 614
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.08021390374331551,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 187,
+       "ring_f1": 0.14449127031908487,
+       "mean_ring_purity": 0.48417366946778717,
+       "flagged_accounts": 614
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.053475935828877004,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 187,
+       "ring_f1": 0.09790832220738763,
+       "mean_ring_purity": 0.48417366946778717,
+       "flagged_accounts": 614
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.12234042553191489,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 188,
+       "ring_f1": 0.20716987930102682,
+       "mean_ring_purity": 0.46916328942924684,
+       "flagged_accounts": 614
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0851063829787234,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 188,
+       "ring_f1": 0.15332581736189402,
+       "mean_ring_purity": 0.46916328942924684,
+       "flagged_accounts": 614
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.05851063829787234,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 188,
+       "ring_f1": 0.10709939148073022,
+       "mean_ring_purity": 0.46916328942924684,
+       "flagged_accounts": 614
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.0847457627118644,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 177,
+       "ring_f1": 0.148975791433892,
+       "mean_ring_purity": 0.43045466774280333,
+       "flagged_accounts": 500
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08333333333333333,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 180,
+       "ring_f1": 0.14678899082568805,
+       "mean_ring_purity": 0.42146560846560843,
+       "flagged_accounts": 500
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13071895424836602,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 153,
+       "ring_f1": 0.21052631578947367,
+       "mean_ring_purity": 0.5789137877373172,
+       "flagged_accounts": 507
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.2896,
+       "w_L": 2.9215,
+       "w_logN": 0.4607,
+       "b": -6.2325
+      },
+      "theta_s": 0.19895254392382142,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11170212765957446,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 188,
+       "ring_f1": 0.18937463242501473,
+       "mean_ring_purity": 0.48113083724785854,
+       "flagged_accounts": 617
+      }
+     }
+    },
+    "0": {
+     "identifier_file": "identifiers_p000_s1.csv.gz",
+     "measured_pair_share_pct": 0.05,
+     "owners": {
+      "accounts": 712688,
+      "owners_regno": 224931,
+      "owners_entity_id": 224931,
+      "regno_to_entity_one_to_one": true
+     },
+     "shared_values": 2232,
+     "accounts_with_N_above_0": 15134,
+     "b2_groups_all_accounts": 2219,
+     "b2_linkage_alone": {
+      "test/attempts": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 37,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2062,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.0031594108019724143
+      },
+      "test/groups": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 22,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2062,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.0031594108019724143
+      },
+      "test/attempts_wholly_in_test": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 19,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2062,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.0031594108019724143
+      },
+      "test_before_cut/attempts": {
+       "ring_recall": 0.0,
+       "rings_found": 0,
+       "true_rings": 26,
+       "ring_precision": 0.0,
+       "predicted_rings_matching": 0,
+       "predicted_rings": 2062,
+       "ring_f1": 0.0,
+       "mean_ring_purity": 0.0025532032365019972
+      }
+     },
+     "full_trace": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11290322580645161,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 186,
+       "ring_f1": 0.1910979228486647,
+       "mean_ring_purity": 0.47674091141833075,
+       "flagged_accounts": 611
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.08064516129032258,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 186,
+       "ring_f1": 0.14519056261343014,
+       "mean_ring_purity": 0.47674091141833075,
+       "flagged_accounts": 611
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.053763440860215055,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 186,
+       "ring_f1": 0.09838998211091235,
+       "mean_ring_purity": 0.47674091141833075,
+       "flagged_accounts": 611
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.12299465240641712,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 187,
+       "ring_f1": 0.20810712993123417,
+       "mean_ring_purity": 0.46535905271199385,
+       "flagged_accounts": 611
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0855614973262032,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 187,
+       "ring_f1": 0.15406400453129424,
+       "mean_ring_purity": 0.46535905271199385,
+       "flagged_accounts": 611
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.058823529411764705,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 187,
+       "ring_f1": 0.10762331838565023,
+       "mean_ring_purity": 0.46535905271199385,
+       "flagged_accounts": 611
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08426966292134831,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 178,
+       "ring_f1": 0.14823965410747375,
+       "mean_ring_purity": 0.4278661413492874,
+       "flagged_accounts": 496
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08333333333333333,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 180,
+       "ring_f1": 0.14678899082568805,
+       "mean_ring_purity": 0.4159100529100529,
+       "flagged_accounts": 496
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13333333333333333,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 150,
+       "ring_f1": 0.21390374331550802,
+       "mean_ring_purity": 0.5701587301587301,
+       "flagged_accounts": 501
+      }
+     },
+     "full_trace_without_N": {
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11290322580645161,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 186,
+       "ring_f1": 0.1910979228486647,
+       "mean_ring_purity": 0.47702602057440774,
+       "flagged_accounts": 609
+      },
+      "test/leiden/groups": {
+       "ring_recall": 0.7272727272727273,
+       "rings_found": 16,
+       "true_rings": 22,
+       "ring_precision": 0.08064516129032258,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 186,
+       "ring_f1": 0.14519056261343014,
+       "mean_ring_purity": 0.47702602057440774,
+       "flagged_accounts": 609
+      },
+      "test/leiden/attempts_wholly_in_test": {
+       "ring_recall": 0.5789473684210527,
+       "rings_found": 11,
+       "true_rings": 19,
+       "ring_precision": 0.053763440860215055,
+       "predicted_rings_matching": 10,
+       "predicted_rings": 186,
+       "ring_f1": 0.09838998211091235,
+       "mean_ring_purity": 0.47702602057440774,
+       "flagged_accounts": 609
+      },
+      "test/louvain/attempts": {
+       "ring_recall": 0.6756756756756757,
+       "rings_found": 25,
+       "true_rings": 37,
+       "ring_precision": 0.12299465240641712,
+       "predicted_rings_matching": 23,
+       "predicted_rings": 187,
+       "ring_f1": 0.20810712993123417,
+       "mean_ring_purity": 0.4662503183091418,
+       "flagged_accounts": 609
+      },
+      "test/louvain/groups": {
+       "ring_recall": 0.7727272727272727,
+       "rings_found": 17,
+       "true_rings": 22,
+       "ring_precision": 0.0855614973262032,
+       "predicted_rings_matching": 16,
+       "predicted_rings": 187,
+       "ring_f1": 0.15406400453129424,
+       "mean_ring_purity": 0.4662503183091418,
+       "flagged_accounts": 609
+      },
+      "test/louvain/attempts_wholly_in_test": {
+       "ring_recall": 0.631578947368421,
+       "rings_found": 12,
+       "true_rings": 19,
+       "ring_precision": 0.058823529411764705,
+       "predicted_rings_matching": 11,
+       "predicted_rings": 187,
+       "ring_f1": 0.10762331838565023,
+       "mean_ring_purity": 0.4662503183091418,
+       "flagged_accounts": 609
+      },
+      "test_before_cut/leiden/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.0847457627118644,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 177,
+       "ring_f1": 0.148975791433892,
+       "mean_ring_purity": 0.43028346418176927,
+       "flagged_accounts": 494
+      },
+      "test_before_cut/louvain/attempts": {
+       "ring_recall": 0.6153846153846154,
+       "rings_found": 16,
+       "true_rings": 26,
+       "ring_precision": 0.08379888268156424,
+       "predicted_rings_matching": 15,
+       "predicted_rings": 179,
+       "ring_f1": 0.14751075599262445,
+       "mean_ring_purity": 0.4182335727587124,
+       "flagged_accounts": 494
+      },
+      "test/theta_0.5/leiden/attempts": {
+       "ring_recall": 0.5405405405405406,
+       "rings_found": 20,
+       "true_rings": 37,
+       "ring_precision": 0.13333333333333333,
+       "predicted_rings_matching": 20,
+       "predicted_rings": 150,
+       "ring_f1": 0.21390374331550802,
+       "mean_ring_purity": 0.5701587301587301,
+       "flagged_accounts": 501
+      }
+     },
+     "full_trace_fusion_fitted_per_level": {
+      "weights": {
+       "w_M": 11.3863,
+       "w_L": -0.2413,
+       "w_logN": -0.0004,
+       "b": -6.2202
+      },
+      "theta_s": 0.22414272784326097,
+      "test/leiden/attempts": {
+       "ring_recall": 0.6216216216216216,
+       "rings_found": 23,
+       "true_rings": 37,
+       "ring_precision": 0.11351351351351352,
+       "predicted_rings_matching": 21,
+       "predicted_rings": 185,
+       "ring_f1": 0.19197138314785372,
+       "mean_ring_purity": 0.4793342693342693,
+       "flagged_accounts": 605
+      }
+     }
+    }
+   }
+  }
+ ],
+ "runtime_seconds": 67.2
+}

@@ -1,0 +1,19 @@
+seed 0  level 100%  pairs sharing 100.00%  attempts fully linked 100.00%  -> identifiers_p100_s0.csv.gz
+seed 0  level  75%  pairs sharing  90.86%  attempts fully linked  85.68%  -> identifiers_p075_s0.csv.gz
+seed 0  level  50%  pairs sharing  58.67%  attempts fully linked  31.35%  -> identifiers_p050_s0.csv.gz
+seed 0  level  25%  pairs sharing  17.13%  attempts fully linked   0.00%  -> identifiers_p025_s0.csv.gz
+seed 0  level  10%  pairs sharing   3.13%  attempts fully linked   0.00%  -> identifiers_p010_s0.csv.gz
+seed 0  level   0%  pairs sharing   0.07%  attempts fully linked   0.00%  -> identifiers_p000_s0.csv.gz
+seed 1  level 100%  pairs sharing 100.00%  attempts fully linked 100.00%  -> identifiers_p100_s1.csv.gz
+seed 1  level  75%  pairs sharing  92.48%  attempts fully linked  90.54%  -> identifiers_p075_s1.csv.gz
+seed 1  level  50%  pairs sharing  57.78%  attempts fully linked  36.76%  -> identifiers_p050_s1.csv.gz
+seed 1  level  25%  pairs sharing  16.70%  attempts fully linked  11.62%  -> identifiers_p025_s1.csv.gz
+seed 1  level  10%  pairs sharing   3.08%  attempts fully linked   1.62%  -> identifiers_p010_s1.csv.gz
+seed 1  level   0%  pairs sharing   0.07%  attempts fully linked   0.00%  -> identifiers_p000_s1.csv.gz
+seed 2  level 100%  pairs sharing 100.00%  attempts fully linked 100.00%  -> identifiers_p100_s2.csv.gz
+seed 2  level  75%  pairs sharing  91.30%  attempts fully linked  87.57%  -> identifiers_p075_s2.csv.gz
+seed 2  level  50%  pairs sharing  56.94%  attempts fully linked  33.24%  -> identifiers_p050_s2.csv.gz
+seed 2  level  25%  pairs sharing  16.51%  attempts fully linked  11.08%  -> identifiers_p025_s2.csv.gz
+seed 2  level  10%  pairs sharing   2.71%  attempts fully linked   0.54%  -> identifiers_p010_s2.csv.gz
+seed 2  level   0%  pairs sharing   0.07%  attempts fully linked   0.00%  -> identifiers_p000_s2.csv.gz
+{"accounts": 518581, "owners": 166207, "duplicate_account_rows_skipped": 0, "accounts_added_from_trans": 0, "accounts_added_from_patterns": 0, "attempts": 370, "groups": 210, "ring_member_accounts": 3170} | 76.7 s
