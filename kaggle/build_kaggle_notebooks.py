@@ -5,6 +5,8 @@
 Writes:
   kaggle/kaggle_cpu_build_mega_processed_cache_small_hi_and_small_li.ipynb
   kaggle/kaggle_gpu_mega_pna_seed0_recheck_and_li_small_speed_test.ipynb
+  kaggle/kaggle_gpu_mega_pna_li_small_training_one_seed.ipynb
+  kaggle/kaggle_gpu_mega_pna_hi_small_edge_score_export_for_identifier_sweep_3_seeds.ipynb
 
 Edit this file, not the .ipynb files. See kaggle/HOW_TO_RUN_THE_KAGGLE_NOTEBOOKS.md.
 """
@@ -555,6 +557,127 @@ print(json.dumps({k: result[k] for k in ["run", "epochs_trained", "stopped_by", 
 
 # --------------------------------------------------------------------------------------
 
+# --------------------------------------------------------------------------------------
+# Notebook 4: GPU, export MEGA-PNA edge scores for the identifier sweep (E3)
+# --------------------------------------------------------------------------------------
+
+EXPORT_INTRO = r'''
+# TR@CE: export MEGA-PNA scores for the identifier sweep (E3), HI-Small seeds 0, 1, 2 (GPU)
+
+Loads each HI-Small best checkpoint (seed 0 epoch 39, seed 1 epoch 27, seed 2 epoch 35, trained on the lab PC) and scores every validation and test transfer with the **unmodified MEGA code**. **No training.** The export script (`identifier_sweep/export_mega_pna_edge_scores_from_checkpoint.py`) matches each score to its row of `HI-Small_Trans.csv` and stops if any key disagrees. As a self-check, it compares F1 and PR-AUC recomputed from the exported scores with the lab run's own `stats.json` (expected within 0.01; the 27 Nov recheck matched to 0.0001).
+
+**Settings:** Accelerator **GPU T4 x2**. Internet **On**.
+**Inputs:** (1) the public dataset `ealtman2019/ibm-transactions-for-anti-money-laundering-aml`; (2) the output of `kaggle_cpu_build_mega_processed_cache_small_hi_and_small_li`; (3) a private dataset made from `kaggle/upload/trace_mega_pna_hi_small_runs_for_score_export.zip` (the three run folders from the team repo's `results/` plus the export script).
+**Run:** Save Version → **Save & Run All** (environment ~10 min, export a few minutes per seed).
+**Output:** `mega_pna_edge_scores/` with one `.csv.gz` and one `_manifest.json` per seed, logs, and `score_export_report.json`. Download the folder and run `identifier_sweep/run_identifier_sweep.py` on any CPU.
+'''
+
+EXPORT_PARAMS = r'''
+# Best-validation checkpoint per seed (team repo results/mega_pna_seed<S>_100_epochs/best_model_checkpoint)
+RUNS = {0: {"epoch": 39, "sha256": "aca1261812c58000d4a03fdc73bf9023b3303b71bbd8e3f855c68b62a84dde31"},
+        1: {"epoch": 27, "sha256": "6d0265e2c9323bf866099852fdfdd3afa9e774faebe462829ca0b37bddd18e39"},
+        2: {"epoch": 35, "sha256": "8a19ee68d187c5f4d74e206f32d7cd6fb5e06551cc3333ba4c843e926cdc29dc"}}
+NUM_WORKERS = 3        # Kaggle GPU sessions have 4 vCPUs
+SAMPLING_DRAWS = 1     # evaluation passes per seed (neighbour sampling is random); M = their mean
+OUT = WORK / "mega_pna_edge_scores"
+'''
+
+EXPORT_INPUTS = r'''
+cache = Path(find_one("/kaggle/input/**/mega_processed_cache", "processed cache (CPU notebook output)"))
+dst = DATA / "AML" / "Small-HI"
+(dst / "raw").mkdir(parents=True, exist_ok=True)
+if not (dst / "processed").exists():
+    shutil.copytree(cache / "AML" / "Small-HI" / "processed", dst / "processed")
+CSV = find_one("/kaggle/input/**/HI-Small_Trans.csv", "HI-Small_Trans.csv (IBM AML dataset)")
+SCRIPT = find_one("/kaggle/input/**/export_mega_pna_edge_scores_from_checkpoint.py", "export script (private dataset)")
+for s, r in RUNS.items():
+    r["dir"] = Path(find_one(f"/kaggle/input/**/mega_pna_seed{s}_100_epochs/config.yaml",
+                             f"run folder mega_pna_seed{s}_100_epochs (private dataset)")).parent
+    ckpt = r["dir"] / "best_model_checkpoint" / f"{r['epoch']}.ckpt"
+    assert ckpt.exists(), f"missing {ckpt}"
+    assert sha256(ckpt) == r["sha256"], f"{ckpt} is not the lab PC's seed {s} best checkpoint"
+    print(f"seed {s}: {ckpt} OK")
+print("CSV:", CSV)
+assert VERSIONS["gpu"], "No GPU: set Accelerator = GPU T4 x2 in the notebook settings"
+print(sh("nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv", quiet=True))
+'''
+
+EXPORT_RUN = r'''
+OUT.mkdir(parents=True, exist_ok=True)
+for s, r in RUNS.items():
+    log_path = WORK / f"export_mega_pna_edge_scores_hi_small_seed{s}.log"
+    cmd = (f"{PY} -u {SCRIPT} --run-dir {r['dir']} --mega-repo {MEGA} --data-dir {DATA} "
+           f"--transactions-csv {CSV} --out-dir {OUT} --num-workers {NUM_WORKERS} "
+           f"--sampling-draws {SAMPLING_DRAWS} --device cuda:0")
+    print(f"$ {cmd}")
+    t0 = time.time()
+    with open(log_path, "w") as log:
+        p = subprocess.Popen(cmd, shell=True, cwd=MEGA, text=True, env=dict(os.environ, PYTHONUNBUFFERED="1"),
+                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=1)
+        for line in p.stdout:
+            log.write(line)
+            if not line.startswith(("Warning", "  warnings.warn")):
+                print(line.rstrip()[:240])
+        p.wait()
+    if p.returncode:
+        raise RuntimeError(f"seed {s} export failed, see {log_path}")
+    print(f"seed {s} done in {time.time() - t0:.0f}s\n")
+'''
+
+EXPORT_REPORT = r'''
+report = {"versions": VERSIONS, "seeds": {}}
+print(f"{'seed':>4} {'epoch':>5} {'split':>5} {'scored':>9} {'of':>9}  {'F1 export':>9} {'F1 lab':>7} "
+      f"{'PR-AUC export':>13} {'PR-AUC lab':>10}  within 0.01")
+for s, r in RUNS.items():
+    m = json.loads(next(OUT.glob(f"*seed{s}_epoch{r['epoch']}_edge_scores_manifest.json")).read_text())
+    report["seeds"][s] = m
+    for split in ("val", "test"):
+        c, chk = m["coverage"][split], m["self_check_against_training_run"][split]
+        lab = chk["training_run"] or {}
+        print(f"{s:>4} {r['epoch']:>5} {split:>5} {c['scored']:>9,} {c['transfers']:>9,}  "
+              f"{chk['export']['f1']:>9.4f} {lab.get('f1', float('nan')):>7.4f} "
+              f"{chk['export']['pr-auc']:>13.4f} {lab.get('pr-auc', float('nan')):>10.4f}  {chk['within_0.01']}")
+report["all_within_0.01"] = all(m["self_check_against_training_run"][sp]["within_0.01"]
+                                for m in report["seeds"].values() for sp in ("val", "test"))
+(WORK / "score_export_report.json").write_text(json.dumps(report, indent=1))
+print("\nall within 0.01 of the lab runs:", report["all_within_0.01"])
+print(sh(f"ls -la {OUT}", quiet=True))
+print("Download mega_pna_edge_scores/ and run identifier_sweep/run_identifier_sweep.py on any CPU.")
+'''
+
+# --------------------------------------------------------------------------------------
+# Notebook 5: GPU, the same export for LI-Small (seeds trained on Kaggle T4)
+# --------------------------------------------------------------------------------------
+
+LI_EXPORT_INTRO = r'''
+# TR@CE: export MEGA-PNA scores for the identifier sweep (E3), LI-Small (GPU)
+
+Same as the HI-Small export notebook, for **LI-Small**: loads each LI-Small best checkpoint (trained on Kaggle T4 with the lab protocol: seed 0 epoch 67, seed 1 epoch 43) and scores every validation and test transfer with the **unmodified MEGA code**. **No training.** Each score is matched to its row of `LI-Small_Trans.csv`; the run stops if any key disagrees. Self-check: F1 and PR-AUC recomputed from the exported scores must be within 0.01 of the training run's own `stats.json`.
+
+**Settings:** Accelerator **GPU T4 x2**. Internet **On**.
+**Inputs:** (1) the public dataset `ealtman2019/ibm-transactions-for-anti-money-laundering-aml`; (2) the output of `kaggle_cpu_build_mega_processed_cache_small_hi_and_small_li`; (3) a private dataset made from `kaggle/upload/trace_mega_pna_li_small_runs_for_score_export.zip` (the LI-Small run folders from the team repo's `kaggle/results/` plus the export script). Do **not** also add the HI-Small runs dataset.
+**Run:** Save Version → **Save & Run All**.
+**Output:** `mega_pna_edge_scores/` with one `.csv.gz` and one `_manifest.json` per seed, logs, and `score_export_report.json`.
+'''
+
+LI_EXPORT_PARAMS = r'''
+# Best-validation checkpoint per seed (team repo kaggle/results/mega_pna_li_small_seed<S>_100_epochs_kaggle_t4)
+RUNS = {0: {"epoch": 67, "sha256": "97b02e6b46d706ff1fe5c6897eefd61605edaaeba4819367757b690204758d2d"},
+        1: {"epoch": 43, "sha256": "8bc823ae7dcf4a2047a5e5a5ec59205e1418e4646e2a887990403f015ad236c6"}}
+NUM_WORKERS = 3        # Kaggle GPU sessions have 4 vCPUs
+SAMPLING_DRAWS = 1     # evaluation passes per seed (neighbour sampling is random); M = their mean
+OUT = WORK / "mega_pna_edge_scores"
+'''
+
+LI_EXPORT_INPUTS = (EXPORT_INPUTS.replace('"Small-HI"', '"Small-LI"').replace("HI-Small_Trans.csv", "LI-Small_Trans.csv")
+                    .replace("mega_pna_seed{s}_100_epochs", "mega_pna_li_small_seed{s}_100_epochs_kaggle_t4")
+                    .replace("is not the lab PC's seed {s} best checkpoint", "is not the Kaggle LI-Small seed {s} best checkpoint"))
+LI_EXPORT_RUN = EXPORT_RUN.replace("_hi_small_seed", "_li_small_seed")
+LI_EXPORT_REPORT = (EXPORT_REPORT.replace("of the lab runs", "of the training runs")
+                    .replace("'F1 lab'", "'F1 run'").replace("'PR-AUC lab'", "'PR-AUC run'"))
+assert LI_EXPORT_INPUTS.count("Small-LI") == 2 and "Small-HI" not in LI_EXPORT_INPUTS + LI_EXPORT_RUN
+
+
 def notebook(cells, accelerator):
     out = []
     for kind, src in cells:
@@ -593,6 +716,20 @@ NOTEBOOKS = {
         ("markdown", "## 3. Early-stop rule (same as the lab)"), ("code", TRAIN_RULE),
         ("markdown", "## 4. Train (early stop + wall-clock cap)"), ("code", TRAIN_RUN),
         ("markdown", "## 5. Result summary"), ("code", TRAIN_REPORT),
+    ], accelerator="gpu"),
+    "kaggle_gpu_mega_pna_hi_small_edge_score_export_for_identifier_sweep_3_seeds.ipynb": notebook([
+        ("markdown", EXPORT_INTRO), ("code", HELPERS), ("code", EXPORT_PARAMS),
+        ("markdown", "## 1. Environment (same versions as the lab PC)"), ("code", ENV_SETUP),
+        ("markdown", "## 2. Inputs: cache, CSV, checkpoints, export script, GPU"), ("code", EXPORT_INPUTS),
+        ("markdown", "## 3. Export M for every validation and test transfer, per seed"), ("code", EXPORT_RUN),
+        ("markdown", "## 4. Self-check against the lab runs"), ("code", EXPORT_REPORT),
+    ], accelerator="gpu"),
+    "kaggle_gpu_mega_pna_li_small_edge_score_export_for_identifier_sweep.ipynb": notebook([
+        ("markdown", LI_EXPORT_INTRO), ("code", HELPERS), ("code", LI_EXPORT_PARAMS),
+        ("markdown", "## 1. Environment (same versions as the lab PC)"), ("code", ENV_SETUP),
+        ("markdown", "## 2. Inputs: cache, CSV, checkpoints, export script, GPU"), ("code", LI_EXPORT_INPUTS),
+        ("markdown", "## 3. Export M for every validation and test transfer, per seed"), ("code", LI_EXPORT_RUN),
+        ("markdown", "## 4. Self-check against the training runs"), ("code", LI_EXPORT_REPORT),
     ], accelerator="gpu"),
 }
 

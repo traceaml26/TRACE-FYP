@@ -65,3 +65,42 @@ Kaggle-only: training stops cleanly after 11.25 h (Kaggle kills at 12 h; MEGA ca
 Output: `results/mega_pna_li_small_seed<S>_100_epochs_kaggle_t4/` (config, train/val/test
 stats, best checkpoint, `validation_progress.md`, `run_summary.json`) and
 `logs/<same name>.log`. Download it and copy both into the repo's `results/` and `logs/`.
+
+## Step 4: MEGA score export for the identifier sweep, HI-Small seeds 0-2 (GPU, no training)
+
+Notebook: `kaggle_gpu_mega_pna_hi_small_edge_score_export_for_identifier_sweep_3_seeds.ipynb`.
+Use it when the lab PC is out of reach; on the lab PC, run the same script directly
+(`identifier_sweep/README_HOW_THE_IDENTIFIER_SWEEP_WORKS.md`, step 1).
+
+1. Make the upload file (if `kaggle/upload/` is empty):
+   `git archive --format=zip -o kaggle/upload/trace_mega_pna_hi_small_runs_for_score_export.zip origin/main results/mega_pna_seed0_100_epochs results/mega_pna_seed1_100_epochs results/mega_pna_seed2_100_epochs`
+   then `cd identifier_sweep && zip -q ../kaggle/upload/trace_mega_pna_hi_small_runs_for_score_export.zip export_mega_pna_edge_scores_from_checkpoint.py`
+   (about 3 MB: three run folders and the export script).
+2. Kaggle → Datasets → New Dataset → upload that zip, **Private**, any name
+   (e.g. `trace-mega-pna-hi-small-runs-for-score-export`).
+3. Import the notebook. Settings: Accelerator **GPU T4 x2**, Internet **On**.
+4. Add Input: (1) `ealtman2019/ibm-transactions-for-anti-money-laundering-aml`, (2) the step 1
+   notebook's output (processed cache), (3) the private dataset from step 2.
+5. Save Version → **Save & Run All**: about 10 min of setup, then a few minutes per seed.
+
+Output: `mega_pna_edge_scores/` (one `.csv.gz` + `_manifest.json` per seed), logs and
+`score_export_report.json`. **Check its last table**: every row must say `True` (F1 and PR-AUC
+within 0.01 of the lab run). Download `mega_pna_edge_scores/`, never commit the `.csv.gz` files,
+and run the sweep on any CPU.
+
+## Step 5: the same export for LI-Small (GPU, no training)
+
+Notebook: `kaggle_gpu_mega_pna_li_small_edge_score_export_for_identifier_sweep.ipynb` (seeds 0 and 1,
+checkpoints from `kaggle/results/mega_pna_li_small_seed<S>_100_epochs_kaggle_t4/`).
+
+1. Upload file: `git archive --format=zip -o kaggle/upload/trace_mega_pna_li_small_runs_for_score_export.zip HEAD kaggle/results/mega_pna_li_small_seed0_100_epochs_kaggle_t4 kaggle/results/mega_pna_li_small_seed1_100_epochs_kaggle_t4`
+   then `cd identifier_sweep && zip -q ../kaggle/upload/trace_mega_pna_li_small_runs_for_score_export.zip export_mega_pna_edge_scores_from_checkpoint.py`.
+2. Private dataset from that zip (used: `trace-mega-pna-li-small-runs-for-score-export`).
+3. Inputs: the IBM AML dataset, the step 1 cache notebook output, the private dataset. **Not** the
+   HI-Small runs dataset (two export scripts would be found).
+
+Run on 4 Dec as an **interactive session** (Run All): the batch queue ("Save & Run All") sat at
+"Queued" for 40+ minutes, the interactive session got a T4 in about a minute. About 15 minutes in
+total. In an interactive session the output panel's Download failed for the 84 MB score files;
+a cell with `from IPython.display import FileLink; FileLink('mega_pna_edge_scores/<file>')` gave
+working download links. Stop the session afterwards (Active Events → Stop Session).
