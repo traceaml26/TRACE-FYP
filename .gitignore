@@ -1,8 +1,11 @@
 # data and caches (never commit)
 *.csv
+*.csv.gz
 *.pt
 *.parquet
 data/
+# files staged for upload to Kaggle (copies of results/ checkpoints)
+kaggle/upload/
 # model checkpoints (only the best-validation one per run is kept, under results/)
 *.ckpt
 # credentials / env
